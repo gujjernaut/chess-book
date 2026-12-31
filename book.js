@@ -205,6 +205,7 @@ function lineTiles(sec, idea, video) {
       for (const x of every) x.setAttribute('aria-expanded', String(x === b));
       under.hidden = !n.steps.length;
       under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
+        if (s.again) return '';                               // taught in an earlier line: said in the loop, no second picture
         const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s.kind)); return t;
       }));

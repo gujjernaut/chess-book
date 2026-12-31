@@ -258,13 +258,13 @@
        "choice": 1,
        "moves": "cxd4 Qxd4 Qxd4 Nxd4",
        "from": 278,
-       "cap": "A quiet endgame, hard for Black",
+       "cap": "If ...Bd7, b7 falls",
        "arrows": [
         "f3b7"
        ],
        "bad": [
         "c8",
-        "b8"
+        "b7"
        ],
        "theme": "Black's light bishop",
        "why": "It looks calm, but Black cannot easily develop. If the c8 bishop goes to d7, or the knight to c6, b7 falls. The teacher calls this endgame catastrophic for Black.",
@@ -636,7 +636,7 @@
        "choice": 1,
        "moves": "Nc6 Be3 cxd4 Nxd4 Ne5 Nc3 Be7 Qe2",
        "from": 446,
-       "cap": "Same plan: castle long",
+       "cap": "Next: castle long, same attack",
        "arrows": [
         "e1c1"
        ],
@@ -937,7 +937,7 @@
        "when": "...Qxd4 ...Qe5+",
        "moves": "c5 exd5 Qxd5 Nc3 Qxd4 Nb5 Qe5+ Ne2",
        "from": 581,
-       "cap": "She keeps running, c7 stays weak",
+       "cap": "Next Bf4 hits queen and c7",
        "bad": [
         "e5",
         "c7"
@@ -956,6 +956,7 @@
          ],
          "why": "The same first move whichever pawn she wants.",
          "basis": "said",
+         "again": true,
          "id": "B2b.1",
          "t": 580.8,
          "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
@@ -1006,6 +1007,9 @@
         "depth": 32,
         "next": "7...Na6"
        },
+       "arrows": [
+        "c1f4"
+       ],
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -1098,6 +1102,7 @@
          ],
          "why": "The same move as in B2b: the knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. The teacher links it to the Scotch, where the same thing happens.",
          "basis": "said",
+         "again": true,
          "id": "B2c.1",
          "t": 623.8,
          "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
@@ -1223,8 +1228,9 @@
        "when": "...cxd4",
        "moves": "c5 exd5 cxd4 Bb5+ Bd7 dxe6 Bxb5 exf7+ Kxf7 Qh5+",
        "from": 657,
-       "cap": "Pawn up, king in the open",
+       "cap": "Next, take on b5: pawn up",
        "bad": [
+        "b5",
         "f7"
        ],
        "arrows": [
@@ -1565,7 +1571,7 @@
        "choice": 0,
        "moves": "O-O cxd4 cxd4 Nb4",
        "from": 767,
-       "cap": "He chases your best bishop",
+       "cap": "Your bishop loses its best post",
        "bad": [
         "b4"
        ],
@@ -1735,7 +1741,7 @@
        "choice": 1,
        "moves": "c4 Bc2 Be7 O-O O-O f4",
        "from": 894,
-       "cap": "Pawns storm the castled king",
+       "cap": "f4 starts the pawn storm",
        "bad": [
         "g8"
        ],
@@ -1962,7 +1968,7 @@
       },
       {
        "id": "C3c",
-       "name": "Blocks, takes g4",
+       "name": "After C3b, takes g4",
        "when": "...hxg4, after C3b",
        "tag": "mate",
        "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
@@ -2055,7 +2061,7 @@
       },
       {
        "id": "C3d",
-       "name": "Blocks, takes f5",
+       "name": "After C3b, takes f5",
        "when": "...gxf5, after C3b",
        "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
        "choice": 1,
@@ -2080,7 +2086,7 @@
          "kind": [
           "piece"
          ],
-         "cap": "One step, and you are safe",
+         "cap": "Off the g-file, now attack",
          "good": [
           "h1"
          ],
