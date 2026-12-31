@@ -117,6 +117,8 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)');
 
 function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
 
+const note = said => $('loopNote').replaceChildren(...labels(said.kind), said.cap);
+
 function drawPly(i, slide) {
   const n = loop.line, p = n.plies[i], step = n.steps[p.step], last = i === n.plies.length - 1;
   loop.i = i;
@@ -133,14 +135,17 @@ function drawPly(i, slide) {
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
-  const said = last ? { cap: n.cap } : step || (i > 2 ? loop.said ? null : { cap: n.name } : { cap: i ? loop.ask : 'Your setup' });
-  loop.said = i > 2 && (loop.said || !!step);
-  if (said) $('loopNote').replaceChildren(...[...labels(said.kind), said.cap]);
+  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: n.name });
+  loop.said = i > 0 && (loop.said || !!step);
+  if (said) note(said);
 }
 
 function tick() {
-  const n = loop.line, i = loop.i, last = i === n.plies.length - 1;
-  loop.timer = setTimeout(() => { drawPly(last ? 0 : i + 1, !last); tick(); }, last ? 3600 : n.plies[i].step !== undefined ? 2300 : i ? 1250 : 1500);
+  const n = loop.line, i = loop.i, step = n.plies[i].step !== undefined;
+  if (i < n.plies.length - 1) loop.timer = setTimeout(() => { drawPly(i + 1, true); tick(); }, step ? 2300 : i ? 1250 : 1500);
+  else loop.timer = setTimeout(() => {                        // the last move: its own words first, then what the whole line comes to
+    note({ cap: n.cap }); loop.timer = setTimeout(() => { drawPly(0); tick(); }, 3000);
+  }, step ? 2300 : 600);
 }
 
 function playLoop() { stopLoop(); if (ready && !popped && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }

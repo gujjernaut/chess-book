@@ -140,7 +140,560 @@
       "cap": "Trade, then out-develop him",
       "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/2KR3R",
       "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3 Be7 11.O-O-O"
-     }
+     },
+     "ask": "First the way in, A0. Then, after 6.Ne2: does Black trade, or chase your bishop?",
+     "short": "What does Black do?",
+     "lines": [
+      {
+       "id": "A0",
+       "name": "The way in",
+       "when": "...dxe4 ...Nf6 ...c5",
+       "choice": 0,
+       "moves": "dxe4 Bxe4 Nf6 Bf3 c5 Ne2",
+       "from": 255,
+       "cap": "Bishop on f3, pressing b7",
+       "arrows": [
+        "f3b7"
+       ],
+       "bad": [
+        "c8"
+       ],
+       "theme": "Black's light bishop",
+       "why": "Three bishop moves look slow. But from f3 it presses b7, and right now Black's bishop on c8 cannot leave without losing that pawn.",
+       "steps": [
+        {
+         "move": "5.Bf3",
+         "from": 257,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Step back, and press b7",
+         "arrows": [
+          "f3b7"
+         ],
+         "bad": [
+          "c8"
+         ],
+         "why": "The knight hit the bishop. From f3 it looks down the long diagonal at b7, and the teacher calls Black's c8 bishop the big problem.",
+         "basis": "said",
+         "id": "A0.1",
+         "t": 258.4,
+         "board": "rnbqkb1r/ppp2ppp/4pn2/8/3PB3/8/PPP2PPP/RNBQK1NR",
+         "play": "e4f3"
+        },
+        {
+         "move": "6.Ne2",
+         "from": 261,
+         "kind": [
+          "piece"
+         ],
+         "cap": "f3 is taken, so e2",
+         "arrows": [
+          "e2d4"
+         ],
+         "why": "The bishop sits on the knight's usual square. From e2 the knight still backs up d4, ready to take back there.",
+         "basis": "ours",
+         "id": "A0.2",
+         "t": 262.4,
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP2PPP/RNBQK1NR",
+         "play": "g1e2"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...dxe4",
+         "from": "d5",
+         "to": "e4"
+        },
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/8/3PB3/8/PPP2PPP/RNBQK1NR",
+         "move": "4.Bxe4",
+         "from": "d3",
+         "to": "e4"
+        },
+        {
+         "board": "rnbqkb1r/ppp2ppp/4pn2/8/3PB3/8/PPP2PPP/RNBQK1NR",
+         "move": "4...Nf6",
+         "from": "g8",
+         "to": "f6"
+        },
+        {
+         "board": "rnbqkb1r/ppp2ppp/4pn2/8/3P4/5B2/PPP2PPP/RNBQK1NR",
+         "move": "5.Bf3",
+         "from": "e4",
+         "to": "f3",
+         "step": 0
+        },
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP2PPP/RNBQK1NR",
+         "move": "5...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": "6.Ne2",
+         "from": "g1",
+         "to": "e2",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "A1",
+       "name": "Pawn takes d4",
+       "when": "...cxd4",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2",
+       "choice": 1,
+       "moves": "cxd4 Qxd4 Qxd4 Nxd4",
+       "from": 278,
+       "cap": "A quiet endgame, hard for Black",
+       "arrows": [
+        "f3b7"
+       ],
+       "bad": [
+        "c8",
+        "b8"
+       ],
+       "theme": "Black's light bishop",
+       "why": "It looks calm, but Black cannot easily develop. If the c8 bishop goes to d7, or the knight to c6, b7 falls. The teacher calls this endgame catastrophic for Black.",
+       "steps": [
+        {
+         "move": "7.Qxd4",
+         "from": 283,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Offer the queens: endgame suits you",
+         "why": "Keep in mind, the teacher says, that you are always happy with the endgame here.",
+         "basis": "said",
+         "id": "A1.1",
+         "t": 283.4,
+         "board": "rnbqkb1r/pp3ppp/4pn2/8/3p4/5B2/PPP1NPPP/RNBQK2R",
+         "play": "d1d4"
+        },
+        {
+         "move": "8.Nxd4",
+         "from": 285,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "The knight eyes b5 and c7",
+         "arrows": [
+          "d4b5",
+          "b5c7"
+         ],
+         "bad": [
+          "c7"
+         ],
+         "why": "Nb5 can come next, hitting c7. Then Nc3, Bf4 and castling long bring everything out.",
+         "basis": "said",
+         "id": "A1.2",
+         "t": 285.8,
+         "board": "rnb1kb1r/pp3ppp/4pn2/8/3q4/5B2/PPP1NPPP/RNB1K2R",
+         "play": "e2d4"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/8/3p4/5B2/PPP1NPPP/RNBQK2R",
+         "move": "6...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/8/3Q4/5B2/PPP1NPPP/RNB1K2R",
+         "move": "7.Qxd4",
+         "from": "d1",
+         "to": "d4",
+         "step": 0
+        },
+        {
+         "board": "rnb1kb1r/pp3ppp/4pn2/8/3q4/5B2/PPP1NPPP/RNB1K2R",
+         "move": "7...Qxd4",
+         "from": "d8",
+         "to": "d4"
+        },
+        {
+         "board": "rnb1kb1r/pp3ppp/4pn2/8/3N4/5B2/PPP2PPP/RNB1K2R",
+         "move": "8.Nxd4",
+         "from": "e2",
+         "to": "d4",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "name": "Knights and queens come off",
+       "when": "...Nc6 ...Nxd4",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2",
+       "choice": 1,
+       "moves": "Nc6 Be3 cxd4 Nxd4 Nxd4 Qxd4 Qxd4 Bxd4",
+       "from": 320,
+       "cap": "Two bishops hold his queenside",
+       "arrows": [
+        "f3b7",
+        "d4a7"
+       ],
+       "bad": [
+        "c8"
+       ],
+       "theme": "Black's light bishop",
+       "why": "The endgame you want again. The bishops aim at a7 and b7, and the teacher asks how Black will ever finish developing.",
+       "steps": [
+        {
+         "move": "7.Be3",
+         "from": 336,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Develop, guard d4, eye c5",
+         "arrows": [
+          "d4c5"
+         ],
+         "why": "Black develops a piece, so you do too. It guards d4, and now you want to take on c5. Why not 7.Bxc6+? Black gets doubled pawns, but trades one off at once and keeps both bishops.",
+         "basis": "said",
+         "id": "A2.1",
+         "t": 339.4,
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "play": "c1e3"
+        },
+        {
+         "move": "9.Qxd4",
+         "from": 351,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Again, happy to trade queens",
+         "why": "The same endgame idea as in A1.",
+         "basis": "said",
+         "id": "A2.2",
+         "t": 354.8,
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3n4/4BB2/PPP2PPP/RN1QK2R",
+         "play": "d1d4"
+        },
+        {
+         "move": "10.Bxd4",
+         "from": 356,
+         "kind": [
+          "piece"
+         ],
+         "cap": "Both bishops press his queenside",
+         "arrows": [
+          "d4a7",
+          "f3b7"
+         ],
+         "why": "From d4 and f3 they aim at a7 and b7. Nc3, Nb5 and castling long can follow.",
+         "basis": "said",
+         "id": "A2.3",
+         "t": 356.4,
+         "board": "r1b1kb1r/pp3ppp/4pn2/8/3q4/4BB2/PPP2PPP/RN2K2R",
+         "play": "e3d4"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": "6...Nc6",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7.Be3",
+         "from": "c1",
+         "to": "e3",
+         "step": 0
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3p4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8.Nxd4",
+         "from": "e2",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3n4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8...Nxd4",
+         "from": "c6",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3Q4/4BB2/PPP2PPP/RN2K2R",
+         "move": "9.Qxd4",
+         "from": "d1",
+         "to": "d4",
+         "step": 1
+        },
+        {
+         "board": "r1b1kb1r/pp3ppp/4pn2/8/3q4/4BB2/PPP2PPP/RN2K2R",
+         "move": "9...Qxd4",
+         "from": "d8",
+         "to": "d4"
+        },
+        {
+         "board": "r1b1kb1r/pp3ppp/4pn2/8/3B4/5B2/PPP2PPP/RN2K2R",
+         "move": "10.Bxd4",
+         "from": "e3",
+         "to": "d4",
+         "step": 2
+        }
+       ]
+      },
+      {
+       "id": "A3",
+       "name": "Knight takes your bishop",
+       "when": "...Ne5 ...Nxf3+",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2",
+       "choice": 1,
+       "moves": "Nc6 Be3 cxd4 Nxd4 Ne5 Nc3 Nxf3+ Qxf3 Be7 O-O-O",
+       "from": 365,
+       "cap": "Six pieces working against two",
+       "arrows": [
+        "d1d8"
+       ],
+       "bad": [
+        "d8"
+       ],
+       "theme": "Leave it hanging",
+       "why": "Black spent three knight moves to win one bishop. You have castled, your rook faces Black's queen, and the teacher counts six white pieces against two.",
+       "steps": [
+        {
+         "move": "9.Nc3",
+         "from": 372,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Let him take; keep developing",
+         "good": [
+          "f3"
+         ],
+         "why": "The bishop does not run back to e2. If Black wants it, let Black take it.",
+         "basis": "said",
+         "id": "A3.1",
+         "t": 381.2,
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "play": "b1c3"
+        },
+        {
+         "move": "10.Qxf3",
+         "from": 383,
+         "kind": [
+          "piece"
+         ],
+         "cap": "Queen out: four against one",
+         "why": "Count the pieces in play: Black has one, a knight. You have four.",
+         "basis": "said",
+         "id": "A3.2",
+         "t": 384.4,
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3N4/2N1Bn2/PPP2PPP/R2QK2R",
+         "play": "d1f3"
+        },
+        {
+         "move": "11.O-O-O",
+         "from": 397,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Castle long: rook faces the queen",
+         "arrows": [
+          "d4e6"
+         ],
+         "bad": [
+          "d8"
+         ],
+         "why": "Castling brings the rook out with a threat: the d4 knight can take on e6 and uncover the rook on the queen. Next, the lesson draws g4 and h5: the pawns go at the king.",
+         "basis": "said",
+         "id": "A3.3",
+         "t": 402.8,
+         "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/R3K2R",
+         "play": "e1c1"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": "6...Nc6",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7.Be3",
+         "from": "c1",
+         "to": "e3"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3p4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8.Nxd4",
+         "from": "e2",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8...Ne5",
+         "from": "c6",
+         "to": "e5"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "move": "9.Nc3",
+         "from": "b1",
+         "to": "c3",
+         "step": 0
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3N4/2N1Bn2/PPP2PPP/R2QK2R",
+         "move": "9...Nxf3+",
+         "from": "e5",
+         "to": "f3"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/R3K2R",
+         "move": "10.Qxf3",
+         "from": "d1",
+         "to": "f3",
+         "step": 1
+        },
+        {
+         "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/R3K2R",
+         "move": "10...Be7",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/2KR3R",
+         "move": "11.O-O-O",
+         "from": "e1",
+         "to": "c1",
+         "step": 2
+        }
+       ]
+      },
+      {
+       "id": "A4",
+       "name": "He leaves your bishop alone",
+       "when": "...Ne5 ...Be7",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2",
+       "choice": 1,
+       "moves": "Nc6 Be3 cxd4 Nxd4 Ne5 Nc3 Be7 Qe2",
+       "from": 446,
+       "cap": "Same plan: castle long",
+       "arrows": [
+        "e1c1"
+       ],
+       "why": "Nothing changes if Black does not take. You still play Qe2 and castle long.",
+       "steps": [
+        {
+         "move": "10.Qe2",
+         "from": 447,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Off d1, so you castle long",
+         "arrows": [
+          "e1c1"
+         ],
+         "why": "The queen clears the way for the king and rook.",
+         "basis": "said",
+         "id": "A4.1",
+         "t": 449.0,
+         "board": "r1bqk2r/pp2bppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "play": "d1e2"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "move": "6...Nc6",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7.Be3",
+         "from": "c1",
+         "to": "e3"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3p4/4BB2/PPP1NPPP/RN1QK2R",
+         "move": "7...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8.Nxd4",
+         "from": "e2",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "move": "8...Ne5",
+         "from": "c6",
+         "to": "e5"
+        },
+        {
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "move": "9.Nc3",
+         "from": "b1",
+         "to": "c3"
+        },
+        {
+         "board": "r1bqk2r/pp2bppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "move": "9...Be7",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "board": "r1bqk2r/pp2bppp/4pn2/4n3/3N4/2N1BB2/PPP1QPPP/R3K2R",
+         "move": "10.Qe2",
+         "from": "d1",
+         "to": "e2",
+         "step": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "B",
@@ -194,6 +747,7 @@
          "play": "d4c5"
         }
        ],
+       "choice": 3,
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -260,7 +814,7 @@
          "bad": [
           "d5"
          ],
-         "why": "The knight comes out with a threat, so you gain a move. g2 is left hanging on purpose. His tip: play it in one second, so Black thinks it is a blunder.",
+         "why": "The knight comes out with a threat, so you gain a move. g2 is left hanging on purpose. The teacher's tip: play it in one second, so Black thinks it is a blunder.",
          "basis": "said",
          "id": "B2.1",
          "t": 539.8,
@@ -277,7 +831,7 @@
          "bad": [
           "g2"
          ],
-         "why": "The bishop guards the rook on h1 and attacks the queen, and she has no safe square. He calls it quite a common trap.",
+         "why": "The bishop guards the rook on h1 and attacks the queen, and she has no safe square. It is quite a common trap.",
          "basis": "said",
          "id": "B2.2",
          "t": 546.8,
@@ -285,6 +839,7 @@
          "play": "d3e4"
         }
        ],
+       "choice": 3,
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -374,7 +929,7 @@
           "b5c7",
           "b5d4"
          ],
-         "why": "The knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. He links it to the Scotch, where the same thing happens.",
+         "why": "The knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. The teacher links it to the Scotch, where the same thing happens.",
          "basis": "said",
          "id": "B3.2",
          "t": 602.8,
@@ -391,7 +946,7 @@
          "bad": [
           "e5"
          ],
-         "why": "The kingside knight goes to e2, not its usual f3, because here it covers the check and comes into play in one move. Her guard on c7 is only temporary: Bf4 comes next and hits her again. (Other moves also cover the check; this is his choice.)",
+         "why": "The kingside knight goes to e2, not its usual f3, because here it covers the check and comes into play in one move. Her guard on c7 is only temporary: Bf4 comes next and hits her again. (Other moves also cover the check; this is the teacher's choice.)",
          "basis": "said",
          "id": "B3.3",
          "t": 612.2,
@@ -399,6 +954,7 @@
          "play": "g1e2"
         }
        ],
+       "choice": 3,
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -473,7 +1029,7 @@
         "a6"
        ],
        "theme": "Early queen, weak c7",
-       "why": "You gave a pawn and are far ahead in development. He calls the knight on a6 very ugly.",
+       "why": "You gave a pawn and are far ahead in development. The knight on a6 is called very ugly.",
        "steps": [
         {
          "move": "6.Nb5",
@@ -489,7 +1045,7 @@
           "b5c7",
           "b5d4"
          ],
-         "why": "The same move as in B3: the knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. He links it to the Scotch, where the same thing happens.",
+         "why": "The same move as in B3: the knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. The teacher links it to the Scotch, where the same thing happens.",
          "basis": "said",
          "id": "B4.1",
          "t": 623.8,
@@ -526,7 +1082,7 @@
          "arrows": [
           "e1c1"
          ],
-         "why": "The queen steps off d1 so you can castle long. He calls the move very unpleasant for Black.",
+         "why": "The queen steps off d1 so you can castle long. The move is called very unpleasant for Black.",
          "basis": "said",
          "id": "B4.3",
          "t": 634.2,
@@ -534,6 +1090,7 @@
          "play": "d1e2"
         }
        ],
+       "choice": 3,
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -643,7 +1200,7 @@
          "bad": [
           "b5"
          ],
-         "why": "Let him take on b5. If he plays 6...fxe6 instead, he has a very bad pawn structure.",
+         "why": "Let Black take on b5. If Black plays 6...fxe6 instead, the pawn structure is very bad.",
          "basis": "said",
          "id": "B5.2",
          "t": 695.6,
@@ -687,6 +1244,7 @@
          "play": "d1h5"
         }
        ],
+       "choice": 3,
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
