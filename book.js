@@ -5,7 +5,7 @@
 const $ = id => document.getElementById(id);
 const S = 45;
 const NARROW = matchMedia('(max-width: 900px)');
-let resting = false;   // the video is being taken to a moment and will stop there
+let rest = null, quietUntil = 0;   // set while the video is being taken to a moment; until then its signals are ours, not his click
 let floating = null, popped = null, follow = null;   // the player in the floating window; the window itself; set while the page still carries the sound for it
 let book, detail = {}, player = null, ready = false, wanted = null, now = { steps: [], i: 0 }, playing = null;
 
@@ -68,7 +68,6 @@ function tile(pic, t, name, extra, cap, onClick, attrs) {
 
 function jump(t, id) {
   if (!ready) { wanted = [t, id]; return; }
-  if (resting && !player.isMuted()) resting = false;
   const change = playing !== id; playing = id;
   if (follow) follow.calm = performance.now() + 3000;
   for (const p of follow ? [player, floating] : [floating || player]) {
@@ -76,14 +75,44 @@ function jump(t, id) {
   }
 }
 
-// A line shows the moves first, so the video goes to its place and waits there; pressing play is his choice. In the floating window it just plays.
+// The board plays first, so the video goes to its place and waits there; pressing play is his choice.
+// It has to play for a moment to show the right frame. We watch for that ourselves: YouTube's "playing" signal can come late or twice,
+// and must never be taken for his click (it used to stop the loop now and then). In the floating window it just plays.
 function waitAt(t, id) {
-  if (!ready || popped) return jump(t, id);
-  resting = true; player.mute(); jump(t, id);
+  if (!ready) { wanted = [t, id, true]; return; }
+  if (rest) clearInterval(rest.timer);
+  if (popped) { rest = null; quietUntil = performance.now() + 4000; return jump(t, id); }
+  noteSound();
+  const mine = rest = { born: performance.now() };
+  player.mute(); jump(t, id);
+  mine.timer = setInterval(() => {
+    const there = player.getPlayerState() === 1 && Math.abs(player.getCurrentTime() - t) < 4;
+    if (!there && performance.now() - mine.born < 15000) return;
+    clearInterval(mine.timer); player.pauseVideo(); quietUntil = performance.now() + 1500;
+    setTimeout(() => { if (rest !== mine) return; rest = null; if (!QUIET && !heard.muted) player.unMute(); }, 700);
+  }, 120);
 }
 
 // Sound is on and captions are off when the page opens; YouTube's own buttons change both. An agent testing the page opens it with ?quiet and hears nothing.
 const QUIET = new URLSearchParams(location.search).has('quiet');
+
+// Sound stays as he last left it, on every tile and the next time he comes (his rule, 2026-12-31): on or off, and how loud.
+// The loop is the opposite: it starts afresh, playing, on every click.
+let heard = { muted: false, volume: null };
+try { heard = { ...heard, ...JSON.parse(localStorage.getItem('sound') || '{}') }; } catch { /* nothing kept, or storage is off */ }
+
+function noteSound() {
+  const p = floating && !follow ? floating : player;
+  if (QUIET || !ready || rest || !p || !p.isMuted) return;       // while we mute it ourselves, its state is not his
+  const muted = p.isMuted(), volume = p.getVolume();
+  if (muted === heard.muted && volume === heard.volume) return;
+  heard = { muted, volume }; try { localStorage.setItem('sound', JSON.stringify(heard)); } catch { /* not kept, that is all */ }
+}
+
+function applySound(p) {
+  if (QUIET || heard.muted) p.mute(); else p.unMute();
+  if (!QUIET) p.setVolume(heard.volume === null ? p.getVolume() || 80 : heard.volume);
+}
 
 function showStep() {
   const s = now.steps[now.i];
@@ -145,7 +174,7 @@ function drawPly(i, slide) {
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
-  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: loop.name });
+  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.lead !== undefined ? n.lead : n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: loop.name });
   loop.said = i > 0 && (loop.said || !!step);
   if (said) note(said);
 }
@@ -158,7 +187,7 @@ function tick() {
   });
 }
 
-function playLoop() { stopLoop(); if (ready && !popped && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
+function playLoop() { stopLoop(); if (ready && !popped && !rest && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
 
 // Lichess's public analysis of where the line ends, in words first
 function verdict(e) {
@@ -167,18 +196,25 @@ function verdict(e) {
   return `At the end of this line it is ${how} (${w > 0 ? '+' : ''}${w.toFixed(1)}). Best next: ${e.next}.`;
 }
 
+// Any other picture: the last moves that led to it, or a position's own moves, with its caption
+function openMoves(btn, o, n) { open(btn, { ...o, wait: true }); startLoop({ steps: [], choice: 0, ...n }, { name: n.cap }); }
+
 function openLine(sec, idea, n, video, btn, at, title) {
   const step = at === undefined ? null : n.steps[at];
   open(btn, { title: title || `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
     more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
+  startLoop(n, { ask: idea.short, name: lineName(idea, n), at });
+}
+
+function startLoop(n, { ask, name, at }) {
   $('moves').hidden = true; $('loop').hidden = false;
-  loop = { line: n, i: 0, ask: idea.short, name: lineName(idea, n) };
+  loop = { line: n, i: 0, ask, name };
   $('beyond').replaceChildren(...(n.beyond ? [el('b', {}, 'Beyond the lesson: '), n.beyond.short] : [])); $('beyond').hidden = !n.beyond;
   $('loopMoves').replaceChildren(...n.plies.slice(1).map((p, k) => {
     const b = el('button', { type: 'button', 'data-i': k + 1, class: p.step === undefined ? 'reply' : null }, p.move);
     b.addEventListener('click', () => { stopLoop(); drawPly(k + 1); }); return b;
   }));
-  drawPly(step ? n.plies.findIndex(p => p.step === at) - 1 : 0); playLoop();      // a step starts at its own move and carries on from there
+  drawPly(at === undefined ? 0 : n.plies.findIndex(p => p.step === at) - 1); playLoop();      // a step starts at its own move and carries on from there
 }
 
 function themeLink(name) {
@@ -229,12 +265,14 @@ function picture(p) {
     arrows: [...(play && play.from ? [play.from + play.to] : []), ...(p.more_arrows || [])] };
 }
 
+const leadIn = pic => (pic.plies[0].move ? `After ${pic.plies[0].move}` : 'The start');
 const caption = p => p.cap || p.why.replace(' ⚠️', ' (?)');
 
 function openPosition(p, video, btn) {
   const pic = picture(p), at = (p.show || 1) - 1;
   const steps = p.board_steps.map((s, i) => (i === at ? { ...s, arrows: pic.arrows, good: p.good, bad: p.bad } : s));
-  open(btn, { title: pic.next, cap: caption(p), t: starts(p), video: video.id, steps, at, more: [p.cap ? para('Why.', p.why) : null, para('Play', p.do), para('Moves', p.do_line)] });
+  openMoves(btn, { title: pic.next, cap: caption(p), t: starts(p), video: video.id, steps, at, more: [p.cap ? para('Why.', p.why) : null, para('Play', p.do), para('Moves', p.do_line)] },
+    { cap: caption(p), lead: p.board_steps[0].move ? `After ${p.board_steps[0].move}` : '', plies: p.board_steps.map((s, i) => (i === (p.show || 1) ? { ...s, step: 0 } : s)), steps: [{ cap: caption(p) }], good: p.good, bad: p.bad });
 }
 
 function openTheme(row, opening, pic, btn) {
@@ -251,8 +289,8 @@ function openTheme(row, opening, pic, btn) {
     if (row.guess) more.push(para('Our guess.', t.link));
   }
   if (pic.ours) more.push(para('Marks we added:', marksText(pic.ours)));
-  open(btn, { title: `${row.name}: ${opening}`, cap: pic.cap, t: starts(pic), video: video.id, more,
-    steps: [{ board: pic.board, move: lastMove(pic.line), arrows: pic.arrows, good: pic.good, bad: pic.bad }] });
+  openMoves(btn, { title: `${row.name}: ${opening}`, cap: pic.cap, t: starts(pic), video: video.id, more,
+    steps: [{ board: pic.board, move: lastMove(pic.line), arrows: pic.arrows, good: pic.good, bad: pic.bad }] }, { ...pic, lead: leadIn(pic) });
 }
 
 /* ---------- the book ---------- */
@@ -313,15 +351,15 @@ function page(c) {
 function opening(sec) {
   const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
-  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, b => open(b, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
-    steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] })));
+  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, b => openMoves(b, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
+    steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] }, { ...sec.pic, lead: leadIn(sec.pic) })));
   const fold = () => { tiles.forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
   const tiles = sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
     const key = (idea.lines || []).find(n => n.plies.some(p => p.board === idea.pic.board));      // the line the idea's picture comes from: how it came about
     if (key) openLine(sec, idea, key, v, btn, undefined, `${sec.title} ${idea.id}: ${idea.name} (${key.id})`);
-    else open(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
+    else openMoves(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
       steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
-      more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] });
+      more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] }, { ...idea.pic, lead: leadIn(idea.pic) });
     if (btn.getAttribute('aria-expanded') === 'true') return;      // already unfolded: the click just plays its moment again
     fold(); strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
     const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
@@ -371,11 +409,10 @@ window.onYouTubeIframeAPIReady = () => {
   playing = book.videos[book.default_video].id;
   player = makePlayer(YT, playing, {}, p => {
     ready = true;
-    if (QUIET) p.mute(); else { p.unMute(); if (!p.getVolume()) p.setVolume(80); }
-    if (wanted) { jump(...wanted); wanted = null; }
+    applySound(p); setTimeout(() => setInterval(noteSound, 500), 1500);
+    if (wanted) { const [t, id, stay] = wanted; wanted = null; (stay ? waitAt : jump)(t, id); }
   }, s => {
-    if (resting && (s === 1 || s === 2)) { resting = false; if (s === 1) player.pauseVideo(); if (!QUIET) player.unMute(); }   // arrived: wait there
-    else if (s === 1 && loop) stopLoop();
+    if (s === 1 && loop && !rest && performance.now() > quietUntil) stopLoop();      // he pressed play: only one thing moves
   });
 };
 
@@ -391,13 +428,13 @@ function showPopped(on) {
 function takeOver() {
   clearInterval(follow.timer); follow = null;
   player.pauseVideo(); floating.setPlaybackRate(player.getPlaybackRate());
-  if (floating.isMuted() && !QUIET) { floating.setVolume(player.getVolume()); floating.unMute(); }
+  if (floating.isMuted()) applySound(floating);
 }
 
 function keepStep() {
   const now = performance.now(), t = floating.getCurrentTime(), page = player.getCurrentTime(), last = follow.last;
   follow.last = { t, now };
-  if (!floating.isMuted()) return takeOver();                                       // he pressed its volume button
+  if (!floating.isMuted()) { heard.muted = false; return takeOver(); }              // he pressed its volume button
   const calm = now < follow.calm, moved = last ? t - last.t : 0;
   if (!calm && last && (moved < -.7 || moved > (now - last.now) / 800 + 1.5)) return takeOver();   // he dragged its time bar
   const [p, f] = [player.getPlayerState(), floating.getPlayerState()];
@@ -430,7 +467,7 @@ async function popOut() {
     let t = null, on = true; const back = w.putBack;
     if (follow) clearInterval(follow.timer);
     else if (floating) try { t = floating.getCurrentTime(); on = [1, 3].includes(floating.getPlayerState()); } catch { /* the window went first */ }
-    follow = floating = popped = null; showPopped(false);
+    follow = floating = popped = null; showPopped(false); applySound(player);
     if (player.getVideoData().video_id !== playing) player[back && on ? 'loadVideoById' : 'cueVideoById']({ videoId: playing, startSeconds: t || 0 });
     else { if (t !== null) player.seekTo(t, true); if (back && on) player.playVideo(); else player.pauseVideo(); }
   }, { once: true });
