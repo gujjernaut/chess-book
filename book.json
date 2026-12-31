@@ -386,6 +386,20 @@
          "play": "c1e3"
         },
         {
+         "move": "8.Nxd4",
+         "kind": [
+          "piece"
+         ],
+         "cap": "What the e2 knight was for",
+         "from": 349,
+         "why": "This is why it waited on e2: it takes back in the middle and keeps your bishop's long diagonal open.",
+         "basis": "ours",
+         "id": "A2a.2",
+         "t": 349.4,
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3p4/4BB2/PPP1NPPP/RN1QK2R",
+         "play": "e2d4"
+        },
+        {
          "move": "9.Qxd4",
          "from": 351,
          "kind": [
@@ -394,7 +408,7 @@
          "cap": "Again, happy to trade queens",
          "why": "The same endgame idea as in A1.",
          "basis": "said",
-         "id": "A2a.2",
+         "id": "A2a.3",
          "t": 354.8,
          "board": "r1bqkb1r/pp3ppp/4pn2/8/3n4/4BB2/PPP2PPP/RN1QK2R",
          "play": "d1d4"
@@ -412,7 +426,7 @@
          ],
          "why": "From d4 and f3 they aim at a7 and b7. Nc3, Nb5 and castling long can follow.",
          "basis": "said",
-         "id": "A2a.3",
+         "id": "A2a.4",
          "t": 356.4,
          "board": "r1b1kb1r/pp3ppp/4pn2/8/3q4/4BB2/PPP2PPP/RN2K2R",
          "play": "e3d4"
@@ -451,7 +465,8 @@
          "board": "r1bqkb1r/pp3ppp/2n1pn2/8/3N4/4BB2/PPP2PPP/RN1QK2R",
          "move": "8.Nxd4",
          "from": "e2",
-         "to": "d4"
+         "to": "d4",
+         "step": 1
         },
         {
          "board": "r1bqkb1r/pp3ppp/4pn2/8/3n4/4BB2/PPP2PPP/RN1QK2R",
@@ -464,7 +479,7 @@
          "move": "9.Qxd4",
          "from": "d1",
          "to": "d4",
-         "step": 1
+         "step": 2
         },
         {
          "board": "r1b1kb1r/pp3ppp/4pn2/8/3q4/4BB2/PPP2PPP/RN2K2R",
@@ -477,7 +492,7 @@
          "move": "10.Bxd4",
          "from": "e3",
          "to": "d4",
-         "step": 2
+         "step": 3
         }
        ]
       },
@@ -763,6 +778,23 @@
        "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson.",
        "steps": [
         {
+         "move": "4.exd5",
+         "kind": [
+          "plan"
+         ],
+         "cap": "Take first, so ...c4 fails",
+         "from": 486,
+         "arrows": [
+          "c5c4"
+         ],
+         "why": "The teacher plays it without saying why. If you leave the pawns alone, ...c4 pushes your bishop back and gains a move. Once you have taken, ...c4 just drops a pawn: the bishop takes it. Then ask what Black takes with.",
+         "basis": "ours",
+         "id": "B1.1",
+         "t": 489.4,
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "play": "e4d5"
+        },
+        {
          "move": "5.dxc5",
          "kind": [
           "plan"
@@ -773,7 +805,7 @@
          ],
          "why": "Any moment you take on c5, Black ends up with an isolated pawn on d5.",
          "basis": "said",
-         "id": "B1.1",
+         "id": "B1.2",
          "t": 495.4,
          "board": "rnbqkbnr/pp3ppp/8/2pp4/3P4/3B4/PPP2PPP/RNBQK1NR",
          "play": "d4c5"
@@ -804,7 +836,8 @@
          "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
          "move": "4.exd5",
          "from": "e4",
-         "to": "d5"
+         "to": "d5",
+         "step": 0
         },
         {
          "board": "rnbqkbnr/pp3ppp/8/2pp4/3P4/3B4/PPP2PPP/RNBQK1NR",
@@ -817,7 +850,7 @@
          "move": "5.dxc5",
          "from": "d4",
          "to": "c5",
-         "step": 0
+         "step": 1
         },
         {
          "board": "rnbqk1nr/pp3ppp/8/2bp4/8/3B4/PPP2PPP/RNBQK1NR",
@@ -1770,6 +1803,20 @@
          "play": "d3c2"
         },
         {
+         "move": "9.O-O",
+         "kind": [
+          "piece"
+         ],
+         "cap": "King safe, rook behind the f-pawn",
+         "from": 941,
+         "why": "The teacher castles without comment. With a3 played, ...Nb4 no longer bothers you, and the rook now stands behind the pawn you are about to push.",
+         "basis": "ours",
+         "id": "C3a.2",
+         "t": 944.2,
+         "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "play": "e1g1"
+        },
+        {
          "move": "10.f4",
          "from": 945,
          "kind": [
@@ -1784,7 +1831,7 @@
          ],
          "why": "The knight can come to g3 to help. Then f5, and the king is mated.",
          "basis": "said",
-         "id": "C3a.2",
+         "id": "C3a.3",
          "t": 949.8,
          "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
          "play": "f2f4"
@@ -1827,7 +1874,8 @@
          "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
          "move": "9.O-O",
          "from": "e1",
-         "to": "g1"
+         "to": "g1",
+         "step": 1
         },
         {
          "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
@@ -1840,7 +1888,7 @@
          "move": "10.f4",
          "from": "f2",
          "to": "f4",
-         "step": 1
+         "step": 2
         }
        ]
       },
