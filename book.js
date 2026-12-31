@@ -5,6 +5,7 @@
 const $ = id => document.getElementById(id);
 const S = 45;
 const NARROW = matchMedia('(max-width: 900px)');
+let resting = false;   // the video is being taken to a moment and will stop there
 let floating = null, popped = null, follow = null;   // the player in the floating window; the window itself; set while the page still carries the sound for it
 let book, detail = {}, player = null, ready = false, wanted = null, now = { steps: [], i: 0 }, playing = null;
 
@@ -35,7 +36,7 @@ function boardPicture(pic) {
     let f = 0;
     for (const c of row) {
       if (/\d/.test(c)) { f += Number(c); continue; }
-      add('use', { href: `#${c < 'a' ? 'w' : 'b'}${c.toLowerCase()}`, x: f * S, y: r * S, width: S, height: S });
+      add('use', { 'data-sq': 'abcdefgh'[f] + (8 - r), href: `#${c < 'a' ? 'w' : 'b'}${c.toLowerCase()}`, x: f * S, y: r * S, width: S, height: S });
       if (c > 'Z') black.add('abcdefgh'[f] + (8 - r));
       f++;
     }
@@ -67,11 +68,18 @@ function tile(pic, t, name, extra, cap, onClick, attrs) {
 
 function jump(t, id) {
   if (!ready) { wanted = [t, id]; return; }
+  if (resting && !player.isMuted()) resting = false;
   const change = playing !== id; playing = id;
   if (follow) follow.calm = performance.now() + 3000;
   for (const p of follow ? [player, floating] : [floating || player]) {
     if (change) p.loadVideoById({ videoId: id, startSeconds: t }); else { p.seekTo(t, true); p.playVideo(); }
   }
+}
+
+// A line shows the moves first, so the video goes to its place and waits there; pressing play is his choice. In the floating window it just plays.
+function waitAt(t, id) {
+  if (!ready || popped) return jump(t, id);
+  resting = true; player.mute(); jump(t, id);
 }
 
 // Sound is on and captions are off when the page opens; YouTube's own buttons change both. An agent testing the page opens it with ?quiet and hears nothing.
@@ -92,10 +100,88 @@ function open(from, o) {
   window.scrollBy({ top: from.getBoundingClientRect().top - top, behavior: 'instant' });   // the page narrows; keep the board you clicked where it was
   $('sideTitle').textContent = o.title;
   $('sideCap').textContent = o.cap || '';
+  stopLoop(); $('loop').hidden = true; $('moves').hidden = false;
   now = { steps: o.steps, i: o.at || 0 }; showStep();
   $('moreBody').replaceChildren(...o.more.filter(Boolean)); $('more').open = false; $('more').hidden = !o.more.filter(Boolean).length;
   if (NARROW.matches) $('side').scrollIntoView({ block: 'start', behavior: 'instant' });   // on a phone the video sits above the boards: go to it
-  jump(o.t, o.video);
+  (o.wait ? waitAt : jump)(o.t, o.video);
+}
+
+/* ---------- a line, played as a loop beside its still pictures (a trial on French B) ----------
+   Left: still pictures with a few words each. Right: the same line moving, round and round. Only one thing moves at a time:
+   starting the video stops the loop, and starting the loop stops the video. */
+
+let loop = null;
+const KIND = { piece: 'Piece', plan: 'Plan' };
+const CALM = matchMedia('(prefers-reduced-motion: reduce)');
+
+function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
+
+function drawPly(i, slide) {
+  const n = loop.line, p = n.plies[i], step = n.steps[p.step], last = i === n.plies.length - 1;
+  loop.i = i;
+  const marks = last ? { arrows: n.arrows, good: n.good, bad: n.bad } : {};
+  const settle = () => $('loopBoard').replaceChildren(boardPicture({ board: p.board, moved: p.from ? [p.from, p.to] : [], ...marks }));
+  const piece = slide && p.from && !CALM.matches && $('loopBoard').querySelector(`use[data-sq="${p.from}"]`);
+  if (piece) {
+    const a = mid(p.from), b = mid(p.to);
+    piece.parentNode.append(piece); piece.style.transition = 'transform .38s ease-in-out'; piece.getBoundingClientRect();
+    piece.style.transform = `translate(${b[0] - a[0]}px, ${b[1] - a[1]}px)`;
+    clearTimeout(loop.slide); loop.slide = setTimeout(settle, 400);
+  } else { clearTimeout(loop.slide); settle(); }
+  for (const b of $('loopMoves').children) b.setAttribute('aria-current', String(Number(b.dataset.i) === i));
+  document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
+  if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
+  // the words stay up while Black replies, until the next one takes over
+  const said = last ? { cap: n.cap } : step || (i > 2 ? loop.said ? null : { cap: n.name } : { cap: i ? loop.ask : 'Your setup' });
+  loop.said = i > 2 && (loop.said || !!step);
+  if (said) $('loopNote').replaceChildren(...[said.kind ? el('b', { class: said.kind }, KIND[said.kind]) : null, said.cap].filter(Boolean));
+}
+
+function tick() {
+  const n = loop.line, i = loop.i, last = i === n.plies.length - 1;
+  loop.timer = setTimeout(() => { drawPly(last ? 0 : i + 1, !last); tick(); }, last ? 3600 : n.plies[i].step !== undefined ? 2300 : i ? 1250 : 1500);
+}
+
+function playLoop() { stopLoop(); if (ready && !popped && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
+
+function openLine(sec, idea, n, video, btn, at) {
+  const step = at === undefined ? null : n.steps[at];
+  open(btn, { title: `${sec.title} ${n.id}: ${n.name}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
+    more: [para('Why.', n.why), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
+  $('moves').hidden = true; $('loop').hidden = false;
+  loop = { line: n, i: 0, ask: idea.short };
+  $('loopMoves').replaceChildren(...n.plies.slice(1).map((p, k) => {
+    const b = el('button', { type: 'button', 'data-i': k + 1, class: p.step === undefined ? 'reply' : null }, p.move);
+    b.addEventListener('click', () => { stopLoop(); drawPly(k + 1); }); return b;
+  }));
+  if (step) { const k = n.plies.findIndex(p => p.step === at); drawPly(k - 1); loop.timer = setTimeout(() => drawPly(k, true), 500); $('loopPlay').textContent = '▶ Play'; }   // one move, then it stays
+  else { drawPly(0); if (CALM.matches) $('loopPlay').textContent = '▶ Play'; else playLoop(); }
+}
+
+function themeLink(name) {
+  const b = el('button', { type: 'button', class: 'fold' }, `Same idea elsewhere: ${name}`);
+  b.addEventListener('click', () => { $('nav').lastChild.click(); [...document.querySelectorAll('.theme h3')].find(h => h.firstChild.textContent === name)?.scrollIntoView({ block: 'center' }); });
+  return el('p', {}, b);
+}
+
+// B unfolds into B1, B2, B3; each of those into its steps, B1.1, B1.2
+function lineTiles(sec, idea, video) {
+  const under = el('div', { class: 'under', hidden: '' }), all = el('div', { class: 'lines' });
+  for (const n of idea.lines) {
+    const end = n.plies[n.plies.length - 1];
+    all.append(tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, `${n.id}. ${n.name}`, n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
+      for (const x of all.children) x.setAttribute('aria-expanded', String(x === b));
+      under.hidden = false;
+      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${n.name} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
+        const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
+        t.querySelector('.cap').prepend(el('b', { class: s.kind }, KIND[s.kind])); return t;
+      }));
+      openLine(sec, idea, n, video, b);
+      if (!NARROW.matches) under.scrollIntoView({ block: 'nearest' });
+    }, { 'aria-expanded': 'false' }));
+  }
+  return [el('p', { class: 'ask' }, idea.ask), all, under];
 }
 
 const para = (label, text) => (text ? el('p', {}, el('b', {}, label + ' '), text) : null);
@@ -205,7 +291,8 @@ function opening(sec) {
     fold(); strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
     const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
     strip.append(el('p', { class: 'striphead' }, el('span', {}, `${idea.id}. ${idea.name}`), shut));
-    for (const p of marks.shapes.find(s => s.id === idea.id).positions) {
+    if (idea.lines) strip.append(...lineTiles(sec, idea, v));
+    else for (const p of marks.shapes.find(s => s.id === idea.id).positions) {
       const pic = picture(p);
       strip.append(tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b)));
     }
@@ -251,6 +338,9 @@ window.onYouTubeIframeAPIReady = () => {
     ready = true;
     if (QUIET) p.mute(); else { p.unMute(); if (!p.getVolume()) p.setVolume(80); }
     if (wanted) { jump(...wanted); wanted = null; }
+  }, s => {
+    if (resting && (s === 1 || s === 2)) { resting = false; if (s === 1) player.pauseVideo(); if (!QUIET) player.unMute(); }   // arrived: wait there
+    else if (s === 1 && loop) stopLoop();
   });
 };
 
@@ -327,11 +417,14 @@ async function start() {
 }
 
 if ('documentPictureInPicture' in window) { $('pop').hidden = false; $('pop').addEventListener('click', () => { if (popped) { popped.putBack = true; popped.close(); } else popOut(); }); }
+$('loopPlay').addEventListener('click', () => (loop.running ? stopLoop() : playLoop()));
+$('loopBack').addEventListener('click', () => { stopLoop(); drawPly(Math.max(0, loop.i - 1)); });
+$('loopNext').addEventListener('click', () => { stopLoop(); if (loop.i < loop.line.plies.length - 1) drawPly(loop.i + 1, true); });
 $('home').addEventListener('click', e => { e.preventDefault(); $('nav').firstChild.click(); });
 $('back').addEventListener('click', () => { if (now.i > 0) { now.i--; showStep(); } });
 $('next').addEventListener('click', () => { if (now.i < now.steps.length - 1) { now.i++; showStep(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('side').hidden) $('close').click(); });
-$('close').addEventListener('click', () => { const at = document.querySelector('.tile.on'); $('side').hidden = true; if (NARROW.matches && at) at.scrollIntoView({ block: 'center', behavior: 'instant' }); if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
+$('close').addEventListener('click', () => { const at = document.querySelector('.tile.on'); stopLoop(); $('side').hidden = true; if (NARROW.matches && at) at.scrollIntoView({ block: 'center', behavior: 'instant' }); if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
 
 if (location.protocol === 'file:') { $('problem').textContent = 'Start this page with: python serve.py'; $('problem').hidden = false; }
 else start().catch(e => { $('problem').textContent = `Could not load the book: ${e.message}`; $('problem').hidden = false; });

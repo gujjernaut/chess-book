@@ -6,7 +6,8 @@
    "id": "spGOTVi09Tw",
    "by": "GM Grigoryan with Eric Rosen",
    "positions": "bookmarks_french_caro.json",
-   "themes": "themes_french_caro.json"
+   "themes": "themes_french_caro.json",
+   "lines": "lines_french_caro.json"
   }
  },
  "chapters": [
@@ -160,7 +161,572 @@
       "ours": [
        "e4g2"
       ]
-     }
+     },
+     "ask": "After 3...c5 4.exd5, what does Black take with?",
+     "short": "What does Black take with?",
+     "lines": [
+      {
+       "id": "B1",
+       "name": "Pawn takes back",
+       "when": "...exd5",
+       "moves": "c5 exd5 exd5 dxc5 Bxc5",
+       "from": 485,
+       "cap": "He keeps a weak pawn",
+       "bad": [
+        "d5"
+       ],
+       "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson.",
+       "steps": [
+        {
+         "move": "5.dxc5",
+         "kind": "plan",
+         "cap": "Leaves him an isolated pawn",
+         "bad": [
+          "d5"
+         ],
+         "why": "Any moment you take on c5, Black ends up with an isolated pawn on d5.",
+         "basis": "said",
+         "id": "B1.1",
+         "t": 495.4,
+         "board": "rnbqkbnr/pp3ppp/8/2pp4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "play": "d4c5"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.exd5",
+         "from": "e4",
+         "to": "d5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/8/2pp4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...exd5",
+         "from": "e6",
+         "to": "d5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/8/2Pp4/8/3B4/PPP2PPP/RNBQK1NR",
+         "move": "5.dxc5",
+         "from": "d4",
+         "to": "c5",
+         "step": 0
+        },
+        {
+         "board": "rnbqk1nr/pp3ppp/8/2bp4/8/3B4/PPP2PPP/RNBQK1NR",
+         "move": "5...Bxc5",
+         "from": "f8",
+         "to": "c5"
+        }
+       ]
+      },
+      {
+       "id": "B2",
+       "name": "Queen takes g2",
+       "when": "...Qxd5 ...Qxg2",
+       "tag": "trap",
+       "moves": "c5 exd5 Qxd5 Nc3 Qxg2 Be4",
+       "from": 500,
+       "cap": "The queen is trapped",
+       "bad": [
+        "g2"
+       ],
+       "arrows": [
+        "e4g2"
+       ],
+       "theme": "Leave it hanging",
+       "why": "The queen hits d4 and g2 at once and looks to be winning a pawn. You let her have it.",
+       "steps": [
+        {
+         "move": "5.Nc3",
+         "from": 528,
+         "kind": "piece",
+         "cap": "Develop, and hit the queen",
+         "bad": [
+          "d5"
+         ],
+         "why": "The knight comes out with a threat, so you gain a move. g2 is left hanging on purpose. His tip: play it in one second, so Black thinks it is a blunder.",
+         "basis": "said",
+         "id": "B2.1",
+         "t": 539.8,
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "play": "b1c3"
+        },
+        {
+         "move": "6.Be4",
+         "from": 543,
+         "kind": "plan",
+         "cap": "The queen has no way out",
+         "bad": [
+          "g2"
+         ],
+         "why": "The bishop guards the rook on h1 and attacks the queen, and she has no safe square. He calls it quite a common trap.",
+         "basis": "said",
+         "id": "B2.2",
+         "t": 546.8,
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3P4/2NB4/PPP2PqP/R1BQK1NR",
+         "play": "d3e4"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.exd5",
+         "from": "e4",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...Qxd5",
+         "from": "d8",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+         "move": "5.Nc3",
+         "from": "b1",
+         "to": "c3",
+         "step": 0
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3P4/2NB4/PPP2PqP/R1BQK1NR",
+         "move": "5...Qxg2",
+         "from": "d5",
+         "to": "g2"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3PB3/2N5/PPP2PqP/R1BQK1NR",
+         "move": "6.Be4",
+         "from": "d3",
+         "to": "e4",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "B3",
+       "name": "Queen takes d4, checks",
+       "when": "...Qxd4 ...Qe5+",
+       "moves": "c5 exd5 Qxd5 Nc3 Qxd4 Nb5 Qe5+ Ne2",
+       "from": 581,
+       "cap": "She keeps running, c7 stays weak",
+       "bad": [
+        "e5",
+        "c7"
+       ],
+       "theme": "Early queen, weak c7",
+       "why": "Black loses move after move with the queen and still has not solved c7.",
+       "steps": [
+        {
+         "move": "5.Nc3",
+         "kind": "piece",
+         "cap": "Develop, and hit the queen",
+         "bad": [
+          "d5"
+         ],
+         "why": "The same first move whichever pawn she wants.",
+         "basis": "said",
+         "id": "B3.1",
+         "t": 580.8,
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "play": "b1c3"
+        },
+        {
+         "move": "6.Nb5",
+         "kind": "piece",
+         "cap": "Hit the queen, aim at c7",
+         "bad": [
+          "c7"
+         ],
+         "arrows": [
+          "b5c7",
+          "b5d4"
+         ],
+         "why": "The knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. He links it to the Scotch, where the same thing happens.",
+         "basis": "said",
+         "id": "B3.2",
+         "t": 602.8,
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+         "play": "c3b5"
+        },
+        {
+         "move": "7.Ne2",
+         "from": 605,
+         "kind": "piece",
+         "cap": "Cover the check; Bf4 comes next",
+         "bad": [
+          "e5"
+         ],
+         "why": "The kingside knight goes to e2, not its usual f3, because here it covers the check and comes into play in one move. Her guard on c7 is only temporary: Bf4 comes next and hits her again. (Other moves also cover the check; this is his choice.)",
+         "basis": "said",
+         "id": "B3.3",
+         "t": 612.2,
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np1q3/8/3B4/PPP2PPP/R1BQK1NR",
+         "play": "g1e2"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.exd5",
+         "from": "e4",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...Qxd5",
+         "from": "d8",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+         "move": "5.Nc3",
+         "from": "b1",
+         "to": "c3",
+         "step": 0
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+         "move": "5...Qxd4",
+         "from": "d5",
+         "to": "d4"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np5/3q4/3B4/PPP2PPP/R1BQK1NR",
+         "move": "6.Nb5",
+         "from": "c3",
+         "to": "b5",
+         "step": 1
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np1q3/8/3B4/PPP2PPP/R1BQK1NR",
+         "move": "6...Qe5+",
+         "from": "d4",
+         "to": "e5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np1q3/8/3B4/PPP1NPPP/R1BQK2R",
+         "move": "7.Ne2",
+         "from": "g1",
+         "to": "e2",
+         "step": 2
+        }
+       ]
+      },
+      {
+       "id": "B4",
+       "name": "Queen takes d4, retreats",
+       "when": "...Qxd4 ...Qd8",
+       "moves": "c5 exd5 Qxd5 Nc3 Qxd4 Nb5 Qd8 Bf4 Na6 Qe2",
+       "from": 624,
+       "cap": "A pawn for a big lead",
+       "good": [
+        "f4",
+        "b5",
+        "e2"
+       ],
+       "bad": [
+        "a6"
+       ],
+       "theme": "Early queen, weak c7",
+       "why": "You gave a pawn and are far ahead in development. He calls the knight on a6 very ugly.",
+       "steps": [
+        {
+         "move": "6.Nb5",
+         "kind": "piece",
+         "cap": "Hit the queen, aim at c7",
+         "bad": [
+          "c7"
+         ],
+         "arrows": [
+          "b5c7",
+          "b5d4"
+         ],
+         "why": "The same move as in B3: the knight hits the queen on d4 and eyes c7, which her early trip left unguarded. Landing there would hit the king and the rook. He links it to the Scotch, where the same thing happens.",
+         "basis": "said",
+         "id": "B4.1",
+         "t": 623.8,
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+         "play": "c3b5"
+        },
+        {
+         "move": "7.Bf4",
+         "kind": "piece",
+         "cap": "A second piece aims at c7",
+         "bad": [
+          "c7"
+         ],
+         "arrows": [
+          "f4c7"
+         ],
+         "why": "Now two pieces hit c7, so Black has to defend with the knight on a6.",
+         "basis": "said",
+         "id": "B4.2",
+         "t": 627.8,
+         "board": "rnbqkbnr/pp3ppp/4p3/1Np5/8/3B4/PPP2PPP/R1BQK1NR",
+         "play": "c1f4"
+        },
+        {
+         "move": "8.Qe2",
+         "kind": "piece",
+         "cap": "Clear the way: castle long",
+         "arrows": [
+          "e1c1"
+         ],
+         "why": "The queen steps off d1 so you can castle long. He calls the move very unpleasant for Black.",
+         "basis": "said",
+         "id": "B4.3",
+         "t": 634.2,
+         "board": "r1bqkbnr/pp3ppp/n3p3/1Np5/5B2/3B4/PPP2PPP/R2QK1NR",
+         "play": "d1e2"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.exd5",
+         "from": "e4",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...Qxd5",
+         "from": "d8",
+         "to": "d5"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+         "move": "5.Nc3",
+         "from": "b1",
+         "to": "c3"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+         "move": "5...Qxd4",
+         "from": "d5",
+         "to": "d4"
+        },
+        {
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np5/3q4/3B4/PPP2PPP/R1BQK1NR",
+         "move": "6.Nb5",
+         "from": "c3",
+         "to": "b5",
+         "step": 0
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/1Np5/8/3B4/PPP2PPP/R1BQK1NR",
+         "move": "6...Qd8",
+         "from": "d4",
+         "to": "d8"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/1Np5/5B2/3B4/PPP2PPP/R2QK1NR",
+         "move": "7.Bf4",
+         "from": "c1",
+         "to": "f4",
+         "step": 1
+        },
+        {
+         "board": "r1bqkbnr/pp3ppp/n3p3/1Np5/5B2/3B4/PPP2PPP/R2QK1NR",
+         "move": "7...Na6",
+         "from": "b8",
+         "to": "a6"
+        },
+        {
+         "board": "r1bqkbnr/pp3ppp/n3p3/1Np5/5B2/3B4/PPP1QPPP/R3K1NR",
+         "move": "8.Qe2",
+         "from": "d1",
+         "to": "e2",
+         "step": 2
+        }
+       ]
+      },
+      {
+       "id": "B5",
+       "name": "Pawn takes d4",
+       "when": "...cxd4",
+       "moves": "c5 exd5 cxd4 Bb5+ Bd7 dxe6 Bxb5 exf7+ Kxf7 Qh5+",
+       "from": 657,
+       "cap": "Pawn up, king in the open",
+       "bad": [
+        "f7"
+       ],
+       "arrows": [
+        "h5b5"
+       ],
+       "why": "The queen checks and hits the bishop on b5, so you win the piece back and stay a pawn up.",
+       "steps": [
+        {
+         "move": "5.Bb5+",
+         "from": 662,
+         "kind": "piece",
+         "cap": "The d3 bishop checks first",
+         "why": "Check before anything else, and the bishop leaves d3 with a purpose.",
+         "basis": "ours",
+         "id": "B5.1",
+         "t": 682.6,
+         "board": "rnbqkbnr/pp3ppp/4p3/3P4/3p4/3B4/PPP2PPP/RNBQK1NR",
+         "play": "d3b5"
+        },
+        {
+         "move": "6.dxe6",
+         "from": 683,
+         "kind": "plan",
+         "cap": "Leave the bishop; take e6",
+         "bad": [
+          "b5"
+         ],
+         "why": "Let him take on b5. If he plays 6...fxe6 instead, he has a very bad pawn structure.",
+         "basis": "said",
+         "id": "B5.2",
+         "t": 695.6,
+         "board": "rn1qkbnr/pp1b1ppp/4p3/1B1P4/3p4/8/PPP2PPP/RNBQK1NR",
+         "play": "d5e6"
+        },
+        {
+         "move": "7.exf7+",
+         "kind": "plan",
+         "cap": "Pull the king out",
+         "bad": [
+          "e8"
+         ],
+         "why": "Black can no longer castle.",
+         "basis": "said",
+         "id": "B5.3",
+         "t": 698.4,
+         "board": "rn1qkbnr/pp3ppp/4P3/1b6/3p4/8/PPP2PPP/RNBQK1NR",
+         "play": "e6f7"
+        },
+        {
+         "move": "8.Qh5+",
+         "kind": "piece",
+         "cap": "Check, and hit the bishop",
+         "bad": [
+          "b5"
+         ],
+         "arrows": [
+          "h5b5"
+         ],
+         "why": "The queen checks along the diagonal and looks along the row to b5.",
+         "basis": "said",
+         "id": "B5.4",
+         "t": 700.8,
+         "board": "rn1q1bnr/pp3kpp/8/1b6/3p4/8/PPP2PPP/RNBQK1NR",
+         "play": "d1h5"
+        }
+       ],
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/2pP4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.exd5",
+         "from": "e4",
+         "to": "d5"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/3P4/3p4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "rnbqkbnr/pp3ppp/4p3/1B1P4/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "5.Bb5+",
+         "from": "d3",
+         "to": "b5",
+         "step": 0
+        },
+        {
+         "board": "rn1qkbnr/pp1b1ppp/4p3/1B1P4/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "5...Bd7",
+         "from": "c8",
+         "to": "d7"
+        },
+        {
+         "board": "rn1qkbnr/pp1b1ppp/4P3/1B6/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "6.dxe6",
+         "from": "d5",
+         "to": "e6",
+         "step": 1
+        },
+        {
+         "board": "rn1qkbnr/pp3ppp/4P3/1b6/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "6...Bxb5",
+         "from": "d7",
+         "to": "b5"
+        },
+        {
+         "board": "rn1qkbnr/pp3Ppp/8/1b6/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "7.exf7+",
+         "from": "e6",
+         "to": "f7",
+         "step": 2
+        },
+        {
+         "board": "rn1q1bnr/pp3kpp/8/1b6/3p4/8/PPP2PPP/RNBQK1NR",
+         "move": "7...Kxf7",
+         "from": "e8",
+         "to": "f7"
+        },
+        {
+         "board": "rn1q1bnr/pp3kpp/8/1b5Q/3p4/8/PPP2PPP/RNB1K1NR",
+         "move": "8.Qh5+",
+         "from": "d1",
+         "to": "h5",
+         "step": 3
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "C",

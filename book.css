@@ -73,6 +73,21 @@ aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100v
 #moveName { font-size: 19px; font-weight: 600; }
 .steps button { padding: 6px 16px; margin-right: 8px; background: #2f3238; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .steps button:disabled { opacity: .35; cursor: default; }
+.lines, .under { grid-column: 1 / -1; display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 18px; }
+.under { padding-top: 16px; border-top: 1px solid var(--line); }
+.under i { font-style: normal; font-weight: 400; color: var(--soft); margin-left: 8px; }
+.ask { grid-column: 1 / -1; margin: -8px 0 0; color: var(--soft); }
+.tile.now .board { outline-color: #f0b35a; }
+b.piece, b.plan { font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }
+b.piece { background: #24405f; color: #b9d6ff; }
+b.plan { background: #4a3a1e; color: #f3cd8f; }
+#loop { display: grid; grid-template-columns: minmax(0, 300px) minmax(86px, 1fr); gap: 0 12px; margin-top: 14px; }
+#loopMoves { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+#loopMoves button { border: 0; background: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+#loopMoves .reply { color: var(--soft); font-weight: 400; }
+#loopMoves [aria-current="true"] { background: #3a3f49; color: var(--ink); }
+#loopNote { grid-column: 1 / -1; min-height: 27px; margin: 10px 0 8px; font-size: 18px; }
+#loop .steps { grid-column: 1 / -1; margin: 0; }
 #more { margin-top: 12px; color: var(--soft); font-size: 15px; }
 #more summary { cursor: pointer; color: var(--link); }
 #more b { color: var(--ink); font-weight: 600; }
