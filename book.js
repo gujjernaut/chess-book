@@ -234,7 +234,8 @@ function lineTiles(sec, idea, video) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
     let box = all.querySelector(`[data-choice="${key}"]`);
     if (!box) {
-      box = el('div', { class: one ? 'choice' : 'choice many', 'data-choice': key }, el('p', { class: 'choicehead' }, `${key}. ${one ? n.name : idea.choices[key]}`, one && n.tag ? el('span', { class: 'trap' }, n.tag) : null), el('div', { class: 'ends' }));
+      box = el('div', { class: one ? 'choice' : 'choice many', 'data-choice': key }, el('p', { class: 'choicehead' }, `${key}. ${one ? n.name : idea.choices[key]}`, one && n.tag ? el('span', { class: 'trap' }, n.tag) : null,
+        idea.often && idea.often[key] ? el('span', { class: 'often', title: 'How often players choose this here, in everyday games on Lichess' }, `${idea.often[key]}% play this`) : null), el('div', { class: 'ends' }));
       all.append(box);
     }
     const t = tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, one ? '' : `${n.id}. ${n.name}`, !one && n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
@@ -250,7 +251,7 @@ function lineTiles(sec, idea, video) {
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
   }
-  return [el('p', { class: 'ask' }, idea.ask), all, under];
+  return [el('p', { class: 'ask' }, idea.ask), all, idea.gaps ? el('p', { class: 'gaps' }, idea.gaps) : '', under].filter(Boolean);
 }
 
 const para = (label, text) => (text ? el('p', {}, el('b', {}, label + ' '), text) : null);

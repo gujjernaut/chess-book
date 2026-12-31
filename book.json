@@ -826,7 +826,12 @@
      ],
      "choices": {
       "A2": "Knight to c6"
-     }
+     },
+     "often": {
+      "A1": 25,
+      "A2": 62
+     },
+     "gaps": "Not in this lesson: at move 5 only a third of players choose ...c5; ...Be7 (18%), ...Bd6 (16%) and ...Nc6 (12%) are the others."
     },
     {
      "id": "B",
@@ -1555,6 +1560,11 @@
      ],
      "choices": {
       "B2": "Queen takes back"
+     },
+     "often": {
+      "B1": 74,
+      "B2": 17,
+      "B3": 8
      }
     },
     {
@@ -2372,7 +2382,12 @@
      ],
      "choices": {
       "C3": "Pawn to c4"
-     }
+     },
+     "often": {
+      "C2": 39,
+      "C3": 5
+     },
+     "gaps": "Not in this lesson: 7...cxd4 (19%), 7...Be7 (12%) and 7...a5 (9%)."
     }
    ],
    "why": {

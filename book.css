@@ -84,6 +84,8 @@ aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100v
 .under { grid-column: 1 / -1; display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 18px; }
 .under { padding-top: 16px; border-top: 1px solid var(--line); }
 .under i { font-style: normal; font-weight: 400; color: var(--soft); margin-left: 8px; }
+.often { display: block; font-weight: 400; font-size: 13px; color: var(--soft); }
+.gaps { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #f0b35a; }
 .ask { grid-column: 1 / -1; margin: -8px 0 0; color: var(--soft); }
 .tile.now .board { outline-color: #f0b35a; }
 b.kind { background: #3a3f49; font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }
