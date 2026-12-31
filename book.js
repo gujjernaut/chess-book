@@ -170,9 +170,10 @@ function verdict(e) {
 function openLine(sec, idea, n, video, btn, at, title) {
   const step = at === undefined ? null : n.steps[at];
   open(btn, { title: title || `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
-    more: [para('Why.', n.why), para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
+    more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
   $('moves').hidden = true; $('loop').hidden = false;
   loop = { line: n, i: 0, ask: idea.short, name: lineName(idea, n) };
+  $('beyond').replaceChildren(...(n.beyond ? [el('b', {}, 'Beyond the lesson: '), n.beyond.short] : [])); $('beyond').hidden = !n.beyond;
   $('loopMoves').replaceChildren(...n.plies.slice(1).map((p, k) => {
     const b = el('button', { type: 'button', 'data-i': k + 1, class: p.step === undefined ? 'reply' : null }, p.move);
     b.addEventListener('click', () => { stopLoop(); drawPly(k + 1); }); return b;

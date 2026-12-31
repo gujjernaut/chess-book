@@ -311,6 +311,10 @@
         "depth": 38,
         "next": "8...Nd5"
        },
+       "beyond": {
+        "short": "The engine is calmer: a small edge",
+        "more": "\"Catastrophic\" is how it felt to the teacher, who lost this endgame himself. With best play Black is only a little worse, but it is hard to play."
+       },
        "plies": [
         {
          "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
@@ -756,7 +760,7 @@
        "bad": [
         "d5"
        ],
-       "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson. The position is still about level, so this is an easy game to play, not a won one.",
+       "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson.",
        "steps": [
         {
          "move": "5.dxc5",
@@ -780,6 +784,10 @@
         "white": 0.0,
         "depth": 50,
         "next": "6.Nf3"
+       },
+       "beyond": {
+        "short": "Comfortable, but not winning yet",
+        "more": "The engine calls the position level. The weak pawn is something to play against for a long time."
        },
        "plies": [
         {
@@ -1565,12 +1573,16 @@
         "b4d3"
        ],
        "theme": "Bishop on d3",
-       "why": "Castling looks natural, but the knight jumps to b4 and goes after the d3 bishop. The teacher calls it unpleasant and wants to keep that bishop. It is not a disaster: you can step back, or let it go and still stand well.",
+       "why": "Castling looks natural, but the knight jumps to b4 and goes after the d3 bishop. The teacher calls it unpleasant: he wants to keep that bishop.",
        "steps": [],
        "engine": {
         "white": 1.1,
         "depth": 38,
         "next": "9.Nf4"
+       },
+       "beyond": {
+        "short": "Not a disaster if you forget a3",
+        "more": "You can step back, or let the bishop go. The engine still likes your position."
        },
        "plies": [
         {
@@ -1612,7 +1624,7 @@
        "choice": 1,
        "moves": "Qb6 b4 cxd4 cxd4 Nxd4 Be3",
        "from": 800,
-       "cap": "The knight is pinned",
+       "cap": "Pin the knight and win it",
        "bad": [
         "d4"
        ],
@@ -1620,7 +1632,7 @@
         "e3b6"
        ],
        "theme": "Leave it hanging",
-       "why": "If the knight runs, your bishop hits the queen and you win a piece. The lesson stops there, but Black has a better try: 10...Bxb4+ 11.axb4 Qxb4+, a bishop for pawns. Then block with the b1 knight on d2, not on c3, and you are still clearly better. If Black never takes on d4, the lesson draws bishop to e3 and knight to c3, then f4 and f5.",
+       "why": "The teacher's point: pin and win a piece. If the knight runs, your bishop hits the queen. The student finds that 71% of players take on d4 here. If Black does not, the lesson draws bishop to e3 and knight to c3, then f4 and f5.",
        "steps": [
         {
          "move": "8.b4",
@@ -1653,7 +1665,7 @@
          "bad": [
           "d4"
          ],
-         "why": "The bishop comes out and lines up the knight with the queen behind it. Watch for 10...Bxb4+, Black's best way out.",
+         "why": "The bishop comes out and lines up the knight with the queen behind it.",
          "basis": "said",
          "id": "C2.2",
          "t": 857.0,
@@ -1665,6 +1677,10 @@
         "white": 1.8,
         "depth": 36,
         "next": "10...Bxb4+"
+       },
+       "beyond": {
+        "short": "Black has an escape: 10...Bxb4+",
+        "more": "After 11.axb4 Qxb4+ Black has given a bishop for pawns, so you do not simply win a piece. Block with the b1 knight on d2, not on c3, and you are still clearly better."
        },
        "plies": [
         {
@@ -1772,6 +1788,10 @@
         "white": 0.9,
         "depth": 32,
         "next": "10...f5"
+       },
+       "beyond": {
+        "short": "Strong, but not mate by force",
+        "more": "Black's best answer is 10...f5, blocking the pawns, and then you are a little better. Without it, the attack comes quickly."
        },
        "plies": [
         {
