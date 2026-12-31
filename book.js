@@ -94,7 +94,7 @@ function open(from, o) {
   $('sideCap').textContent = o.cap || '';
   now = { steps: o.steps, i: o.at || 0 }; showStep();
   $('moreBody').replaceChildren(...o.more.filter(Boolean)); $('more').open = false; $('more').hidden = !o.more.filter(Boolean).length;
-  if (NARROW.matches) $('side').scrollIntoView({ block: 'start' });   // on a phone the video sits above the boards: go to it
+  if (NARROW.matches) $('side').scrollIntoView({ block: 'start', behavior: 'instant' });   // on a phone the video sits above the boards: go to it
   jump(o.t, o.video);
 }
 
@@ -209,7 +209,7 @@ function opening(sec) {
       const pic = picture(p);
       strip.append(tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b)));
     }
-    strip.scrollIntoView({ block: 'nearest' });
+    if (!NARROW.matches) strip.scrollIntoView({ block: 'nearest' });
   }, { 'aria-expanded': 'false', 'aria-controls': sec.id + '-strip' }));
   row.append(...tiles);
   return el('section', { id: sec.id }, el('h2', {}, sec.title), row, strip);
@@ -331,7 +331,7 @@ $('home').addEventListener('click', e => { e.preventDefault(); $('nav').firstChi
 $('back').addEventListener('click', () => { if (now.i > 0) { now.i--; showStep(); } });
 $('next').addEventListener('click', () => { if (now.i < now.steps.length - 1) { now.i++; showStep(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('side').hidden) $('close').click(); });
-$('close').addEventListener('click', () => { const at = document.querySelector('.tile.on'); $('side').hidden = true; if (NARROW.matches && at) at.scrollIntoView({ block: 'center' }); if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
+$('close').addEventListener('click', () => { const at = document.querySelector('.tile.on'); $('side').hidden = true; if (NARROW.matches && at) at.scrollIntoView({ block: 'center', behavior: 'instant' }); if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
 
 if (location.protocol === 'file:') { $('problem').textContent = 'Start this page with: python serve.py'; $('problem').hidden = false; }
 else start().catch(e => { $('problem').textContent = `Could not load the book: ${e.message}`; $('problem').hidden = false; });
