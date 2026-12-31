@@ -297,6 +297,7 @@ function openTheme(row, opening, pic, btn) {
 
 // Five pages: the four chapters and the theme index. The tabs at the top switch between them from anywhere;
 // a chapter's name in the contents opens it, and closes it again.
+const folds = [];      // one per opening: closes whatever is unfolded there
 let chapter = null;
 const THEMES = 5;
 
@@ -309,7 +310,17 @@ function tabs() {
   });
 }
 
+function closeSide() {
+  const at = document.querySelector('.tile.on'), hidden = $('side').hidden;
+  stopLoop(); $('side').hidden = true;
+  if (NARROW.matches && at && at.offsetParent) at.scrollIntoView({ block: 'center', behavior: 'instant' });
+  if (popped) popped.close(); else if (ready && !hidden) { if (rest) { clearInterval(rest.timer); rest = null; applySound(player); } player.pauseVideo(); }
+  document.querySelectorAll('.tile.on, .tile.now').forEach(x => x.classList.remove('on', 'now'));
+}
+
+// The rule at every level (his, 2026-12-31): opening a parent closes its siblings and shows its own children afresh.
 function showChapter(n) {
+  if (chapter !== null && chapter !== n) { folds.forEach(f => f()); closeSide(); }
   chapter = n;
   for (const b of document.querySelectorAll('.chapter > button')) b.setAttribute('aria-expanded', String(Number(b.dataset.chapter) === n));
   for (const p of document.querySelectorAll('.page')) p.hidden = Number(p.dataset.chapter) !== n;
@@ -348,30 +359,45 @@ function page(c) {
   return box;
 }
 
+// The setup board and A, B, C are pages of one book: opening one closes whatever was open, in this opening and in the others,
+// and shows its own pictures underneath, afresh.
+
 function opening(sec) {
   const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
-  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, b => openMoves(b, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
-    steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] }, { ...sec.pic, lead: leadIn(sec.pic) })));
-  const fold = () => { tiles.forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
-  const tiles = sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
+  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
+  folds.push(fold);
+  const flip = (btn, title, ...inside) => {
+    const top = btn.getBoundingClientRect().top;
+    folds.forEach(f => f());
+    if (inside.length) {
+      strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
+      strip.append(el('p', { class: 'striphead' }, el('span', {}, title), shut), ...inside);
+    }
+    if (NARROW.matches) return;                                      // on a phone we have just gone to the video
+    window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: 'instant' });      // something above may have closed: keep this board where it was
+    if (inside.length) strip.scrollIntoView({ block: 'nearest' });
+  };
+  const attrs = { 'aria-expanded': 'false', 'aria-controls': sec.id + '-strip' };
+
+  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, btn => {
+    openMoves(btn, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
+      steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] }, { ...sec.pic, lead: leadIn(sec.pic) });
+    flip(btn, sec.why ? sec.why.name : '', ...(sec.why ? lineTiles(sec, sec.why, v) : []));
+  }, attrs));
+
+  row.append(...sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
     const key = (idea.lines || []).find(n => n.plies.some(p => p.board === idea.pic.board));      // the line the idea's picture comes from: how it came about
     if (key) openLine(sec, idea, key, v, btn, undefined, `${sec.title} ${idea.id}: ${idea.name} (${key.id})`);
     else openMoves(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
       steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
       more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] }, { ...idea.pic, lead: leadIn(idea.pic) });
-    if (btn.getAttribute('aria-expanded') === 'true') return;      // already unfolded: the click just plays its moment again
-    fold(); strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
-    const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
-    strip.append(el('p', { class: 'striphead' }, el('span', {}, `${idea.id}. ${idea.name}`), shut));
-    if (idea.lines) strip.append(...lineTiles(sec, idea, v));
-    else for (const p of marks.shapes.find(s => s.id === idea.id).positions) {
+    flip(btn, `${idea.id}. ${idea.name}`, ...(idea.lines ? lineTiles(sec, idea, v) : marks.shapes.find(s => s.id === idea.id).positions.map(p => {
       const pic = picture(p);
-      strip.append(tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b)));
-    }
-    if (!NARROW.matches) strip.scrollIntoView({ block: 'nearest' });
-  }, { 'aria-expanded': 'false', 'aria-controls': sec.id + '-strip' }));
-  row.append(...tiles);
+      return tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b));
+    })));
+  }, attrs)));
   return el('section', { id: sec.id }, el('h2', {}, sec.title), row, strip);
 }
 
@@ -498,7 +524,7 @@ $('home').addEventListener('click', e => { e.preventDefault(); $('nav').firstChi
 $('back').addEventListener('click', () => { if (now.i > 0) { now.i--; showStep(); } });
 $('next').addEventListener('click', () => { if (now.i < now.steps.length - 1) { now.i++; showStep(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('side').hidden) $('close').click(); });
-$('close').addEventListener('click', () => { const at = document.querySelector('.tile.on'); stopLoop(); $('side').hidden = true; if (NARROW.matches && at) at.scrollIntoView({ block: 'center', behavior: 'instant' }); if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
+$('close').addEventListener('click', closeSide);
 
 if (location.protocol === 'file:') { $('problem').textContent = 'Start this page with: python serve.py'; $('problem').hidden = false; }
 else start().catch(e => { $('problem').textContent = `Could not load the book: ${e.message}`; $('problem').hidden = false; });
