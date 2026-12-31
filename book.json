@@ -2378,11 +2378,78 @@
    "why": {
     "id": "S",
     "name": "Why bishop to d3?",
-    "ask": "Three ways to look after e4 on move 3. The first two each cost you something.",
+    "ask": "He picks the bishop. The two knight moves also look after e4, but each one costs you something.",
     "short": "What do you play on move 3?",
     "lines": [
      {
       "id": "S1",
+      "name": "Bishop to d3",
+      "when": "3.Bd3",
+      "choice": 0,
+      "moves": "d4 d5 Bd3",
+      "from": 159,
+      "cap": "Guards e4, keeps c3 free",
+      "good": [
+       "d3",
+       "e4"
+      ],
+      "theme": "Bishop on d3",
+      "why": "It keeps the c-pawn free and leaves the c1 bishop and the queen their ways out. The teacher never took this move seriously, then was badly beaten by it.",
+      "steps": [
+       {
+        "move": "3.Bd3",
+        "kind": [
+         "piece"
+        ],
+        "cap": "None of your pieces shut in",
+        "good": [
+         "e4"
+        ],
+        "why": "The bishop looks after e4 and leaves everything else free.",
+        "basis": "said",
+        "id": "S1.1",
+        "t": 160.2,
+        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR",
+        "play": "f1d3"
+       }
+      ],
+      "engine": {
+       "white": -0.1,
+       "depth": 60,
+       "next": "3...dxe4"
+      },
+      "beyond": {
+       "short": "The engine slightly prefers the knight moves",
+       "more": "All three are sound. With best play bishop to d3 is about level. Its strength is that it is simple, and that few opponents have prepared for it."
+      },
+      "plies": [
+       {
+        "board": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR",
+        "move": ""
+       },
+       {
+        "board": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR",
+        "move": "2.d4",
+        "from": "d2",
+        "to": "d4"
+       },
+       {
+        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR",
+        "move": "2...d5",
+        "from": "d7",
+        "to": "d5"
+       },
+       {
+        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+        "move": "3.Bd3",
+        "from": "f1",
+        "to": "d3",
+        "step": 0
+       }
+      ]
+     },
+     {
+      "id": "S2",
       "name": "Knight to c3",
       "when": "3.Nc3",
       "tag": "why not",
@@ -2429,7 +2496,7 @@
       ]
      },
      {
-      "id": "S2",
+      "id": "S3",
       "name": "Knight to d2",
       "when": "3.Nd2",
       "tag": "why not",
@@ -2481,73 +2548,6 @@
         "move": "4.c3",
         "from": "c2",
         "to": "c3"
-       }
-      ]
-     },
-     {
-      "id": "S3",
-      "name": "Bishop to d3",
-      "when": "3.Bd3",
-      "choice": 0,
-      "moves": "d4 d5 Bd3",
-      "from": 159,
-      "cap": "Guards e4, keeps c3 free",
-      "good": [
-       "d3",
-       "e4"
-      ],
-      "theme": "Bishop on d3",
-      "why": "It keeps the c-pawn free and leaves the c1 bishop and the queen their ways out. The teacher never took this move seriously, then was badly beaten by it.",
-      "steps": [
-       {
-        "move": "3.Bd3",
-        "kind": [
-         "piece"
-        ],
-        "cap": "None of your pieces shut in",
-        "good": [
-         "e4"
-        ],
-        "why": "The bishop looks after e4 and leaves everything else free.",
-        "basis": "said",
-        "id": "S3.1",
-        "t": 160.2,
-        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR",
-        "play": "f1d3"
-       }
-      ],
-      "engine": {
-       "white": -0.1,
-       "depth": 60,
-       "next": "3...dxe4"
-      },
-      "beyond": {
-       "short": "The engine slightly prefers the knight moves",
-       "more": "All three are sound. With best play bishop to d3 is about level. Its strength is that it is simple, and that few opponents have prepared for it."
-      },
-      "plies": [
-       {
-        "board": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR",
-        "move": ""
-       },
-       {
-        "board": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR",
-        "move": "2.d4",
-        "from": "d2",
-        "to": "d4"
-       },
-       {
-        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR",
-        "move": "2...d5",
-        "from": "d7",
-        "to": "d5"
-       },
-       {
-        "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
-        "move": "3.Bd3",
-        "from": "f1",
-        "to": "d3",
-        "step": 0
        }
       ]
      }

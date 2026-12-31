@@ -199,9 +199,9 @@ function verdict(e) {
 // Any other picture: the last moves that led to it, or a position's own moves, with its caption
 function openMoves(btn, o, n) { open(btn, { ...o, wait: true }); startLoop({ steps: [], choice: 0, ...n }, { name: n.cap }); }
 
-function openLine(sec, idea, n, video, btn, at, title) {
+function openLine(sec, idea, n, video, btn, at) {
   const step = at === undefined ? null : n.steps[at];
-  open(btn, { title: title || `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
+  open(btn, { title: `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
     more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
   startLoop(n, { ask: idea.short, name: lineName(idea, n), at });
 }
@@ -246,7 +246,7 @@ function lineTiles(sec, idea, video) {
         t.querySelector('.cap').prepend(...labels(s.kind)); return t;
       }));
       openLine(sec, idea, n, video, b);
-      if (!NARROW.matches) under.scrollIntoView({ block: 'nearest' });
+      if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
   }
@@ -298,6 +298,7 @@ function openTheme(row, opening, pic, btn) {
 // Five pages: the four chapters and the theme index. The tabs at the top switch between them from anywhere;
 // a chapter's name in the contents opens it, and closes it again.
 const folds = [];      // one per opening: closes whatever is unfolded there
+let settling = false;  // a parent is opening its first child: the parent decides where the page stands
 let chapter = null;
 const THEMES = 5;
 
@@ -367,37 +368,35 @@ function opening(sec) {
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
   const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
   folds.push(fold);
-  const flip = (btn, title, ...inside) => {
+  // Children there? Open on the first one, highlighted, so that what plays is always a tile he can see. None? The board plays its own moves.
+  const flip = (btn, title, own, ...inside) => {
     const top = btn.getBoundingClientRect().top;
     folds.forEach(f => f());
     if (inside.length) {
       strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
       const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
       strip.append(el('p', { class: 'striphead' }, el('span', {}, title), shut), ...inside);
-    }
+      settling = true; strip.querySelector('.tile').click(); settling = false;
+    } else own();
     if (NARROW.matches) return;                                      // on a phone we have just gone to the video
     window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: 'instant' });      // something above may have closed: keep this board where it was
     if (inside.length) strip.scrollIntoView({ block: 'nearest' });
   };
   const attrs = { 'aria-expanded': 'false', 'aria-controls': sec.id + '-strip' };
 
-  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, btn => {
-    openMoves(btn, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
-      steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] }, { ...sec.pic, lead: leadIn(sec.pic) });
-    flip(btn, sec.why ? sec.why.name : '', ...(sec.why ? lineTiles(sec, sec.why, v) : []));
-  }, attrs));
+  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, btn => flip(btn, sec.why ? sec.why.name : '',
+    () => openMoves(btn, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
+      steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] }, { ...sec.pic, lead: leadIn(sec.pic) }),
+    ...(sec.why ? lineTiles(sec, sec.why, v) : [])), attrs));
 
-  row.append(...sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
-    const key = (idea.lines || []).find(n => n.plies.some(p => p.board === idea.pic.board));      // the line the idea's picture comes from: how it came about
-    if (key) openLine(sec, idea, key, v, btn, undefined, `${sec.title} ${idea.id}: ${idea.name} (${key.id})`);
-    else openMoves(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
+  row.append(...sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => flip(btn, `${idea.id}. ${idea.name}`,
+    () => openMoves(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
       steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
-      more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] }, { ...idea.pic, lead: leadIn(idea.pic) });
-    flip(btn, `${idea.id}. ${idea.name}`, ...(idea.lines ? lineTiles(sec, idea, v) : (marks.shapes.find(s => s.id === idea.id)?.positions || []).map(p => {
+      more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] }, { ...idea.pic, lead: leadIn(idea.pic) }),
+    ...(idea.lines ? lineTiles(sec, idea, v) : (marks.shapes.find(s => s.id === idea.id)?.positions || []).map(p => {
       const pic = picture(p);
       return tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b));
-    })));
-  }, attrs)));
+    }))), attrs)));
   return el('section', { id: sec.id }, el('h2', {}, sec.title), row, strip);
 }
 
