@@ -112,7 +112,7 @@ function open(from, o) {
    starting the video stops the loop, and starting the loop stops the video. */
 
 let loop = null;
-const KIND = { piece: 'Piece', plan: 'Plan' };
+const labels = kinds => (kinds || []).map(k => el('b', { class: `kind ${k}` }, k[0].toUpperCase() + k.slice(1)));   // a move can be both, or something else
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
 
 function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
@@ -135,7 +135,7 @@ function drawPly(i, slide) {
   // the words stay up while Black replies, until the next one takes over
   const said = last ? { cap: n.cap } : step || (i > 2 ? loop.said ? null : { cap: n.name } : { cap: i ? loop.ask : 'Your setup' });
   loop.said = i > 2 && (loop.said || !!step);
-  if (said) $('loopNote').replaceChildren(...[said.kind ? el('b', { class: said.kind }, KIND[said.kind]) : null, said.cap].filter(Boolean));
+  if (said) $('loopNote').replaceChildren(...[...labels(said.kind), said.cap]);
 }
 
 function tick() {
@@ -175,7 +175,7 @@ function lineTiles(sec, idea, video) {
       under.hidden = false;
       under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${n.name} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
         const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
-        t.querySelector('.cap').prepend(el('b', { class: s.kind }, KIND[s.kind])); return t;
+        t.querySelector('.cap').prepend(...labels(s.kind)); return t;
       }));
       openLine(sec, idea, n, video, b);
       if (!NARROW.matches) under.scrollIntoView({ block: 'nearest' });

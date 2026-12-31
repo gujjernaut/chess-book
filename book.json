@@ -179,7 +179,9 @@
        "steps": [
         {
          "move": "5.dxc5",
-         "kind": "plan",
+         "kind": [
+          "plan"
+         ],
          "cap": "Leaves him an isolated pawn",
          "bad": [
           "d5"
@@ -250,7 +252,10 @@
         {
          "move": "5.Nc3",
          "from": 528,
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "Develop, and hit the queen",
          "bad": [
           "d5"
@@ -265,7 +270,9 @@
         {
          "move": "6.Be4",
          "from": 543,
-         "kind": "plan",
+         "kind": [
+          "plan"
+         ],
          "cap": "The queen has no way out",
          "bad": [
           "g2"
@@ -339,7 +346,9 @@
        "steps": [
         {
          "move": "5.Nc3",
-         "kind": "piece",
+         "kind": [
+          "piece"
+         ],
          "cap": "Develop, and hit the queen",
          "bad": [
           "d5"
@@ -353,7 +362,10 @@
         },
         {
          "move": "6.Nb5",
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "Hit the queen, aim at c7",
          "bad": [
           "c7"
@@ -372,7 +384,9 @@
         {
          "move": "7.Ne2",
          "from": 605,
-         "kind": "piece",
+         "kind": [
+          "piece"
+         ],
          "cap": "Cover the check; Bf4 comes next",
          "bad": [
           "e5"
@@ -463,7 +477,10 @@
        "steps": [
         {
          "move": "6.Nb5",
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "Hit the queen, aim at c7",
          "bad": [
           "c7"
@@ -481,7 +498,10 @@
         },
         {
          "move": "7.Bf4",
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "A second piece aims at c7",
          "bad": [
           "c7"
@@ -498,7 +518,10 @@
         },
         {
          "move": "8.Qe2",
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "Clear the way: castle long",
          "arrows": [
           "e1c1"
@@ -599,7 +622,9 @@
         {
          "move": "5.Bb5+",
          "from": 662,
-         "kind": "piece",
+         "kind": [
+          "piece"
+         ],
          "cap": "The d3 bishop checks first",
          "why": "Check before anything else, and the bishop leaves d3 with a purpose.",
          "basis": "ours",
@@ -611,7 +636,9 @@
         {
          "move": "6.dxe6",
          "from": 683,
-         "kind": "plan",
+         "kind": [
+          "plan"
+         ],
          "cap": "Leave the bishop; take e6",
          "bad": [
           "b5"
@@ -625,7 +652,9 @@
         },
         {
          "move": "7.exf7+",
-         "kind": "plan",
+         "kind": [
+          "plan"
+         ],
          "cap": "Pull the king out",
          "bad": [
           "e8"
@@ -639,7 +668,10 @@
         },
         {
          "move": "8.Qh5+",
-         "kind": "piece",
+         "kind": [
+          "piece",
+          "plan"
+         ],
          "cap": "Check, and hit the bishop",
          "bad": [
           "b5"
