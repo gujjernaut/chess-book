@@ -113,7 +113,17 @@ function open(from, o) {
 
 let loop = null;
 const labels = kinds => (kinds || []).map(k => el('b', { class: `kind ${k}` }, k[0].toUpperCase() + k.slice(1)));   // a move can be both, or something else
-const CALM = matchMedia('(prefers-reduced-motion: reduce)');
+// His choice (2026-12-31): a loop starts by itself on a click, and runs at least one and a half times the first version's pace.
+const PACE = { Slow: 1, Medium: 1.6, Fast: 2.5 };
+let pace = 'Medium';
+try { if (PACE[localStorage.getItem('pace')]) pace = localStorage.getItem('pace'); } catch { /* storage is off: use Medium */ }
+const after = (ms, f) => setTimeout(f, ms / PACE[pace]);
+
+function setPace(name) {
+  pace = name; try { localStorage.setItem('pace', name); } catch { /* not kept, that is all */ }
+  for (const b of $('pace').children) b.setAttribute('aria-pressed', String(b.textContent === name));
+  if (loop && loop.running) { clearTimeout(loop.timer); tick(); }
+}
 
 function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
 
@@ -124,44 +134,43 @@ function drawPly(i, slide) {
   loop.i = i;
   const marks = last ? { arrows: n.arrows, good: n.good, bad: n.bad } : {};
   const settle = () => $('loopBoard').replaceChildren(boardPicture({ board: p.board, moved: p.from ? [p.from, p.to] : [], ...marks }));
-  const piece = slide && p.from && !CALM.matches && $('loopBoard').querySelector(`use[data-sq="${p.from}"]`);
+  const piece = slide && p.from && $('loopBoard').querySelector(`use[data-sq="${p.from}"]`);
   if (piece) {
     const a = mid(p.from), b = mid(p.to);
-    piece.parentNode.append(piece); piece.style.transition = 'transform .38s ease-in-out'; piece.getBoundingClientRect();
+    piece.parentNode.append(piece); piece.style.transition = `transform ${.38 / Math.sqrt(PACE[pace])}s ease-in-out`; piece.getBoundingClientRect();
     piece.style.transform = `translate(${b[0] - a[0]}px, ${b[1] - a[1]}px)`;
-    clearTimeout(loop.slide); loop.slide = setTimeout(settle, 400);
+    clearTimeout(loop.slide); loop.slide = setTimeout(settle, 400 / Math.sqrt(PACE[pace]));
   } else { clearTimeout(loop.slide); settle(); }
   for (const b of $('loopMoves').children) b.setAttribute('aria-current', String(Number(b.dataset.i) === i));
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
-  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: n.name });
+  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: loop.name });
   loop.said = i > 0 && (loop.said || !!step);
   if (said) note(said);
 }
 
 function tick() {
   const n = loop.line, i = loop.i, step = n.plies[i].step !== undefined;
-  if (i < n.plies.length - 1) loop.timer = setTimeout(() => { drawPly(i + 1, true); tick(); }, step ? 2300 : i ? 1250 : 1500);
-  else loop.timer = setTimeout(() => {                        // the last move: its own words first, then what the whole line comes to
-    note({ cap: n.cap }); loop.timer = setTimeout(() => { drawPly(0); tick(); }, 3000);
-  }, step ? 2300 : 600);
+  if (i < n.plies.length - 1) loop.timer = after(step ? 2300 : i ? 1250 : 1500, () => { drawPly(i + 1, true); tick(); });
+  else loop.timer = after(step ? 2300 : 600, () => {                        // the last move: its own words first, then what the whole line comes to
+    note({ cap: n.cap }); loop.timer = after(3000, () => { drawPly(0); tick(); });
+  });
 }
 
 function playLoop() { stopLoop(); if (ready && !popped && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
 
-function openLine(sec, idea, n, video, btn, at) {
+function openLine(sec, idea, n, video, btn, at, title) {
   const step = at === undefined ? null : n.steps[at];
-  open(btn, { title: `${sec.title} ${n.id}: ${n.name}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
+  open(btn, { title: title || `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
     more: [para('Why.', n.why), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
   $('moves').hidden = true; $('loop').hidden = false;
-  loop = { line: n, i: 0, ask: idea.short };
+  loop = { line: n, i: 0, ask: idea.short, name: lineName(idea, n) };
   $('loopMoves').replaceChildren(...n.plies.slice(1).map((p, k) => {
     const b = el('button', { type: 'button', 'data-i': k + 1, class: p.step === undefined ? 'reply' : null }, p.move);
     b.addEventListener('click', () => { stopLoop(); drawPly(k + 1); }); return b;
   }));
-  if (step) { const k = n.plies.findIndex(p => p.step === at); drawPly(k - 1); loop.timer = setTimeout(() => drawPly(k, true), 500); $('loopPlay').textContent = '▶ Play'; }   // one move, then it stays
-  else { drawPly(0); if (CALM.matches) $('loopPlay').textContent = '▶ Play'; else playLoop(); }
+  drawPly(step ? n.plies.findIndex(p => p.step === at) - 1 : 0); playLoop();      // a step starts at its own move and carries on from there
 }
 
 function themeLink(name) {
@@ -170,21 +179,31 @@ function themeLink(name) {
   return el('p', {}, b);
 }
 
-// B unfolds into B1, B2, B3; each of those into its steps, B1.1, B1.2
+// "Queen takes back, then takes g2"
+const lineName = (idea, n) => { const c = idea.choices[n.id.replace(/[a-z]$/, '')]; return c ? `${c}, ${n.name[0].toLowerCase()}${n.name.slice(1)}` : n.name; };
+
+// B unfolds into Black's choices, B1, B2, B3; a choice after which the game splits again into its endings, B2a, B2b; each of those into its steps, B2a.1
 function lineTiles(sec, idea, video) {
   const under = el('div', { class: 'under', hidden: '' }), all = el('div', { class: 'lines' });
+  const every = [];
   for (const n of idea.lines) {
-    const end = n.plies[n.plies.length - 1];
-    all.append(tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, `${n.id}. ${n.name}`, n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
-      for (const x of all.children) x.setAttribute('aria-expanded', String(x === b));
-      under.hidden = false;
-      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${n.name} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
+    const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
+    let box = all.querySelector(`[data-choice="${key}"]`);
+    if (!box) {
+      box = el('div', { class: one ? 'choice' : 'choice many', 'data-choice': key }, el('p', { class: 'choicehead' }, `${key}. ${one ? n.name : idea.choices[key]}`, one && n.tag ? el('span', { class: 'trap' }, n.tag) : null), el('div', { class: 'ends' }));
+      all.append(box);
+    }
+    const t = tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, one ? '' : `${n.id}. ${n.name}`, !one && n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
+      for (const x of every) x.setAttribute('aria-expanded', String(x === b));
+      under.hidden = !n.steps.length;
+      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
         const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s.kind)); return t;
       }));
       openLine(sec, idea, n, video, b);
       if (!NARROW.matches) under.scrollIntoView({ block: 'nearest' });
-    }, { 'aria-expanded': 'false' }));
+    }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
+    every.push(t); box.lastChild.append(t);
   }
   return [el('p', { class: 'ask' }, idea.ask), all, under];
 }
@@ -289,7 +308,9 @@ function opening(sec) {
     steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] })));
   const fold = () => { tiles.forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
   const tiles = sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
-    open(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
+    const key = (idea.lines || []).find(n => n.plies.some(p => p.board === idea.pic.board));      // the line the idea's picture comes from: how it came about
+    if (key) openLine(sec, idea, key, v, btn, undefined, `${sec.title} ${idea.id}: ${idea.name} (${key.id})`);
+    else open(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
       steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
       more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] });
     if (btn.getAttribute('aria-expanded') === 'true') return;      // already unfolded: the click just plays its moment again
@@ -422,6 +443,8 @@ async function start() {
 }
 
 if ('documentPictureInPicture' in window) { $('pop').hidden = false; $('pop').addEventListener('click', () => { if (popped) { popped.putBack = true; popped.close(); } else popOut(); }); }
+$('pace').append(...Object.keys(PACE).map(name => { const b = el('button', { type: 'button' }, name); b.addEventListener('click', () => setPace(name)); return b; }));
+setPace(pace);
 $('loopPlay').addEventListener('click', () => (loop.running ? stopLoop() : playLoop()));
 $('loopBack').addEventListener('click', () => { stopLoop(); drawPly(Math.max(0, loop.i - 1)); });
 $('loopNext').addEventListener('click', () => { stopLoop(); if (loop.i < loop.line.plies.length - 1) drawPly(loop.i + 1, true); });
