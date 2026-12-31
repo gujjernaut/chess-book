@@ -160,10 +160,17 @@ function tick() {
 
 function playLoop() { stopLoop(); if (ready && !popped && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
 
+// Lichess's public analysis of where the line ends, in words first
+function verdict(e) {
+  if (!e || typeof e.white !== 'number') return null;
+  const w = e.white, how = Math.abs(w) < .3 ? 'about level' : w < 0 ? 'better for Black' : w < 1 ? 'a little better for you' : w < 2.5 ? 'clearly better for you' : 'close to winning for you';
+  return `At the end of this line it is ${how} (${w > 0 ? '+' : ''}${w.toFixed(1)}). Best next: ${e.next}.`;
+}
+
 function openLine(sec, idea, n, video, btn, at, title) {
   const step = at === undefined ? null : n.steps[at];
   open(btn, { title: title || `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
-    more: [para('Why.', n.why), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
+    more: [para('Why.', n.why), para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
   $('moves').hidden = true; $('loop').hidden = false;
   loop = { line: n, i: 0, ask: idea.short, name: lineName(idea, n) };
   $('loopMoves').replaceChildren(...n.plies.slice(1).map((p, k) => {

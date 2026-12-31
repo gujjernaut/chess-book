@@ -200,6 +200,11 @@
          "play": "g1e2"
         }
        ],
+       "engine": {
+        "white": -0.1,
+        "depth": 52,
+        "next": "6...Be7"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -301,6 +306,11 @@
          "play": "e2d4"
         }
        ],
+       "engine": {
+        "white": 0.6,
+        "depth": 38,
+        "next": "8...Nd5"
+       },
        "plies": [
         {
          "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
@@ -404,6 +414,11 @@
          "play": "e3d4"
         }
        ],
+       "engine": {
+        "white": 1.2,
+        "depth": 34,
+        "next": "10...Be7"
+       },
        "plies": [
         {
          "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
@@ -534,6 +549,11 @@
          "play": "e1c1"
         }
        ],
+       "engine": {
+        "white": 1.1,
+        "depth": 32,
+        "next": "11...Bd7"
+       },
        "plies": [
         {
          "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
@@ -637,6 +657,11 @@
          "play": "d1e2"
         }
        ],
+       "engine": {
+        "white": 0.3,
+        "depth": 34,
+        "next": "10...Nxf3+"
+       },
        "plies": [
         {
          "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
@@ -731,7 +756,7 @@
        "bad": [
         "d5"
        ],
-       "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson.",
+       "why": "The d5 pawn has no pawn beside it to guard it: a long-term weakness, as they put it in the lesson. The position is still about level, so this is an easy game to play, not a won one.",
        "steps": [
         {
          "move": "5.dxc5",
@@ -751,6 +776,11 @@
         }
        ],
        "choice": 3,
+       "engine": {
+        "white": 0.0,
+        "depth": 50,
+        "next": "6.Nf3"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -843,6 +873,11 @@
         }
        ],
        "choice": 3,
+       "engine": {
+        "white": 5.7,
+        "depth": 44,
+        "next": "6...Qxe4+"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -958,6 +993,11 @@
         }
        ],
        "choice": 3,
+       "engine": {
+        "white": 2.8,
+        "depth": 32,
+        "next": "7...Na6"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -1094,6 +1134,11 @@
         }
        ],
        "choice": 3,
+       "engine": {
+        "white": 2.3,
+        "depth": 46,
+        "next": "8...Nf6"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -1248,6 +1293,11 @@
         }
        ],
        "choice": 3,
+       "engine": {
+        "white": 1.4,
+        "depth": 29,
+        "next": "8...g6"
+       },
        "plies": [
         {
          "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
@@ -1338,6 +1388,730 @@
       "cap": "Storm the king",
       "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
       "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O 10.f4"
+     },
+     "ask": "First the way in, C0. C1 shows what happens if you castle instead of playing a3. Then: does Black go for d4, or push past it with ...c4?",
+     "short": "What does Black do?",
+     "lines": [
+      {
+       "id": "C0",
+       "name": "The way in",
+       "when": "...Nf6 ...Nfd7 ...c5",
+       "choice": 0,
+       "moves": "Nf6 e5 Nfd7 Ne2 c5 c3 Nc6 a3",
+       "from": 735,
+       "cap": "Pawn chain up, bishop safe",
+       "good": [
+        "d3"
+       ],
+       "arrows": [
+        "d3a6",
+        "d3h7"
+       ],
+       "theme": "Bishop on d3",
+       "why": "The student calls it a dream version of the Advance French: your c-pawn is free to hold d4, and nothing blocks your bishop and queen.",
+       "steps": [
+        {
+         "move": "4.e5",
+         "from": 735,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Gain space, push the knight back",
+         "bad": [
+          "f6"
+         ],
+         "why": "The knight has to go to d7, where the teacher calls it very ugly. It is a long way from f5, where it would like to be.",
+         "basis": "said",
+         "id": "C0.1",
+         "t": 735.6,
+         "board": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "play": "e4e5"
+        },
+        {
+         "move": "5.Ne2",
+         "from": 748,
+         "kind": [
+          "piece"
+         ],
+         "cap": "Keeps the f-pawn free to run",
+         "arrows": [
+          "f2f4"
+         ],
+         "why": "On f3 the knight would stand in front of the f-pawn, and pushing that pawn is the plan. From e2 it can go to g3 or f4 later.",
+         "basis": "ours",
+         "id": "C0.2",
+         "t": 757.6,
+         "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "play": "g1e2"
+        },
+        {
+         "move": "6.c3",
+         "from": 756,
+         "kind": [
+          "plan"
+         ],
+         "cap": "The c-pawn holds d4",
+         "good": [
+          "d4",
+          "e5"
+         ],
+         "why": "That is the reward for not putting a knight on c3: the pawn can support the chain.",
+         "basis": "said",
+         "id": "C0.3",
+         "t": 759.8,
+         "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+         "play": "c2c3"
+        },
+        {
+         "move": "7.a3",
+         "from": 763,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Stop ...Nb4, keep the bishop",
+         "good": [
+          "d3"
+         ],
+         "bad": [
+          "b4"
+         ],
+         "why": "The move to remember. Your pawns stand on dark squares and this bishop covers the light ones, working on both sides of the board. C1 shows what happens without a3.",
+         "basis": "said",
+         "id": "C0.4",
+         "t": 795.4,
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "play": "a2a3"
+        }
+       ],
+       "engine": {
+        "white": 0.6,
+        "depth": 42,
+        "next": "7...Nb6"
+       },
+       "plies": [
+        {
+         "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": ""
+        },
+        {
+         "board": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+         "move": "3...Nf6",
+         "from": "g8",
+         "to": "f6"
+        },
+        {
+         "board": "rnbqkb1r/ppp2ppp/4pn2/3pP3/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4.e5",
+         "from": "e4",
+         "to": "e5",
+         "step": 0
+        },
+        {
+         "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "move": "4...Nfd7",
+         "from": "f6",
+         "to": "d7"
+        },
+        {
+         "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+         "move": "5.Ne2",
+         "from": "g1",
+         "to": "e2",
+         "step": 1
+        },
+        {
+         "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+         "move": "5...c5",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "move": "6.c3",
+         "from": "c2",
+         "to": "c3",
+         "step": 2
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "move": "6...Nc6",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": "7.a3",
+         "from": "a2",
+         "to": "a3",
+         "step": 3
+        }
+       ]
+      },
+      {
+       "id": "C1",
+       "name": "Why a3 first?",
+       "when": "castling instead of 7.a3",
+       "tag": "why not",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6",
+       "choice": 0,
+       "moves": "O-O cxd4 cxd4 Nb4",
+       "from": 767,
+       "cap": "He chases your best bishop",
+       "bad": [
+        "b4"
+       ],
+       "arrows": [
+        "b4d3"
+       ],
+       "theme": "Bishop on d3",
+       "why": "Castling looks natural, but the knight jumps to b4 and goes after the d3 bishop. The teacher calls it unpleasant and wants to keep that bishop. It is not a disaster: you can step back, or let it go and still stand well.",
+       "steps": [],
+       "engine": {
+        "white": 1.1,
+        "depth": 38,
+        "next": "9.Nf4"
+       },
+       "plies": [
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQ1RK1",
+         "move": "7.O-O",
+         "from": "e1",
+         "to": "g1"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3p4/2PB4/PP2NPPP/RNBQ1RK1",
+         "move": "7...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3P4/3B4/PP2NPPP/RNBQ1RK1",
+         "move": "8.cxd4",
+         "from": "c3",
+         "to": "d4"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/4p3/3pP3/1n1P4/3B4/PP2NPPP/RNBQ1RK1",
+         "move": "8...Nb4",
+         "from": "c6",
+         "to": "b4"
+        }
+       ]
+      },
+      {
+       "id": "C2",
+       "name": "Queen to b6, takes d4",
+       "when": "...Qb6 ...Nxd4",
+       "tag": "trap",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3",
+       "choice": 1,
+       "moves": "Qb6 b4 cxd4 cxd4 Nxd4 Be3",
+       "from": 800,
+       "cap": "The knight is pinned",
+       "bad": [
+        "d4"
+       ],
+       "arrows": [
+        "e3b6"
+       ],
+       "theme": "Leave it hanging",
+       "why": "If the knight runs, your bishop hits the queen and you win a piece. The lesson stops there, but Black has a better try: 10...Bxb4+ 11.axb4 Qxb4+, a bishop for pawns. Then block with the b1 knight on d2, not on c3, and you are still clearly better. If Black never takes on d4, the lesson draws bishop to e3 and knight to c3, then f4 and f5.",
+       "steps": [
+        {
+         "move": "8.b4",
+         "from": 808,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Space, and bait on d4",
+         "bad": [
+          "d4"
+         ],
+         "why": "The quiet choice is 8.Bc2, stepping back to defend. The teacher prefers this: it gains space and sets a trap.",
+         "basis": "said",
+         "id": "C2.1",
+         "t": 812.8,
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "play": "b2b4"
+        },
+        {
+         "move": "10.Be3",
+         "from": 854,
+         "kind": [
+          "piece",
+          "plan"
+         ],
+         "cap": "Pin the knight to his queen",
+         "arrows": [
+          "e3b6"
+         ],
+         "bad": [
+          "d4"
+         ],
+         "why": "The bishop comes out and lines up the knight with the queen behind it. Watch for 10...Bxb4+, Black's best way out.",
+         "basis": "said",
+         "id": "C2.2",
+         "t": 857.0,
+         "board": "r1b1kb1r/pp1n1ppp/1q2p3/3pP3/1P1n4/P2B4/4NPPP/RNBQK2R",
+         "play": "c1e3"
+        }
+       ],
+       "engine": {
+        "white": 1.8,
+        "depth": 36,
+        "next": "10...Bxb4+"
+       },
+       "plies": [
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": "7...Qb6",
+         "from": "d8",
+         "to": "b6"
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/1P1P4/P1PB4/4NPPP/RNBQK2R",
+         "move": "8.b4",
+         "from": "b2",
+         "to": "b4",
+         "step": 0
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1p4/P1PB4/4NPPP/RNBQK2R",
+         "move": "8...cxd4",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1P4/P2B4/4NPPP/RNBQK2R",
+         "move": "9.cxd4",
+         "from": "c3",
+         "to": "d4"
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1q2p3/3pP3/1P1n4/P2B4/4NPPP/RNBQK2R",
+         "move": "9...Nxd4",
+         "from": "c6",
+         "to": "d4"
+        },
+        {
+         "board": "r1b1kb1r/pp1n1ppp/1q2p3/3pP3/1P1n4/P2BB3/4NPPP/RN1QK2R",
+         "move": "10.Be3",
+         "from": "c1",
+         "to": "e3",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "C3a",
+       "name": "Then castles",
+       "when": "...c4 ...O-O",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3",
+       "choice": 1,
+       "moves": "c4 Bc2 Be7 O-O O-O f4",
+       "from": 894,
+       "cap": "Pawns storm the castled king",
+       "bad": [
+        "g8"
+       ],
+       "arrows": [
+        "c2h7",
+        "f4f5"
+       ],
+       "theme": "Attack the king",
+       "why": "One bishop points at h7, and the other waits behind the f-pawn. Then g4 and f5 open everything. The teacher says it is really checkmate from here.",
+       "steps": [
+        {
+         "move": "8.Bc2",
+         "from": 906,
+         "kind": [
+          "piece"
+         ],
+         "cap": "Step back, still facing h7",
+         "arrows": [
+          "c2h7"
+         ],
+         "why": "The bishop keeps its line to the king. Black's pawns look far advanced, but the teacher rates your e5 pawn stronger, and Black's pieces behind e6 are shut in.",
+         "basis": "said",
+         "id": "C3a.1",
+         "t": 918.6,
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1PB4/1P2NPPP/RNBQK2R",
+         "play": "d3c2"
+        },
+        {
+         "move": "10.f4",
+         "from": 945,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Storm: f4, g4, then f5",
+         "arrows": [
+          "g2g4"
+         ],
+         "bad": [
+          "g8"
+         ],
+         "why": "The knight can come to g3 to help. Then f5, and the king is mated.",
+         "basis": "said",
+         "id": "C3a.2",
+         "t": 949.8,
+         "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "play": "f2f4"
+        }
+       ],
+       "engine": {
+        "white": 0.9,
+        "depth": 32,
+        "next": "10...f5"
+       },
+       "plies": [
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": "7...c4",
+         "from": "c5",
+         "to": "c4"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "move": "8.Bc2",
+         "from": "d3",
+         "to": "c2",
+         "step": 0
+        },
+        {
+         "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "move": "8...Be7",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "move": "9.O-O",
+         "from": "e1",
+         "to": "g1"
+        },
+        {
+         "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "move": "9...O-O",
+         "from": "e8",
+         "to": "g8"
+        },
+        {
+         "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "move": "10.f4",
+         "from": "f2",
+         "to": "f4",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "C3b",
+       "name": "Then blocks",
+       "when": "...b5 ...g6 ...h5",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3",
+       "choice": 1,
+       "moves": "c4 Bc2 Be7 O-O b5 f4 g6 g4 h5 f5",
+       "from": 963,
+       "cap": "...g6 and ...h5 don't stop you",
+       "arrows": [
+        "f5e6",
+        "f5g6"
+       ],
+       "theme": "Leave it hanging",
+       "why": "Black keeps the king in the middle and tries to hold f5 with pawns. You break through anyway. What Black takes next is C3c or C3d.",
+       "steps": [
+        {
+         "move": "11.g4",
+         "from": 980,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Push on, even into ...h5",
+         "why": "The student suggests building up slowly with a knight to d2 and f3. The teacher prefers g4 at once and calls it very strong.",
+         "basis": "said",
+         "id": "C3b.1",
+         "t": 998.2,
+         "board": "r1bqk2r/p2nbp1p/2n1p1p1/1p1pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "play": "g2g4"
+        },
+        {
+         "move": "12.f5",
+         "from": 1000,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Leave g4; break it open",
+         "bad": [
+          "g4"
+         ],
+         "why": "Black wants to take on g4. Let it happen. You do not take on h5 either: the open lines matter more than the pawn.",
+         "basis": "said",
+         "id": "C3b.2",
+         "t": 1013.6,
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pP2p/2pP1PP1/P1P5/1PB1N2P/RNBQ1RK1",
+         "play": "f4f5"
+        }
+       ],
+       "engine": {
+        "white": 0.7,
+        "depth": 27,
+        "next": "12...gxf5"
+       },
+       "plies": [
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": ""
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1PB4/1P2NPPP/RNBQK2R",
+         "move": "7...c4",
+         "from": "c5",
+         "to": "c4"
+        },
+        {
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "move": "8.Bc2",
+         "from": "d3",
+         "to": "c2"
+        },
+        {
+         "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "move": "8...Be7",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "board": "r1bqk2r/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "move": "9.O-O",
+         "from": "e1",
+         "to": "g1"
+        },
+        {
+         "board": "r1bqk2r/p2nbppp/2n1p3/1p1pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "move": "9...b5",
+         "from": "b7",
+         "to": "b5"
+        },
+        {
+         "board": "r1bqk2r/p2nbppp/2n1p3/1p1pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "move": "10.f4",
+         "from": "f2",
+         "to": "f4"
+        },
+        {
+         "board": "r1bqk2r/p2nbp1p/2n1p1p1/1p1pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "move": "10...g6",
+         "from": "g7",
+         "to": "g6"
+        },
+        {
+         "board": "r1bqk2r/p2nbp1p/2n1p1p1/1p1pP3/2pP1PP1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "11.g4",
+         "from": "g2",
+         "to": "g4",
+         "step": 0
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pP2p/2pP1PP1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "11...h5",
+         "from": "h7",
+         "to": "h5"
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "12.f5",
+         "from": "f4",
+         "to": "f5",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "C3c",
+       "name": "Blocks, takes g4",
+       "when": "...hxg4, after C3b",
+       "tag": "mate",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
+       "choice": 1,
+       "moves": "hxg4 fxe6 fxe6 Bxg6#",
+       "from": 1019,
+       "cap": "If he takes back: mate",
+       "arrows": [
+        "g6e8"
+       ],
+       "bad": [
+        "e8"
+       ],
+       "theme": "Attack the king",
+       "why": "The f-pawn has left, so the bishop's line to g6 and your rook's file are both open. It is mate only because Black takes back on e6; if not, you take the knight on d7.",
+       "steps": [
+        {
+         "move": "13.fxe6",
+         "from": 1024,
+         "kind": [
+          "plan"
+         ],
+         "cap": "Hit the knight, open two lines",
+         "bad": [
+          "d7"
+         ],
+         "why": "The pawn attacks the knight on d7, so you gain a move. It also clears the way for the bishop and the rook.",
+         "basis": "said",
+         "id": "C3c.1",
+         "t": 1025.6,
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP2/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "play": "f5e6"
+        },
+        {
+         "move": "14.Bxg6#",
+         "from": 1025,
+         "kind": [
+          "piece"
+         ],
+         "cap": "The c2 bishop gives mate",
+         "arrows": [
+          "f1f8"
+         ],
+         "bad": [
+          "e8"
+         ],
+         "why": "The rook on f1 covers the f-file, so the king has nowhere to go.",
+         "basis": "said",
+         "id": "C3c.2",
+         "t": 1028.6,
+         "board": "r1bqk2r/p2nb3/2n1p1p1/1p1pP3/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "play": "c2g6"
+        }
+       ],
+       "engine": {
+        "white": "mate"
+       },
+       "plies": [
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": ""
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP2/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "12...hxg4",
+         "from": "h5",
+         "to": "g4"
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1P1p1/1p1pP3/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "13.fxe6",
+         "from": "f5",
+         "to": "e6",
+         "step": 0
+        },
+        {
+         "board": "r1bqk2r/p2nb3/2n1p1p1/1p1pP3/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "13...fxe6",
+         "from": "f7",
+         "to": "e6"
+        },
+        {
+         "board": "r1bqk2r/p2nb3/2n1p1B1/1p1pP3/2pP2p1/P1P5/1P2N2P/RNBQ1RK1",
+         "move": "14.Bxg6#",
+         "from": "c2",
+         "to": "g6",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "C3d",
+       "name": "Blocks, takes f5",
+       "when": "...gxf5, after C3b",
+       "start": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
+       "choice": 1,
+       "moves": "gxf5 gxf5 Rg8+ Kh1",
+       "from": 1035,
+       "cap": "Your king is safer than his",
+       "good": [
+        "h1"
+       ],
+       "bad": [
+        "e8"
+       ],
+       "arrows": [
+        "e2f4"
+       ],
+       "theme": "Attack the king",
+       "why": "The check leads nowhere. Your pawns take away the space Black's pieces need to join in. Next the knight goes to f4, and then the queen can take on h5.",
+       "steps": [
+        {
+         "move": "14.Kh1",
+         "from": 1046,
+         "kind": [
+          "piece"
+         ],
+         "cap": "One step, and you are safe",
+         "good": [
+          "h1"
+         ],
+         "why": "None of Black's other pieces can get to your king.",
+         "basis": "said",
+         "id": "C3d.1",
+         "t": 1047.4,
+         "board": "r1bqk1r1/p2nbp2/2n1p3/1p1pPP1p/2pP4/P1P5/1PB1N2P/RNBQ1RK1",
+         "play": "g1h1"
+        }
+       ],
+       "engine": {
+        "white": 2.1,
+        "depth": 29,
+        "next": "14...exf5"
+       },
+       "plies": [
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": ""
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p3/1p1pPp1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "12...gxf5",
+         "from": "g6",
+         "to": "f5"
+        },
+        {
+         "board": "r1bqk2r/p2nbp2/2n1p3/1p1pPP1p/2pP4/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "13.gxf5",
+         "from": "g4",
+         "to": "f5"
+        },
+        {
+         "board": "r1bqk1r1/p2nbp2/2n1p3/1p1pPP1p/2pP4/P1P5/1PB1N2P/RNBQ1RK1",
+         "move": "13...Rg8+",
+         "from": "h8",
+         "to": "g8"
+        },
+        {
+         "board": "r1bqk1r1/p2nbp2/2n1p3/1p1pPP1p/2pP4/P1P5/1PB1N2P/RNBQ1R1K",
+         "move": "14.Kh1",
+         "from": "g1",
+         "to": "h1",
+         "step": 0
+        }
+       ]
+      }
+     ],
+     "choices": {
+      "C3": "Pawn to c4"
      }
     }
    ]
