@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.e4 as White</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header>
+  <h1><a id="home" href="#page-1">1.e4 as White</a></h1>
+  <nav id="nav" aria-label="Pages"></nav>
+</header>
+<p id="problem" role="alert" hidden></p>
+<div id="desk">
+  <main id="book"></main>
+  <aside id="side" aria-label="Video and moves" hidden>
+    <div id="sidebar">
+      <button type="button" id="close" aria-label="Close the video">✕</button>
+      <h2 id="sideTitle"></h2>
+      <div class="screen"><div id="player"></div></div>
+      <button type="button" id="pop" aria-pressed="false" hidden>Pop out video</button>
+      <div id="moves">
+        <div id="sideBoard"></div>
+        <div>
+          <p id="moveName" aria-live="polite"></p>
+          <p class="steps"><button type="button" id="back" aria-label="Previous move">◀</button><button type="button" id="next" aria-label="Next move">▶</button></p>
+          <p id="sideCap"></p>
+        </div>
+      </div>
+      <details id="more"><summary>More</summary><div id="moreBody"></div></details>
+    </div>
+  </aside>
+</div>
+<script src="book.js"></script>
+</body>
+</html>

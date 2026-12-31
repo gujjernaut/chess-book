@@ -1,0 +1,83 @@
+:root {
+  color-scheme: dark;
+  --page: #1b1c1f; --card: #232529; --line: #34373d; --ink: #ececec; --soft: #a3a7ae; --link: #8ab8ff;
+  --light: #ecd9b9; --dark: #a9825f; --good: #1f8a43; --bad: #cf3a35;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.4 "Segoe UI", system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 28px; padding: 9px 28px 7px; background: var(--page); border-bottom: 1px solid var(--line); }
+h1 { font: 500 22px Georgia, serif; margin: 0; }
+h1 a { color: inherit; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav button { padding: 5px 13px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); cursor: pointer; }
+nav button:hover { color: var(--ink); }
+nav button[aria-current="page"] { color: var(--ink); border-bottom-color: var(--link); }
+nav button:last-child { margin-left: 22px; }
+.openings a { color: var(--link); text-decoration: none; }
+.openings a:hover { text-decoration: underline; }
+#problem { margin: 12px 28px; padding: 10px 14px; border: 1px solid var(--bad); }
+#desk { display: flex; align-items: flex-start; }
+main { flex: 1; min-width: 0; max-width: 1180px; margin: 0 auto; padding: 8px 28px 80px; }
+section { padding-top: 24px; }
+h2 { font: 500 26px Georgia, serif; margin: 0 0 14px; }
+h2 small { font: 400 16px "Segoe UI", system-ui, sans-serif; color: var(--soft); margin-left: 10px; }
+.row { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.name { display: block; font-size: 17px; font-weight: 600; margin: 8px 0 0; }
+.name i { font-style: normal; color: var(--soft); font-weight: 400; margin-left: 6px; }
+.cap { display: block; color: var(--ink); margin-top: 2px; }
+.soft, .openings { color: var(--soft); }
+.openings { display: flex; flex-direction: column; margin-top: 4px; }
+.chapter > button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.chapter .board { width: 112px; border-radius: 4px; outline: 2px solid transparent; outline-offset: 3px; }
+.chapter > button:hover .board { outline-color: var(--line); }
+.chapter > button[aria-expanded="true"] .board { outline-color: var(--link); }
+.chapter .name { font: 500 20px Georgia, serif; margin-top: 10px; }
+.chapter .name::after { content: " ▸"; color: var(--link); font: 22px/1 "Segoe UI Symbol", sans-serif; }
+.chapter > button[aria-expanded="true"] .name::after { content: " ▾"; }
+.empty h2 { color: var(--soft); }
+button { font: inherit; color: inherit; }
+.tile { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.tile .board { border-radius: 4px; outline: 2px solid transparent; outline-offset: 3px; }
+.tile { position: relative; }
+.time { float: right; color: var(--link); font-size: 14px; margin: 9px 0 0 8px; }
+.strip .time { margin-top: 6px; font-size: 13px; }
+.pair .time { margin-top: 3px; }
+.tile:hover .time { text-decoration: underline; }
+.striphead { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: 0; font-weight: 600; }
+.fold { border: 0; background: none; color: var(--link); cursor: pointer; padding: 0; font-weight: 400; }
+.tile:hover .board { outline-color: var(--line); }
+.tile.on .board, .tile[aria-expanded="true"] .board { outline-color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.board { display: block; width: 100%; height: auto; }
+.strip { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 20px 18px; margin-top: 20px; padding: 18px; background: var(--card); border-radius: 8px; }
+.strip .name { font-size: 15px; margin-top: 6px; }
+.strip .cap { font-size: 14px; color: var(--soft); }
+.trap { color: #f0b35a; font-size: 13px; font-weight: 400; margin-left: 6px; }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 30px 44px; }
+.theme h3 { font: 500 20px Georgia, serif; margin: 0 0 6px; }
+.pair { display: grid; gap: 18px; }
+.head { display: block; color: var(--soft); font-size: 14px; margin-bottom: 5px; }
+.guess { font: 400 13px "Segoe UI", system-ui, sans-serif; color: #f0b35a; margin-left: 10px; }
+.none { display: grid; place-items: center; aspect-ratio: 1; color: var(--soft); border: 1px dashed var(--line); border-radius: 4px; }
+aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100vh - 52px); overflow-y: auto; border-left: 1px solid var(--line); background: var(--card); }
+#sidebar { padding: 14px 18px 30px; position: relative; }
+#close { position: absolute; right: 12px; top: 10px; border: 0; background: none; cursor: pointer; font-size: 18px; padding: 4px 8px; }
+#sideTitle { font-size: 20px; margin: 0 34px 10px 0; }
+.screen { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.screen > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#pop { margin: 10px 8px 0 0; padding: 6px 14px; background: #2f3238; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+#moves { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; margin-top: 14px; }
+#moves p { margin: 0 0 10px; }
+#moveName { font-size: 19px; font-weight: 600; }
+.steps button { padding: 6px 16px; margin-right: 8px; background: #2f3238; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.steps button:disabled { opacity: .35; cursor: default; }
+#more { margin-top: 12px; color: var(--soft); font-size: 15px; }
+#more summary { cursor: pointer; color: var(--link); }
+#more b { color: var(--ink); font-weight: 600; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.times button { border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--link); padding: 3px 9px; cursor: pointer; }
+@media (max-width: 1250px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { #desk { flex-direction: column-reverse; } aside { position: static; width: 100%; height: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

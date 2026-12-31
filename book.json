@@ -1,0 +1,536 @@
+{
+ "title": "1.e4 as White",
+ "default_video": "french_caro",
+ "videos": {
+  "french_caro": {
+   "id": "spGOTVi09Tw",
+   "by": "GM Grigoryan with Eric Rosen",
+   "positions": "bookmarks_french_caro.json",
+   "themes": "themes_french_caro.json"
+  }
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "name": "Asymmetrical",
+   "openings": [
+    {
+     "name": "French",
+     "id": "french"
+    },
+    {
+     "name": "Caro-Kann",
+     "id": "caro"
+    },
+    {
+     "name": "BDG setup",
+     "id": "bdg"
+    },
+    {
+     "name": "Alekhine, Nimzowitsch",
+     "id": "alekhine"
+    }
+   ],
+   "pic": {
+    "board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+    "arrows": [
+     "e7e6",
+     "c7c6"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "name": "Sicilian",
+   "openings": [
+    {
+     "name": "Grand Prix",
+     "id": "grand-prix"
+    },
+    {
+     "name": "Smith-Morra",
+     "id": "smith-morra"
+    }
+   ],
+   "pic": {
+    "board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+    "arrows": [
+     "c7c5"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "name": "Symmetrical",
+   "openings": [
+    {
+     "name": "Scotch",
+     "id": "scotch"
+    },
+    {
+     "name": "Vienna",
+     "id": "vienna"
+    },
+    {
+     "name": "Philidor",
+     "id": "philidor"
+    }
+   ],
+   "pic": {
+    "board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+    "arrows": [
+     "e7e5"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "name": "Modern",
+   "openings": [
+    {
+     "name": "Modern, Pirc",
+     "id": "modern-pirc"
+    },
+    {
+     "name": "Austrian Attack",
+     "id": "austrian"
+    }
+   ],
+   "pic": {
+    "board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
+    "arrows": [
+     "g7g6",
+     "d7d6"
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "french",
+   "chapter": 1,
+   "title": "French",
+   "setup": "3.Bd3",
+   "pic": {
+    "from": 127,
+    "t": 126,
+    "arrows": [],
+    "good": [
+     "d3"
+    ],
+    "cap": "Your setup: bishop to d3",
+    "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+    "line": "1.e4 e6 2.d4 d5 3.Bd3",
+    "ours": [
+     "d3"
+    ]
+   },
+   "ideas": [
+    {
+     "id": "A",
+     "name": "Open center",
+     "when": "...dxe4",
+     "pic": {
+      "from": 383,
+      "t": 404.6,
+      "arrows": [
+       "d1d8"
+      ],
+      "cap": "Trade, then out-develop him",
+      "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/2KR3R",
+      "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3 Be7 11.O-O-O"
+     }
+    },
+    {
+     "id": "B",
+     "name": "Early break",
+     "when": "...c5",
+     "pic": {
+      "from": 500,
+      "t": 555,
+      "arrows": [
+       "e4g2"
+      ],
+      "bad": [
+       "g2"
+      ],
+      "cap": "Punish the queen",
+      "board": "rnb1kbnr/pp3ppp/4p3/2p5/3PB3/2N5/PPP2PqP/R1BQK1NR",
+      "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxg2 6.Be4",
+      "ours": [
+       "e4g2"
+      ]
+     }
+    },
+    {
+     "id": "C",
+     "name": "Closed center",
+     "when": "...Nf6 4.e5",
+     "pic": {
+      "from": 936,
+      "t": 952.8,
+      "arrows": [
+       "g2g4",
+       "f4f5"
+      ],
+      "cap": "Storm the king",
+      "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+      "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O 10.f4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "caro",
+   "chapter": 1,
+   "title": "Caro-Kann",
+   "setup": "3.exd5, 4.Bd3",
+   "pic": {
+    "from": 1222,
+    "t": 1235.4,
+    "arrows": [],
+    "good": [
+     "d3"
+    ],
+    "cap": "Same bishop, same square",
+    "board": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+    "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3"
+   },
+   "ideas": [
+    {
+     "id": "A",
+     "name": "He just develops",
+     "when": "...Nf6, ...e6",
+     "pic": {
+      "from": 1283,
+      "t": 1302.6,
+      "arrows": [
+       "d3h7",
+       "f2f4"
+      ],
+      "cap": "Trade bishops, then Ne5",
+      "board": "r1b2rk1/pp3ppp/2nqpn2/3pN3/3P4/2PB4/PP2QPPP/RN2K2R",
+      "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5"
+     }
+    },
+    {
+     "id": "B",
+     "name": "He pins",
+     "when": "...Bg4",
+     "pic": {
+      "from": 1443,
+      "t": 1561.4,
+      "arrows": [
+       "f3e5",
+       "e1h4"
+      ],
+      "cap": "Unpin with Qe1, use e5",
+      "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+      "line": "1.d4 d5 2.Bf4 Nf6 3.Nf3 c5 4.e3 Nc6 5.Nbd2 cxd4 6.exd4 Bg4 7.c3 e6 8.Bd3 Bd6 9.Bxd6 Qxd6 10.O-O O-O 11.Qe1"
+     }
+    },
+    {
+     "id": "C",
+     "name": "He stops Bf4",
+     "when": "...Qc7",
+     "pic": {
+      "from": 1676,
+      "t": 1716,
+      "arrows": [
+       "h4h5",
+       "h4h2"
+      ],
+      "bad": [
+       "h2",
+       "h5"
+      ],
+      "cap": "Let the bishops overreach",
+      "board": "r3k1nr/ppq2ppp/2n1p3/3p3b/3P3Q/2PB1P2/PP2N1Pb/RNB2R1K",
+      "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bxh2+ 10.Kh1 Bh5 11.Qh4",
+      "ours": [
+       "h4h5",
+       "h4h2"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "id": "french",
+   "name": "French"
+  },
+  {
+   "id": "caro",
+   "name": "Caro-Kann"
+  }
+ ],
+ "themes": [
+  {
+   "name": "Bishop on d3",
+   "detail": [
+    "3a"
+   ],
+   "pics": {
+    "french": {
+     "from": 779,
+     "t": 788.8,
+     "arrows": [
+      "d3a6",
+      "d3h7"
+     ],
+     "good": [
+      "d3"
+     ],
+     "cap": "Hits both sides",
+     "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQ1RK1",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.O-O"
+    },
+    "caro": {
+     "from": 1222,
+     "t": 1239.6,
+     "arrows": [
+      "d3a6",
+      "d3h7"
+     ],
+     "good": [
+      "d3"
+     ],
+     "cap": "Hits both sides",
+     "board": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3"
+    }
+   }
+  },
+  {
+   "name": "Black's light bishop",
+   "detail": [
+    "1"
+   ],
+   "guess": true,
+   "pics": {
+    "french": {
+     "from": 928,
+     "t": 934.6,
+     "arrows": [
+      "c8e6"
+     ],
+     "bad": [
+      "c8"
+     ],
+     "cap": "Stuck: attack elsewhere",
+     "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2"
+    },
+    "caro": {
+     "from": 1550,
+     "t": 1561.4,
+     "arrows": [],
+     "bad": [
+      "g4"
+     ],
+     "cap": "Out: make it a target",
+     "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+     "line": "1.d4 d5 2.Bf4 Nf6 3.Nf3 c5 4.e3 Nc6 5.Nbd2 cxd4 6.exd4 Bg4 7.c3 e6 8.Bd3 Bd6 9.Bxd6 Qxd6 10.O-O O-O 11.Qe1"
+    }
+   }
+  },
+  {
+   "name": "Attack the king",
+   "detail": [
+    "5"
+   ],
+   "guess": true,
+   "pics": {
+    "french": {
+     "from": 936,
+     "t": 952.8,
+     "arrows": [
+      "g2g4",
+      "f4f5"
+     ],
+     "good": [
+      "e5"
+     ],
+     "cap": "Pawn on e5, then f5",
+     "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O 10.f4",
+     "ours": [
+      "e5"
+     ]
+    },
+    "caro": {
+     "from": 1322,
+     "t": 1330.6,
+     "arrows": [
+      "g2g4"
+     ],
+     "good": [
+      "e5"
+     ],
+     "cap": "Knight on e5, then g4",
+     "board": "r3r1k1/pp1b1ppp/2nqpn2/3pN3/3P1P2/2PB4/PP1NQ1PP/R3K2R",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5 Bd7 11.Nd2 Rfe8 12.f4",
+     "ours": [
+      "e5"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Leave it hanging",
+   "detail": [
+    "2"
+   ],
+   "guess": true,
+   "pics": {
+    "french": {
+     "from": 534,
+     "t": 541,
+     "arrows": [
+      "d5g2"
+     ],
+     "good": [
+      "g2"
+     ],
+     "cap": "Takes g2? Queen trapped",
+     "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3",
+     "ours": [
+      "d5g2"
+     ]
+    },
+    "caro": {
+     "from": 1676,
+     "t": 1689,
+     "arrows": [
+      "d6h2"
+     ],
+     "good": [
+      "h2"
+     ],
+     "cap": "Takes h2? Piece lost",
+     "board": "r3k1nr/ppq2ppp/2nbp3/3p4/3P2b1/2PB1P2/PP2N1PP/RNB1QRK1",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3",
+     "ours": [
+      "d6h2"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Knights wait",
+   "detail": [
+    "4"
+   ],
+   "guess": true,
+   "pics": {
+    "french": {
+     "from": 735,
+     "t": 760.4,
+     "arrows": [
+      "c3d4",
+      "d4e5"
+     ],
+     "good": [
+      "e2"
+     ],
+     "cap": "Ne2 keeps c3 free",
+     "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3",
+     "ours": [
+      "d4e5",
+      "e2"
+     ]
+    },
+    "caro": {
+     "from": 1297,
+     "t": 1327,
+     "arrows": [],
+     "good": [
+      "d2"
+     ],
+     "cap": "Nd2 after the bishop trade",
+     "board": "r4rk1/pp1b1ppp/2nqpn2/3pN3/3P4/2PB4/PP1NQPPP/R3K2R",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5 Bd7 11.Nd2",
+     "ours": [
+      "d2"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Step out of the pin",
+   "detail": [
+    "7"
+   ],
+   "pics": {
+    "caro": {
+     "from": 1443,
+     "t": 1449.4,
+     "arrows": [
+      "f3e5"
+     ],
+     "good": [
+      "e1"
+     ],
+     "bad": [
+      "g4"
+     ],
+     "cap": "Qe1, then Ne5",
+     "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2 O-O 11.Qe1",
+     "ours": [
+      "f3e5",
+      "g4",
+      "e1"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Trade your bad bishop",
+   "detail": [
+    "6"
+   ],
+   "pics": {
+    "caro": {
+     "from": 1264,
+     "t": 1287,
+     "arrows": [
+      "f4d6"
+     ],
+     "cap": "For his good one",
+     "board": "r1bqk2r/pp3ppp/2nbpn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R",
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6",
+     "ours": [
+      "f4d6"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Early queen, weak c7",
+   "detail": [
+    "9"
+   ],
+   "pics": {
+    "french": {
+     "from": 587,
+     "t": 607,
+     "arrows": [
+      "b5c7",
+      "b5d4"
+     ],
+     "bad": [
+      "c7"
+     ],
+     "cap": "Nb5 hits both",
+     "board": "rnb1kbnr/pp3ppp/4p3/1Np5/3q4/3B4/PPP2PPP/R1BQK1NR",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1330 @@
+{
+ "status": "First reading by Opus1230.1 (one video, AI-read, no chess engine), strongest themes first, with its corrections. Entries 10 to 12 were added from the arrows and the earlier draft. A leads list to test, not settled chess.",
+ "note": "Not in this video: Alekhine, Nimzowitsch, the Scandinavian and your BDG setup. The Scotch and Grand Prix videos would be the next test, themes 2 and 4 first.",
+ "themes": [
+  {
+   "number": "1",
+   "name": "Black's light-squared bishop is the piece to watch",
+   "feature": "Black has pawns on e6 and d5, and the bishop from c8 is still behind them, or has just escaped to g4.",
+   "why": "While it is stuck, the a8 rook is stuck too, and Black is in effect playing with fewer pieces.",
+   "plan": "It depends where the bishop is. Tied to the b7 pawn: trade queens. Shut in behind e6: attack the king on the other side. Out on g4: make it a target instead of asking it to leave.",
+   "does_not_hold": "Once Black has spent moves winning White's f3 bishop, he keeps the queens on and castles long instead (French, 6:24 to 6:43). Being ahead in development counts for more there.",
+   "link_basis": "inferred",
+   "link": "Each place is said or shown on its own. Nobody in the video says they are one idea with three plans. It rests on the same piece being singled out in both openings, circled at least six times. It would be wrong if another video has the bishop stuck and he still avoids queen trades and attacks nothing, or meets ...Bg4 by simply driving it away with h3.",
+   "open": "When the bishop gets out to g4 in the Caro-Kann, is Black's problem solved, or is the bishop now something to chase? The video supports both. Yours to judge.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "6.Ne2, after 3...dxe4",
+     "note": "\"Black has huge challenge with the bishop\". Arrows from f3 and c8 to b7 (4:35).",
+     "basis": "Said",
+     "t": 262,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "6.Ne2",
+       "board": "rnbqkb1r/pp3ppp/4pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+       "from": "g1",
+       "to": "e2"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "8.Nxd4, queens off",
+     "note": "Black cannot play ...Bd7 or ...Nc6 without losing b7. \"End game is catastrophic\" (5:16).",
+     "basis": "Said",
+     "t": 285,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 cxd4 7.Qxd4 Qxd4 8.Nxd4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Nxd4",
+       "board": "rnb1kb1r/pp3ppp/4pn2/8/3N4/5B2/PPP2PPP/RNB1K2R",
+       "from": "e2",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "10.Bxd4, after 7.Be3",
+     "note": "Queens off again. The c8 bishop and a8 rook are circled.",
+     "basis": "Said and shown",
+     "t": 356,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Nxd4 9.Qxd4 Qxd4 10.Bxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "10.Bxd4",
+       "board": "r1b1kb1r/pp3ppp/4pn2/8/3B4/5B2/PPP2PPP/RN2K2R",
+       "from": "e3",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "9.cxd4, closed centre",
+     "note": "\"These pieces are never getting out\". a8, c8 and d7 circled (14:53).",
+     "basis": "Said",
+     "t": 875,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 Qb6 8.b4 cxd4 9.cxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9.cxd4",
+       "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1P4/P2B4/4NPPP/RNBQK2R",
+       "from": "c3",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "8.Bc2",
+     "note": "\"This is blocked forever\". Arrow from c8 through d7 to e6 (15:36).",
+     "basis": "Said",
+     "t": 918,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Bc2",
+       "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+       "from": "d3",
+       "to": "c2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "10.Ne5",
+     "note": "c8 bishop circled red, White's d3 bishop green, as Eric says \"good Bishop versus bad Bishop\".",
+     "basis": "Shown",
+     "t": 1295,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "10.Ne5",
+       "board": "r1b2rk1/pp3ppp/2nqpn2/3pN3/3P4/2PB4/PP2QPPP/RN2K2R",
+       "from": "f3",
+       "to": "e5"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "6...Bg4",
+     "note": "He calls ...Bg4 \"black's best move\". Later the bishop is circled red (26:01) and Eric says it is \"very often a target\".",
+     "basis": "Said",
+     "t": 1409,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "6...Bg4",
+       "board": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR",
+       "from": "c8",
+       "to": "g4"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "8.Qe1, after 5...Qc7",
+     "note": "8.Qe1 \"says hello to the bishop\". After 9.f3 it is trapped or costs Black the pawn structure.",
+     "basis": "Said",
+     "t": 1658,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Qe1",
+       "board": "r3kbnr/ppq2ppp/2n1p3/3p4/3P2b1/2PB4/PP2NPPP/RNB1QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "name": "The thing Black attacks is left hanging on purpose",
+   "feature": "Black attacks a pawn or a piece with a lone queen, knight or bishop that has few squares to go back to.",
+   "why": "Taking costs Black time, or leaves the taker trapped or pinned.",
+   "plan": "Before defending, look for a useful move that ignores the threat. Then ask: if it takes, can it get out?",
+   "does_not_hold": "He does stop to defend when the attack is on the piece he needs (7.a3 and 5.c3, theme 3b), and offers 8.Bc2 as the simple way to hold d4 (13:27). These moves need calculating; \"ignore the threat\" is not a rule.",
+   "link_basis": "inferred",
+   "link": "He brings these up one at a time, mostly as \"traps\" because Eric likes traps. That they are one habit is our reading. It would be wrong if in other videos he normally defends first and these are only prepared tricks.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "5.Nc3, g2 left",
+     "note": "5...Qxg2 6.Be4 and the queen is lost.",
+     "basis": "Said, as a trap",
+     "t": 539,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "5.Nc3",
+       "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "5...Qxd4 6.Nb5",
+     "note": "d4 is left: a long lead in development for a pawn.",
+     "basis": "Said",
+     "t": 586,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "5.Nc3",
+       "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "8...Ne5 9.Nc3",
+     "note": "The f3 bishop is left (\"take it\"). Black has moved one knight. The safe retreat Be2 is drawn and not played (6:18).",
+     "basis": "Said",
+     "t": 381,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9.Nc3",
+       "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "7...Qb6 8.b4",
+     "note": "d4 is left: 9...Nxd4 10.Be3 pins the knight to the queen and wins it.",
+     "basis": "Said, as a trap",
+     "t": 812,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 Qb6 8.b4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.b4",
+       "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/1P1P4/P1PB4/4NPPP/RNBQK2R",
+       "from": "b2",
+       "to": "b4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "10...g6 11.g4 h5 12.f5",
+     "note": "g4 is left: 12...hxg4 13.fxe6 fxe6 allows Bxg6 mate.",
+     "basis": "Shown",
+     "t": 1013,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "12.f5",
+       "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+       "from": "f4",
+       "to": "f5"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "8...Bd6 9.f3",
+     "note": "h2 is left, with check: 9...Bxh2+ 10.Kh1 leaves two bishops attacked at once. The quiet h3 is drawn and not played (28:00).",
+     "basis": "Said, as a trap",
+     "t": 1683,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9.f3",
+       "board": "r3k1nr/ppq2ppp/2nbp3/3p4/3P2b1/2PB1P2/PP2N1PP/RNB1QRK1",
+       "from": "f2",
+       "to": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "3a",
+   "name": "The d3 bishop works on both sides: open its diagonal",
+   "feature": "A White bishop on d3, White's pawns on dark squares (d4, c3, sometimes e5), and no White pawn on e4.",
+   "why": "The bishop reaches a6 on one side and h7 on the other. He says it works on both sides; the drawing shows it aimed at a king that has castled short (13:07).",
+   "plan": "Get your pawn off e4 so the diagonal is open. If the bishop is hit, move it back along the same diagonal.",
+   "does_not_hold": "In the open French line (3...dxe4) the bishop goes to f3 and works against b7, not toward h7. After 3...c5 4.exd5 cxd4 it goes to b5 to expose the king (11:22).",
+   "corrected": "The draft gave the bishop a different job in each opening, keeping Black's bishop off f5 in the Caro-Kann. He gives it the same job in both, with the same arrows to a6 and h7, and never mentions f5. The draft is right that on move 3 of the French it also protects e4 (2:12).",
+   "link_basis": "mixed",
+   "link": "Works on both sides: he says it in both openings. Clearing e4 for the bishop: he says it for the Caro-Kann; for the French it is our reading, because the pawn leaves e4 in every line there.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "7.O-O, closed centre",
+     "note": "Arrows d3 to a6 and d3 to h7: \"the hero of the game\".",
+     "basis": "Said and shown",
+     "t": 780,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.O-O",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "7.O-O",
+       "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQ1RK1",
+       "from": "e1",
+       "to": "g1"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "3.exd5 cxd5",
+     "note": "Why trade a central pawn for Black's c6 pawn? \"For the sake of this bishop\". Both pawns circled.",
+     "basis": "Said",
+     "t": 1210,
+     "line": "1.e4 c6 2.d4 d5",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "2...d5",
+       "board": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR",
+       "from": "d7",
+       "to": "d5"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "4.Bd3",
+     "note": "\"The main, main answer\": the same two arrows.",
+     "basis": "Said and shown",
+     "t": 1232,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "4.Bd3",
+       "board": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+       "from": "f1",
+       "to": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "3b",
+   "name": "Keep the d3 bishop: stop ...Nb4 with a3 or c3",
+   "feature": "A black knight can come to b4 and attack your bishop on d3.",
+   "why": "It is the bishop the plan is built on.",
+   "plan": "Stop the knight first. A test: can Black trade off my c3 pawn? If yes, play a3 as well.",
+   "link_basis": "mixed",
+   "link": "He links the two openings himself (\"as we have seen already\", 20:46). Why the French needs a3 and the Caro-Kann only c3 he does not explain: the test above is our reading. It would be wrong if he used a3 in the Caro-Kann structure to stop the same knight.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "6...Nc6 7.a3",
+     "note": "7.a3, although White already has a pawn on c3. He plays out the line where ...cxd4 frees b4 (12:53).",
+     "basis": "Said",
+     "t": 763,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "6...Nc6",
+       "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+       "from": "b8",
+       "to": "c6"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "4...Nc6 5.c3",
+     "note": "5.c3 is enough. Arrows run c6 to b4 to d3.",
+     "basis": "Said",
+     "t": 1246,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "4...Nc6",
+       "board": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+       "from": "b8",
+       "to": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "3c",
+   "name": "Give up the light bishop only for damage that stays",
+   "feature": "A chance to take a knight with your light bishop and double Black's pawns.",
+   "why": "If Black can repair the damage, you have given the bishop away for little. He also refuses when Black would keep both bishops.",
+   "plan": "Trade the good bishop for pawn damage only if Black cannot repair it.",
+   "link_basis": "inferred",
+   "link": "The two cases are shown, never put as a rule. It would be wrong if he gives the bishop up for damage that can be fixed, with nothing else gained.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "7.Bxc6+ (refused)",
+     "note": "Black's doubled pawns go next move, and Black \"will enjoy the bishop here\": both black bishops are circled (5:34).",
+     "basis": "Said and shown",
+     "t": 326,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Bxc6+",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "7.Bxc6+",
+       "board": "r1bqkb1r/pp3ppp/2B1pn2/2p5/3P4/8/PPP1NPPP/RNBQK2R",
+       "from": "f3",
+       "to": "c6"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "11.Bxg6 fxg6 (accepted)",
+     "note": "The h7 pawn cannot recapture, so the damage stays. He then draws down the e-file to the weak e6 pawn.",
+     "basis": "Shown",
+     "t": 1740,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Bg6 11.Bxg6 fxg6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "11...fxg6",
+       "board": "r3k1nr/ppq3pp/2nbp1p1/3p4/3P3Q/2P2P2/PP2N1PP/RNB2RK1",
+       "from": "f7",
+       "to": "g6"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "12.Bxg6 fxg6 (accepted)",
+     "note": "The same trade, and White also wins a pawn.",
+     "basis": "Shown",
+     "t": 1765,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Nf6 11.Bg5 Bg6 12.Bxg6 fxg6",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "12...fxg6",
+       "board": "r3k2r/ppq3pp/2nbpnp1/3p2B1/3P3Q/2P2P2/PP2N1PP/RN3RK1",
+       "from": "f7",
+       "to": "g6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "name": "White's knights wait for the pawns and the c1 bishop",
+   "feature": "A knight still on b1 or g1, with the c-pawn, the f-pawn or the c1 bishop not yet settled.",
+   "why": "The knight's natural square may block the piece or pawn the plan needs.",
+   "plan": "Before placing a piece, ask what it shuts in. Nc3 only when the c-pawn is not needed on c3. Nd2 only when the dark bishop has left c1.",
+   "does_not_hold": "The f3 and e2 cases are the thinnest. 6.Ne2 after 3...dxe4 proves nothing, because a bishop is on f3. Eric suggests Nd2 with the bishop still on c1, heading for f3 (16:30); the answer is \"that's one option\", so it is not wrong, only slower.",
+   "link_basis": "inferred",
+   "link": "He says it about move 3 only. Later moves follow it without the words; that they are one habit is our reading. It would be wrong if he recommends Nd2 with the bishop still on c1, or Nc3 in front of a c-pawn that must hold d4.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "3.Nc3 or 3.Nd2 or 3.Bd3",
+     "note": "Nc3 stops the c-pawn and allows a pin; Nd2 closes in the bishop and queen; Bd3 \"doesn't have downside\". Said again at 12:16.",
+     "basis": "Said",
+     "t": 135,
+     "line": "1.e4 e6 2.d4 d5 3.Nc3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "3.Nc3",
+       "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "9.Nc3",
+     "note": "Nc3 once the d4 pawn has been traded.",
+     "basis": "Shown",
+     "t": 381,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9.Nc3",
+       "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "5.Nc3",
+     "note": "Nc3 with the d4 pawn offered.",
+     "basis": "Shown",
+     "t": 539,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "5.Nc3",
+       "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+       "from": "b1",
+       "to": "c3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "after the c-pawns are traded",
+     "note": "Arrow b1 to c3.",
+     "basis": "Shown",
+     "t": 888,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 Qb6 8.b4 cxd4 9.cxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9.cxd4",
+       "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1P4/P2B4/4NPPP/RNBQK2R",
+       "from": "c3",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "5.Ne2",
+     "note": "e2 keeps the c-pawn and f-pawn free.",
+     "basis": "Shown",
+     "t": 757,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "5.Ne2",
+       "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+       "from": "g1",
+       "to": "e2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "7.Nf3",
+     "note": "f3 only once the dark bishop is on f4.",
+     "basis": "Shown",
+     "t": 1284,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "7.Nf3",
+       "board": "r1bqkb1r/pp3ppp/2n1pn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R",
+       "from": "g1",
+       "to": "f3"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "11.Nd2",
+     "note": "d2 after the dark bishop has gone.",
+     "basis": "Shown",
+     "t": 1326,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5 Bd7 11.Nd2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "11.Nd2",
+       "board": "r4rk1/pp1b1ppp/2nqpn2/3pN3/3P4/2PB4/PP1NQPPP/R3K2R",
+       "from": "b1",
+       "to": "d2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "8.Nbd2",
+     "note": "d2 with the bishop already on f4.",
+     "basis": "Shown",
+     "t": 1351,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Be7 8.Nbd2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Nbd2",
+       "board": "r1bqk2r/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1N1PPP/R2QK2R",
+       "from": "b1",
+       "to": "d2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "10.Nbd2",
+     "note": "The same again. Eric's London line does it too (24:46).",
+     "basis": "Shown",
+     "t": 1442,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "10.Nbd2",
+       "board": "r3k2r/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R2Q1RK1",
+       "from": "b1",
+       "to": "d2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "6.Ne2",
+     "note": "\"Preparing bishop f4 with tempo\".",
+     "basis": "Said",
+     "t": 1611,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "6.Ne2",
+       "board": "r1b1kbnr/ppq1pppp/2n5/3p4/3P4/2PB4/PP2NPPP/RNBQK2R",
+       "from": "g1",
+       "to": "e2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "name": "A White pawn or knight on e5 cuts the board in two",
+   "feature": "White holds e5, with a pawn (French) or a knight (Caro-Kann), backed by the d4 pawn.",
+   "why": "In the French the pawn takes d6 and f6 away from Black's pieces, so defenders cannot cross to the king.",
+   "plan": "Attack on the kingside with the f-pawn. In the French, f4 then f5 breaks the position open. In the Caro-Kann, the pawn stands on f4 behind the knight and the rook comes round it.",
+   "does_not_hold": "In the open French line there is nothing on e5: he castles long and runs the g- and h-pawns instead (7:02).",
+   "link_basis": "inferred",
+   "link": "That the Caro-Kann knight does the French pawn's job is our reading: same square, same d4 support, same f4 follow-up. Black simply trading the knight would test it; the video never shows ...Nxe5.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "8.Bc2",
+     "note": "He compares the e5 and c4 pawns and calls e5 stronger. Arrows show e5 hitting d6 and f6.",
+     "basis": "Said and shown",
+     "t": 918,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Bc2",
+       "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+       "from": "d3",
+       "to": "c2"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "10.f4",
+     "note": "f4, then f5 (16:53), even after ...g6 and ...h5. At 17:11 Eric compares the f-pawn push to the Grand Prix.",
+     "basis": "Said",
+     "t": 949,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O 10.f4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "10.f4",
+       "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+       "from": "f2",
+       "to": "f4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "14.Kh1",
+     "note": "White's king is safe \"because this space is limiting all of those pieces\". Black's queenside pieces circled.",
+     "basis": "Said",
+     "t": 1047,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5 gxf5 13.gxf5 Rg8+ 14.Kh1",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "14.Kh1",
+       "board": "r1bqk1r1/p2nbp2/2n1p3/1p1pPP1p/2pP4/P1P5/1PB1N2P/RNBQ1R1K",
+       "from": "g1",
+       "to": "h1"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "10.Ne5",
+     "note": "Then f4 and g4, or f4 and Rf3-h3 (22:42).",
+     "basis": "Said",
+     "t": 1295,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "10.Ne5",
+       "board": "r1b2rk1/pp3ppp/2nqpn2/3pN3/3P4/2PB4/PP2QPPP/RN2K2R",
+       "from": "f3",
+       "to": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "name": "Trade your bad bishop for his good one",
+   "feature": "White's pawns on d4 and c3 are on dark squares; Black's on d5 and e6 are on light squares.",
+   "why": "Each side has one good bishop and one bad one, and they are on opposite colours.",
+   "plan": "Put your dark bishop on f4 so that ...Bd6 can only be a trade.",
+   "does_not_hold": "The open French line, where he wants both bishops (5:56). Trading the light bishop for a knight is a separate decision (theme 3c).",
+   "link_basis": "said",
+   "link": "All the places are in one opening, the Caro-Kann, and he names the idea himself.",
+   "corrected": "At 29:09 the draft said 12.Bf4 leaves Black \"the bad one\". Black's light bishop went on g6 one move earlier; 12.Bf4 offers White's bad dark bishop for Black's good one.",
+   "places": [
+    {
+     "opening": "Caro-Kann",
+     "where": "6.Bf4",
+     "note": "\"You either trade or ultimatum stay passive\". Drawn: Black's bishop wants d6, to work on both sides.",
+     "basis": "Said",
+     "t": 1265,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "6.Bf4",
+       "board": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR",
+       "from": "c1",
+       "to": "f4"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "8.Bxd6",
+     "note": "The trade is made.",
+     "basis": "Shown",
+     "t": 1288,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "8...Qxd6",
+       "board": "r1b1k2r/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP3PPP/RN1QK2R",
+       "from": "d8",
+       "to": "d6"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "9.Bxd6, after ...Bg4",
+     "note": "The trade is made again.",
+     "basis": "Shown",
+     "t": 1441,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9...Qxd6",
+       "board": "r3k2r/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP3PPP/RN1Q1RK1",
+       "from": "d8",
+       "to": "d6"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "12.Bf4",
+     "note": "\"You also trade your bad bishop with opponent's good bishop\". The c1 bishop and c3 pawn are circled, so he means the dark one.",
+     "basis": "Said",
+     "t": 1747,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Bg6 11.Bxg6 fxg6 12.Bf4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "12.Bf4",
+       "board": "r3k1nr/ppq3pp/2nbp1p1/3p4/3P1B1Q/2P2P2/PP2N1PP/RN3RK1",
+       "from": "c1",
+       "to": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "name": "Pinned knight: step the queen to e1",
+   "feature": "...Bg4 pins your knight (on f3 or e2) to the queen on d1, and you have castled short.",
+   "why": "The pin holds the knight back from its plan. Qe1 ends it and points the queen at h4.",
+   "plan": "Qe1, then Ne5 and f4 (knight on f3), or f3 and Qh4 (knight on e2). He passes over h3: it is drawn and named at 28:00, and he plays f3.",
+   "does_not_hold": "His stronger, more theoretical answer to 6...Bg4 is 7.Qb3, going after the pawn the bishop left (23:36).",
+   "link_basis": "said",
+   "link": "He asks Eric to find 8.Qe1 from their earlier talk. This is the clearest case of him teaching a pattern to recognise, not a move to remember.",
+   "places": [
+    {
+     "opening": "Caro-Kann",
+     "where": "11.Qe1, after 7.Nf3",
+     "note": "\"One killer move\". Arrows f3 to e5 and e1 to h4.",
+     "basis": "Said",
+     "t": 1447,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2 O-O 11.Qe1",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "11.Qe1",
+       "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "8.Qe1, after 5...Qc7",
+     "note": "\"With our previous conversations\", what would you play?",
+     "basis": "Said",
+     "t": 1658,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Qe1",
+       "board": "r3kbnr/ppq2ppp/2n1p3/3p4/3P2b1/2PB4/PP2NPPP/RNB1QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    },
+    {
+     "opening": "London (mentioned)",
+     "where": "same position by transposition",
+     "note": "The London reaches the same position.",
+     "basis": "Said",
+     "t": 1468,
+     "check": {
+      "status": "board taken from the video at this time",
+      "from_video": true
+     },
+     "board_steps": [
+      {
+       "move": "11...Rfe8",
+       "board": "r3r1k1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+       "from": "f8",
+       "to": "e8"
+      }
+     ]
+    },
+    {
+     "opening": "Grand Prix (mentioned)",
+     "where": "not played out",
+     "note": "In the Grand Prix the queen goes to h4 too.",
+     "basis": "Said",
+     "t": 1570,
+     "line": "1.d4 d5 2.Bf4 Nf6 3.Nf3 c5 4.e3 Nc6 5.Nbd2 cxd4 6.exd4 Bg4 7.c3 e6 8.Bd3 Bd6 9.Bxd6 Qxd6 10.O-O O-O 11.Qe1",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "11.Qe1",
+       "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "8",
+   "name": "Keep your king's address open (Caro-Kann only)",
+   "feature": "Nothing forces you to castle yet, and Black's king has declared itself or your attack may need the h-rook.",
+   "why": "The rook and the king may be wanted on either side.",
+   "plan": "Play Qe2 first, then choose.",
+   "does_not_hold": "In the French, long castling is drawn with an arrow from d1 to d8 (6:45, 10:37): the point there is a rook on the open file, not waiting. In the closed French he castles short at once. The ...Bg4 lines castle short too.",
+   "link_basis": "said",
+   "link": "The thinnest entry. He gives the same advice twice in the Caro-Kann; nothing carries it to the French.",
+   "places": [
+    {
+     "opening": "Caro-Kann",
+     "where": "9.Qe2",
+     "note": "\"My favorite way is not castle ... keep it flexible\", then g4 with long castling or none.",
+     "basis": "Said",
+     "t": 1291,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "9.Qe2",
+       "board": "r1b1k2r/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP2QPPP/RN2K2R",
+       "from": "d1",
+       "to": "e2"
+      }
+     ]
+    },
+    {
+     "opening": "Caro-Kann",
+     "where": "7...Be7",
+     "note": "The same advice.",
+     "basis": "Said",
+     "t": 1347,
+     "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Be7",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "7...Be7",
+       "board": "r1bqk2r/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R",
+       "from": "f8",
+       "to": "e7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "9",
+   "name": "An early black queen leaves c7 weak",
+   "feature": "Black's queen has gone out early and the b8 knight has not moved. The weakness can outlast the queens.",
+   "why": "A white knight on b5 hits c7, and while the queen is on the board it hits the queen too.",
+   "plan": "Nb5, then bring pieces against c7. The drawings give it as Nc3, Bf4 and castle long (5:03), or Nc3-b5 and castle long (6:02).",
+   "does_not_hold": "5...Qxg2, where trapping the queen is better. One opening only in this video: the Scotch video is the test.",
+   "link_basis": "inferred",
+   "link": "The words name the weakness; only the drawings give the plan after queens are off. Joining the two is our reading.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "5...Qxd4 6.Nb5",
+     "note": "He ties it to the Scotch: \"the same similar thing\".",
+     "basis": "Said",
+     "t": 586,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "5...Qxd4",
+       "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+       "from": "d5",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "8.Nxd4, queens off",
+     "note": "\"Problems with the C7 square\". c7 circled (4:58).",
+     "basis": "Said",
+     "t": 285,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 cxd4 7.Qxd4 Qxd4 8.Nxd4",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "8.Nxd4",
+       "board": "rnb1kb1r/pp3ppp/4pn2/8/3N4/5B2/PPP2PPP/RNB1K2R",
+       "from": "e2",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "queens off",
+     "note": "Arrows: Nc3, Bf4, castle long.",
+     "basis": "Shown",
+     "t": 303,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 cxd4 7.Qxd4 Qxd4 8.Nxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "8.Nxd4",
+       "board": "rnb1kb1r/pp3ppp/4pn2/8/3N4/5B2/PPP2PPP/RNB1K2R",
+       "from": "e2",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "queens off, after 7.Be3",
+     "note": "Arrows: Nc3 to b5, castle long.",
+     "basis": "Shown",
+     "t": 362,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Nxd4 9.Qxd4 Qxd4 10.Bxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "10.Bxd4",
+       "board": "r1b1kb1r/pp3ppp/4pn2/8/3B4/5B2/PPP2PPP/RN2K2R",
+       "from": "e3",
+       "to": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "10",
+   "name": "Two bishops: when to keep them",
+   "feature": "One side still has both bishops.",
+   "why": "In the open French line they are what stops Black finishing development. A trade can also hand the pair to Black.",
+   "plan": "Keep both while they are pressing. Before trading one, check whether Black keeps both. When this matters most is not settled here.",
+   "does_not_hold": "In the Caro-Kann he trades his own pair away early, so it depends on the position.",
+   "link_basis": "inferred",
+   "link": "Missed in the first reading, found from the arrows. When the two bishops matter is our reading.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "3...dxe4 and ...Nf6",
+     "note": "Give up the bishop pair, or move the bishop again?",
+     "basis": "Said",
+     "t": 179,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "4...Nf6",
+       "board": "rnbqkb1r/ppp2ppp/4pn2/8/3PB3/8/PPP2PPP/RNBQK1NR",
+       "from": "g8",
+       "to": "f6"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "10.Bxd4",
+     "note": "\"These two bishops are saying: how you are going to finish this development?\"",
+     "basis": "Said",
+     "t": 356,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Nxd4 9.Qxd4 Qxd4 10.Bxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "10.Bxd4",
+       "board": "r1b1kb1r/pp3ppp/4pn2/8/3B4/5B2/PPP2PPP/RN2K2R",
+       "from": "e3",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "7.Bxc6+ refused",
+     "note": "Both black bishops circled.",
+     "basis": "Shown",
+     "t": 334,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Bxc6+ bxc6",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "7...bxc6",
+       "board": "r1bqkb1r/p4ppp/2p1pn2/2p5/3P4/8/PPP1NPPP/RNBQK2R",
+       "from": "b7",
+       "to": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "11",
+   "name": "The shape of the centre decides the plan",
+   "feature": "What Black does to the centre in the French: takes on e4, breaks with ...c5, or lets it close with ...Nf6 and e5.",
+   "why": "Each shape asks for a different kind of play.",
+   "plan": "Open (...dxe4): trade and get ahead in development. Early break (...c5 4.exd5): chase the queen. Closed (...Nf6 4.e5): storm the king.",
+   "does_not_hold": "It is not simply \"closed means pawn storm\": in the open line, after castling long, arrows push the g- and h-pawns too (7:02). Which side the kings are on matters as well.",
+   "link_basis": "inferred",
+   "link": "From the earlier draft's grouping. Nobody in the video states this rule.",
+   "places": [
+    {
+     "opening": "French",
+     "where": "open centre, 5.Bf3",
+     "note": "Press the queenside and develop.",
+     "basis": "Shown",
+     "t": 258,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "5.Bf3",
+       "board": "rnbqkb1r/ppp2ppp/4pn2/8/3P4/5B2/PPP2PPP/RNBQK1NR",
+       "from": "e4",
+       "to": "f3"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "open centre, castled long",
+     "note": "Arrows push the g- and h-pawns.",
+     "basis": "Shown",
+     "t": 422,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3 Be7 11.O-O-O",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "11.O-O-O",
+       "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/2KR3R",
+       "from": "e1",
+       "to": "c1"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "early break, 4...Qxd5",
+     "note": "Develop by chasing the queen.",
+     "basis": "Shown",
+     "t": 505,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "4...Qxd5",
+       "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+       "from": "d8",
+       "to": "d5"
+      }
+     ]
+    },
+    {
+     "opening": "French",
+     "where": "closed centre, castled",
+     "note": "\"It's coming F4 ... G4 ... F5 it's mate\".",
+     "basis": "Said",
+     "t": 949,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "9...O-O",
+       "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+       "from": "e8",
+       "to": "g8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": "12",
+   "name": "Links to other openings (mentions, not a theme)",
+   "feature": "Places where the video says a position or idea resembles another opening.",
+   "places": [
+    {
+     "opening": "Scotch",
+     "where": "French, early queen",
+     "note": "The queen comes out early, as in the Scotch.",
+     "basis": "Said",
+     "t": 586,
+     "corrected": "The draft's time was 10:27; the Scotch is said at 9:46.",
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "5...Qxd4",
+       "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+       "from": "d5",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "opening": "Grand Prix",
+     "where": "French, f-pawn push",
+     "note": "Eric: \"some Grand Prix vibes\".",
+     "basis": "Said",
+     "t": 1030,
+     "line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
+     "check": {
+      "status": "on screen 1s later"
+     },
+     "board_steps": [
+      {
+       "move": "12.f5",
+       "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+       "from": "f4",
+       "to": "f5"
+      }
+     ]
+    },
+    {
+     "opening": "London",
+     "where": "Caro-Kann structure",
+     "note": "Talk about the London, Eric's main opening.",
+     "basis": "Said",
+     "t": 1500,
+     "check": {
+      "status": "board taken from the video at this time",
+      "from_video": true
+     },
+     "board_steps": [
+      {
+       "move": "11.Qe1",
+       "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    },
+    {
+     "opening": "Grand Prix",
+     "where": "Caro-Kann, queen to h4",
+     "note": "The queen goes to h4 in the Grand Prix too.",
+     "basis": "Said",
+     "t": 1570,
+     "line": "1.d4 d5 2.Bf4 Nf6 3.Nf3 c5 4.e3 Nc6 5.Nbd2 cxd4 6.exd4 Bg4 7.c3 e6 8.Bd3 Bd6 9.Bxd6 Qxd6 10.O-O O-O 11.Qe1",
+     "check": {
+      "status": "on screen"
+     },
+     "board_steps": [
+      {
+       "move": "11.Qe1",
+       "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+       "from": "d1",
+       "to": "e1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

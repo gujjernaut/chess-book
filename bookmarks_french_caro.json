@@ -1,0 +1,1554 @@
+{
+ "video": {
+  "id": "spGOTVi09Tw",
+  "title": "French and Caro-Kann with 3.Bd3 / 4.Bd3 (ChessMood, Eric Rosen with GM Grigoryan)",
+  "boards": "../video_french_caro/boards_by_second.json"
+ },
+ "source": "Claude Doc 'Book view' tab, read 2026-12-30. Why column is the draft's paraphrase; a warning sign marks inference or anything unconfirmed.",
+ "sections": [
+  {
+   "id": "french",
+   "chapter": "1. Asymmetrical",
+   "title": "French with 3.Bd3",
+   "intro": {
+    "text": "1.e4 e6 2.d4 d5 3.Bd3 protects e4 without blocking your pieces.",
+    "t": 128,
+    "line": "1.e4 e6 2.d4 d5 3.Bd3",
+    "check": {
+     "status": "on screen"
+    },
+    "board_steps": [
+     {
+      "move": "3.Bd3",
+      "board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/3B4/PPP2PPP/RNBQK1NR",
+      "from": "f1",
+      "to": "d3"
+     }
+    ]
+   },
+   "shapes": [
+    {
+     "id": "A",
+     "title": "Open center: trade and out-develop (...dxe4)",
+     "positions": [
+      {
+       "id": "fr-a1",
+       "see": "4.Bxe4 Nf6",
+       "why": "Black's c8 bishop struggles",
+       "do": "5.Bf3, press the queenside",
+       "tag": "start",
+       "t": 258,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "4...Nf6",
+         "board": "rnbqkb1r/ppp2ppp/4pn2/8/3PB3/8/PPP2PPP/RNBQK1NR",
+         "from": "g8",
+         "to": "f6"
+        },
+        {
+         "move": "5.Bf3",
+         "board": "rnbqkb1r/ppp2ppp/4pn2/8/3P4/5B2/PPP2PPP/RNBQK1NR",
+         "from": "e4",
+         "to": "f3"
+        }
+       ],
+       "from": 256,
+       "bad": [
+        "c8"
+       ]
+      },
+      {
+       "id": "fr-a2",
+       "see": "5...c5 6.Ne2 cxd4",
+       "why": "Black can't finish developing",
+       "do": "7.Qxd4 Qxd4 8.Nxd4",
+       "t": 281.4,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 cxd4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 cxd4 7.Qxd4 Qxd4 8.Nxd4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "6...cxd4",
+         "board": "rnbqkb1r/pp3ppp/4pn2/8/3p4/5B2/PPP1NPPP/RNBQK2R",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "move": "7.Qxd4",
+         "board": "rnbqkb1r/pp3ppp/4pn2/8/3Q4/5B2/PPP1NPPP/RNB1K2R",
+         "from": "d1",
+         "to": "d4"
+        },
+        {
+         "move": "7...Qxd4",
+         "board": "rnb1kb1r/pp3ppp/4pn2/8/3q4/5B2/PPP1NPPP/RNB1K2R",
+         "from": "d8",
+         "to": "d4"
+        },
+        {
+         "move": "8.Nxd4",
+         "board": "rnb1kb1r/pp3ppp/4pn2/8/3N4/5B2/PPP2PPP/RNB1K2R",
+         "from": "e2",
+         "to": "d4"
+        }
+       ],
+       "t_draft": 292,
+       "from": 276,
+       "show": 3,
+       "bad": [
+        "b8",
+        "c8"
+       ]
+      },
+      {
+       "id": "fr-a3",
+       "see": "6...Nc6",
+       "why": "Taking on c6 frees Black's bishop ⚠️",
+       "do": "7.Be3",
+       "t": 320.0,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3",
+       "check": {
+        "status": "on screen 2s later"
+       },
+       "board_steps": [
+        {
+         "move": "6...Nc6",
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/5B2/PPP1NPPP/RNBQK2R",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "move": "7.Be3",
+         "board": "r1bqkb1r/pp3ppp/2n1pn2/2p5/3P4/4BB2/PPP1NPPP/RN1QK2R",
+         "from": "c1",
+         "to": "e3"
+        }
+       ],
+       "t_draft": 318,
+       "from": 317,
+       "bad": [
+        "c8"
+       ]
+      },
+      {
+       "id": "fr-a4",
+       "see": "7...cxd4 8.Nxd4 Nxd4",
+       "why": "The endgame still favors you",
+       "do": "9.Qxd4 Qxd4 10.Bxd4",
+       "tag": "sideline",
+       "t": 350.6,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Nxd4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Nxd4 9.Qxd4 Qxd4 10.Bxd4",
+       "check": {
+        "status": "on screen 1s later"
+       },
+       "board_steps": [
+        {
+         "move": "8...Nxd4",
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3n4/4BB2/PPP2PPP/RN1QK2R",
+         "from": "c6",
+         "to": "d4"
+        },
+        {
+         "move": "9.Qxd4",
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3Q4/4BB2/PPP2PPP/RN2K2R",
+         "from": "d1",
+         "to": "d4"
+        },
+        {
+         "move": "9...Qxd4",
+         "board": "r1b1kb1r/pp3ppp/4pn2/8/3q4/4BB2/PPP2PPP/RN2K2R",
+         "from": "d8",
+         "to": "d4"
+        },
+        {
+         "move": "10.Bxd4",
+         "board": "r1b1kb1r/pp3ppp/4pn2/8/3B4/5B2/PPP2PPP/RN2K2R",
+         "from": "e3",
+         "to": "d4"
+        }
+       ],
+       "t_draft": 350,
+       "from": 346,
+       "show": 3
+      },
+      {
+       "id": "fr-a5",
+       "see": "8...Ne5",
+       "why": "Letting him take on f3 develops your queen",
+       "do": "9.Nc3 Nxf3+ 10.Qxf3",
+       "t": 372.4,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3",
+       "t_draft": 366,
+       "check": {
+        "status": "on screen",
+        "moved_from": 366
+       },
+       "board_steps": [
+        {
+         "move": "8...Ne5",
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/4BB2/PPP2PPP/RN1QK2R",
+         "from": "c6",
+         "to": "e5"
+        },
+        {
+         "move": "9.Nc3",
+         "board": "r1bqkb1r/pp3ppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "from": "b1",
+         "to": "c3"
+        },
+        {
+         "move": "9...Nxf3+",
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3N4/2N1Bn2/PPP2PPP/R2QK2R",
+         "from": "e5",
+         "to": "f3"
+        },
+        {
+         "move": "10.Qxf3",
+         "board": "r1bqkb1r/pp3ppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/R3K2R",
+         "from": "d1",
+         "to": "f3"
+        }
+       ],
+       "from": 367,
+       "good": [
+        "f3"
+       ],
+       "cap": "Let him take: your queen develops"
+      },
+      {
+       "id": "fr-a6",
+       "see": "9...Be7 instead",
+       "why": "Black waits",
+       "do": "10.Qe2, then castle long",
+       "tag": "sideline",
+       "t": 448.2,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Be7",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Be7 10.Qe2",
+       "check": {
+        "status": "on screen 4s later"
+       },
+       "board_steps": [
+        {
+         "move": "9...Be7",
+         "board": "r1bqk2r/pp2bppp/4pn2/4n3/3N4/2N1BB2/PPP2PPP/R2QK2R",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "move": "10.Qe2",
+         "board": "r1bqk2r/pp2bppp/4pn2/4n3/3N4/2N1BB2/PPP1QPPP/R3K2R",
+         "from": "d1",
+         "to": "e2"
+        }
+       ],
+       "t_draft": 444,
+       "from": 443
+      },
+      {
+       "id": "fr-a7",
+       "see": "10.Qxf3 Be7",
+       "why": "Your rook lines up with his queen",
+       "do": "11.O-O-O",
+       "t": 399,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3 Be7",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 dxe4 4.Bxe4 Nf6 5.Bf3 c5 6.Ne2 Nc6 7.Be3 cxd4 8.Nxd4 Ne5 9.Nc3 Nxf3+ 10.Qxf3 Be7 11.O-O-O",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "10...Be7",
+         "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/R3K2R",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "move": "11.O-O-O",
+         "board": "r1bqk2r/pp2bppp/4pn2/8/3N4/2N1BQ2/PPP2PPP/2KR3R",
+         "from": "e1",
+         "to": "c1"
+        }
+       ],
+       "from": 396,
+       "bad": [
+        "d8"
+       ],
+       "cap": "Your rook hits his queen"
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "title": "Early break: punish the queen (...c5 4.exd5)",
+     "positions": [
+      {
+       "id": "fr-b1",
+       "see": "4...exd5",
+       "why": "Black gets an isolated pawn",
+       "do": "5.dxc5 Bxc5",
+       "tag": "start",
+       "t": 495,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 exd5",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 exd5 5.dxc5 Bxc5",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "4...exd5",
+         "board": "rnbqkbnr/pp3ppp/8/2pp4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "from": "e6",
+         "to": "d5"
+        },
+        {
+         "move": "5.dxc5",
+         "board": "rnbqkbnr/pp3ppp/8/2Pp4/8/3B4/PPP2PPP/RNBQK1NR",
+         "from": "d4",
+         "to": "c5"
+        },
+        {
+         "move": "5...Bxc5",
+         "board": "rnbqk1nr/pp3ppp/8/2bp4/8/3B4/PPP2PPP/RNBQK1NR",
+         "from": "f8",
+         "to": "c5"
+        }
+       ],
+       "from": 486,
+       "bad": [
+        "d5"
+       ]
+      },
+      {
+       "id": "fr-b2",
+       "see": "4...Qxd5",
+       "why": "An early queen gives you free moves",
+       "do": "5.Nc3",
+       "t": 505.4,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3",
+       "t_draft": 495,
+       "check": {
+        "status": "on screen",
+        "moved_from": 495
+       },
+       "board_steps": [
+        {
+         "move": "4...Qxd5",
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "from": "d8",
+         "to": "d5"
+        },
+        {
+         "move": "5.Nc3",
+         "board": "rnb1kbnr/pp3ppp/4p3/2pq4/3P4/2NB4/PPP2PPP/R1BQK1NR",
+         "from": "b1",
+         "to": "c3"
+        }
+       ],
+       "from": 500,
+       "bad": [
+        "d5"
+       ],
+       "cap": "Early queen: free moves for you"
+      },
+      {
+       "id": "fr-b3",
+       "see": "5...Qxg2",
+       "why": "The queen has no way out",
+       "do": "6.Be4",
+       "tag": "trap",
+       "t": 542.6,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxg2",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxg2 6.Be4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "5...Qxg2",
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3P4/2NB4/PPP2PqP/R1BQK1NR",
+         "from": "d5",
+         "to": "g2"
+        },
+        {
+         "move": "6.Be4",
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3PB3/2N5/PPP2PqP/R1BQK1NR",
+         "from": "d3",
+         "to": "e4"
+        }
+       ],
+       "t_draft": 552,
+       "from": 534,
+       "bad": [
+        "g2"
+       ]
+      },
+      {
+       "id": "fr-b4",
+       "see": "5...Qxd4",
+       "why": "The queen has left c7 weak",
+       "do": "6.Nb5",
+       "t": 586.2,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5",
+       "check": {
+        "status": "on screen 1s later"
+       },
+       "board_steps": [
+        {
+         "move": "5...Qxd4",
+         "board": "rnb1kbnr/pp3ppp/4p3/2p5/3q4/2NB4/PPP2PPP/R1BQK1NR",
+         "from": "d5",
+         "to": "d4"
+        },
+        {
+         "move": "6.Nb5",
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np5/3q4/3B4/PPP2PPP/R1BQK1NR",
+         "from": "c3",
+         "to": "b5"
+        }
+       ],
+       "t_draft": 585,
+       "from": 582,
+       "bad": [
+        "c7"
+       ]
+      },
+      {
+       "id": "fr-b5",
+       "see": "6...Qe5+",
+       "why": "The queen keeps getting chased",
+       "do": "7.Ne2, then Bf4",
+       "tag": "sideline",
+       "t": 609,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5 Qe5+",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5 Qe5+ 7.Ne2",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "6...Qe5+",
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np1q3/8/3B4/PPP2PPP/R1BQK1NR",
+         "from": "d4",
+         "to": "e5"
+        },
+        {
+         "move": "7.Ne2",
+         "board": "rnb1kbnr/pp3ppp/4p3/1Np1q3/8/3B4/PPP1NPPP/R1BQK2R",
+         "from": "g1",
+         "to": "e2"
+        }
+       ],
+       "from": 605,
+       "bad": [
+        "e5"
+       ]
+      },
+      {
+       "id": "fr-b6",
+       "see": "6...Qd8",
+       "why": "A big lead in development is worth a pawn ⚠️",
+       "do": "7.Bf4 Na6 8.Qe2, castle long (drawn, not played)",
+       "tag": "sideline",
+       "t": 627,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5 Qd8",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 Qxd5 5.Nc3 Qxd4 6.Nb5 Qd8 7.Bf4 Na6 8.Qe2",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "6...Qd8",
+         "board": "rnbqkbnr/pp3ppp/4p3/1Np5/8/3B4/PPP2PPP/R1BQK1NR",
+         "from": "d4",
+         "to": "d8"
+        },
+        {
+         "move": "7.Bf4",
+         "board": "rnbqkbnr/pp3ppp/4p3/1Np5/5B2/3B4/PPP2PPP/R2QK1NR",
+         "from": "c1",
+         "to": "f4"
+        },
+        {
+         "move": "7...Na6",
+         "board": "r1bqkbnr/pp3ppp/n3p3/1Np5/5B2/3B4/PPP2PPP/R2QK1NR",
+         "from": "b8",
+         "to": "a6"
+        },
+        {
+         "move": "8.Qe2",
+         "board": "r1bqkbnr/pp3ppp/n3p3/1Np5/5B2/3B4/PPP1QPPP/R3K1NR",
+         "from": "d1",
+         "to": "e2"
+        }
+       ],
+       "corrected": "The draft marked long castling \"said, not shown\". It is shown: an arrow castles long and another runs down the d-file to Black's queen (10:38). The move itself is not played.",
+       "from": 623.5,
+       "cap": "Big lead, worth a pawn (?)"
+      },
+      {
+       "id": "fr-b7",
+       "see": "4...cxd4",
+       "why": "Black's king or pawns will suffer",
+       "do": "5.Bb5+ Bd7 6.dxe6",
+       "t": 662.0,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 cxd4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 c5 4.exd5 cxd4 5.Bb5+ Bd7 6.dxe6",
+       "check": {
+        "status": "on screen 2s later"
+       },
+       "board_steps": [
+        {
+         "move": "4...cxd4",
+         "board": "rnbqkbnr/pp3ppp/4p3/3P4/3p4/3B4/PPP2PPP/RNBQK1NR",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "move": "5.Bb5+",
+         "board": "rnbqkbnr/pp3ppp/4p3/1B1P4/3p4/8/PPP2PPP/RNBQK1NR",
+         "from": "d3",
+         "to": "b5"
+        },
+        {
+         "move": "5...Bd7",
+         "board": "rn1qkbnr/pp1b1ppp/4p3/1B1P4/3p4/8/PPP2PPP/RNBQK1NR",
+         "from": "c8",
+         "to": "d7"
+        },
+        {
+         "move": "6.dxe6",
+         "board": "rn1qkbnr/pp1b1ppp/4P3/1B6/3p4/8/PPP2PPP/RNBQK1NR",
+         "from": "d5",
+         "to": "e6"
+        }
+       ],
+       "t_draft": 660,
+       "from": 657,
+       "show": 3,
+       "bad": [
+        "e8"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "C",
+     "title": "Closed center: storm the king (...Nf6 4.e5)",
+     "positions": [
+      {
+       "id": "fr-c1",
+       "see": "4...Nfd7",
+       "why": "Your c-pawn is free to support d4",
+       "do": "5.Ne2 c5 6.c3",
+       "tag": "start",
+       "t": 723.0,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3",
+       "check": {
+        "status": "on screen 3s later"
+       },
+       "board_steps": [
+        {
+         "move": "4...Nfd7",
+         "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "from": "f6",
+         "to": "d7"
+        },
+        {
+         "move": "5.Ne2",
+         "board": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+         "from": "g1",
+         "to": "e2"
+        },
+        {
+         "move": "5...c5",
+         "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/3B4/PPP1NPPP/RNBQK2R",
+         "from": "c7",
+         "to": "c5"
+        },
+        {
+         "move": "6.c3",
+         "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "from": "c2",
+         "to": "c3"
+        }
+       ],
+       "t_draft": 720,
+       "from": 735,
+       "show": 3,
+       "good": [
+        "d4"
+       ],
+       "cap": "The c-pawn holds d4"
+      },
+      {
+       "id": "fr-c2",
+       "see": "6...Nc6, eyeing ...Nb4",
+       "why": "Your d3 bishop is worth keeping",
+       "do": "7.a3",
+       "t": 763,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3",
+       "t_draft": 774,
+       "check": {
+        "status": "on screen",
+        "moved_from": 774
+       },
+       "board_steps": [
+        {
+         "move": "6...Nc6",
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "move": "7.a3",
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "from": "a2",
+         "to": "a3"
+        }
+       ],
+       "from": 762,
+       "good": [
+        "d3"
+       ]
+      },
+      {
+       "id": "fr-c3",
+       "see": "7...Qb6",
+       "why": "Taking on d4 runs into a pin",
+       "do": "8.b4 cxd4 9.cxd4 Nxd4 10.Be3",
+       "tag": "trap",
+       "t": 804,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 Qb6",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 Qb6 8.b4 cxd4 9.cxd4 Nxd4 10.Be3",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "7...Qb6",
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P4/P1PB4/1P2NPPP/RNBQK2R",
+         "from": "d8",
+         "to": "b6"
+        },
+        {
+         "move": "8.b4",
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/1P1P4/P1PB4/4NPPP/RNBQK2R",
+         "from": "b2",
+         "to": "b4"
+        },
+        {
+         "move": "8...cxd4",
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1p4/P1PB4/4NPPP/RNBQK2R",
+         "from": "c5",
+         "to": "d4"
+        },
+        {
+         "move": "9.cxd4",
+         "board": "r1b1kb1r/pp1n1ppp/1qn1p3/3pP3/1P1P4/P2B4/4NPPP/RNBQK2R",
+         "from": "c3",
+         "to": "d4"
+        },
+        {
+         "move": "9...Nxd4",
+         "board": "r1b1kb1r/pp1n1ppp/1q2p3/3pP3/1P1n4/P2B4/4NPPP/RNBQK2R",
+         "from": "c6",
+         "to": "d4"
+        },
+        {
+         "move": "10.Be3",
+         "board": "r1b1kb1r/pp1n1ppp/1q2p3/3pP3/1P1n4/P2BB3/4NPPP/RN1QK2R",
+         "from": "c1",
+         "to": "e3"
+        }
+       ],
+       "from": 808,
+       "show": 5,
+       "bad": [
+        "d4"
+       ],
+       "cap": "Takes d4? Pinned"
+      },
+      {
+       "id": "fr-c4",
+       "see": "7...c4",
+       "why": "Your pawns cramp more than his",
+       "do": "8.Bc2",
+       "t": 905.0,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2",
+       "check": {
+        "status": "on screen 5s later"
+       },
+       "board_steps": [
+        {
+         "move": "7...c4",
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1PB4/1P2NPPP/RNBQK2R",
+         "from": "c5",
+         "to": "c4"
+        },
+        {
+         "move": "8.Bc2",
+         "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
+         "from": "d3",
+         "to": "c2"
+        }
+       ],
+       "t_draft": 900,
+       "from": 894,
+       "good": [
+        "e5"
+       ],
+       "bad": [
+        "c4"
+       ]
+      },
+      {
+       "id": "fr-c5",
+       "see": "Black castles short",
+       "why": "Your bishops and pawns aim at his king",
+       "do": "f4, g4, f5",
+       "t": 948,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O O-O 10.f4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "9...O-O",
+         "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "from": "e8",
+         "to": "g8"
+        },
+        {
+         "move": "10.f4",
+         "board": "r1bq1rk1/pp1nbppp/2n1p3/3pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "from": "f2",
+         "to": "f4"
+        }
+       ],
+       "from": 936,
+       "bad": [
+        "g8"
+       ],
+       "cap": "Everything aims at his king"
+      },
+      {
+       "id": "fr-c6",
+       "see": "8...Be7 9.O-O b5",
+       "why": "...g6 and ...h5 don't stop the pawns",
+       "do": "10.f4 g6 11.g4 h5 12.f5",
+       "t": 966,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "9...b5",
+         "board": "r1bqk2r/p2nbppp/2n1p3/1p1pP3/2pP4/P1P5/1PB1NPPP/RNBQ1RK1",
+         "from": "b7",
+         "to": "b5"
+        },
+        {
+         "move": "10.f4",
+         "board": "r1bqk2r/p2nbppp/2n1p3/1p1pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "from": "f2",
+         "to": "f4"
+        },
+        {
+         "move": "10...g6",
+         "board": "r1bqk2r/p2nbp1p/2n1p1p1/1p1pP3/2pP1P2/P1P5/1PB1N1PP/RNBQ1RK1",
+         "from": "g7",
+         "to": "g6"
+        },
+        {
+         "move": "11.g4",
+         "board": "r1bqk2r/p2nbp1p/2n1p1p1/1p1pP3/2pP1PP1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "g2",
+         "to": "g4"
+        },
+        {
+         "move": "11...h5",
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pP2p/2pP1PP1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "h7",
+         "to": "h5"
+        },
+        {
+         "move": "12.f5",
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP1p/2pP2P1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "f4",
+         "to": "f5"
+        }
+       ],
+       "from": 963,
+       "show": 5,
+       "cap": "...g6 and ...h5 don't stop you"
+      },
+      {
+       "id": "fr-c7",
+       "see": "12...hxg4",
+       "why": "A tactic opens his king",
+       "do": "13.fxe6 fxe6 14.Bxg6 mate",
+       "tag": "tactic",
+       "t": 1024.6,
+       "see_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5 hxg4",
+       "do_line": "1.e4 e6 2.d4 d5 3.Bd3 Nf6 4.e5 Nfd7 5.Ne2 c5 6.c3 Nc6 7.a3 c4 8.Bc2 Be7 9.O-O b5 10.f4 g6 11.g4 h5 12.f5 hxg4 13.fxe6 fxe6 14.Bxg6#",
+       "check": {
+        "status": "on screen 5s later"
+       },
+       "board_steps": [
+        {
+         "move": "12...hxg4",
+         "board": "r1bqk2r/p2nbp2/2n1p1p1/1p1pPP2/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "h5",
+         "to": "g4"
+        },
+        {
+         "move": "13.fxe6",
+         "board": "r1bqk2r/p2nbp2/2n1P1p1/1p1pP3/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "f5",
+         "to": "e6"
+        },
+        {
+         "move": "13...fxe6",
+         "board": "r1bqk2r/p2nb3/2n1p1p1/1p1pP3/2pP2p1/P1P5/1PB1N2P/RNBQ1RK1",
+         "from": "f7",
+         "to": "e6"
+        },
+        {
+         "move": "14.Bxg6#",
+         "board": "r1bqk2r/p2nb3/2n1p1B1/1p1pP3/2pP2p1/P1P5/1P2N2P/RNBQ1RK1",
+         "from": "c2",
+         "to": "g6"
+        }
+       ],
+       "corrected": "The draft wrote 14.Bxg6+, a check. It is checkmate.",
+       "t_draft": 1020,
+       "from": 1022,
+       "show": 3,
+       "bad": [
+        "e8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caro",
+   "chapter": "1. Asymmetrical",
+   "title": "Caro-Kann with 4.Bd3",
+   "intro": {
+    "text": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3. Same chapter as the French, but not the same shapes: one pawn structure, split by what Black does with his pieces. He says it has few traps and little to memorize (18:56).",
+    "t": 1233,
+    "line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3",
+    "check": {
+     "status": "on screen"
+    },
+    "board_steps": [
+     {
+      "move": "4.Bd3",
+      "board": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+      "from": "f1",
+      "to": "d3"
+     }
+    ]
+   },
+   "shapes": [
+    {
+     "id": "A",
+     "title": "Black just develops: trade the good bishop, then Ne5",
+     "positions": [
+      {
+       "id": "ck-a1",
+       "see": "4...Nc6",
+       "why": "d4 needs cover, and c3 also guards b4",
+       "do": "5.c3",
+       "tag": "start",
+       "t": 1248,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "4...Nc6",
+         "board": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/3B4/PPP2PPP/RNBQK1NR",
+         "from": "b8",
+         "to": "c6"
+        },
+        {
+         "move": "5.c3",
+         "board": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/2PB4/PP3PPP/RNBQK1NR",
+         "from": "c2",
+         "to": "c3"
+        }
+       ],
+       "from": 1245,
+       "good": [
+        "d4",
+        "b4"
+       ],
+       "cap": "c3 guards d4 and b4"
+      },
+      {
+       "id": "ck-a2",
+       "see": "5...Nf6",
+       "why": "Black wants a good bishop like yours on d6",
+       "do": "6.Bf4",
+       "t": 1261.8,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "5...Nf6",
+         "board": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR",
+         "from": "g8",
+         "to": "f6"
+        },
+        {
+         "move": "6.Bf4",
+         "board": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR",
+         "from": "c1",
+         "to": "f4"
+        }
+       ],
+       "t_draft": 1266,
+       "from": 1259,
+       "bad": [
+        "d6"
+       ],
+       "cap": "He wants a bishop on d6"
+      },
+      {
+       "id": "ck-a3",
+       "see": "6...e6 7.Nf3 Bd6",
+       "why": "Trading it leaves him the bad one",
+       "do": "8.Bxd6 Qxd6 9.Qe2",
+       "t": 1287,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "7...Bd6",
+         "board": "r1bqk2r/pp3ppp/2nbpn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "f8",
+         "to": "d6"
+        },
+        {
+         "move": "8.Bxd6",
+         "board": "r1bqk2r/pp3ppp/2nBpn2/3p4/3P4/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "f4",
+         "to": "d6"
+        },
+        {
+         "move": "8...Qxd6",
+         "board": "r1b1k2r/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "d8",
+         "to": "d6"
+        },
+        {
+         "move": "9.Qe2",
+         "board": "r1b1k2r/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP2QPPP/RN2K2R",
+         "from": "d1",
+         "to": "e2"
+        }
+       ],
+       "from": 1283,
+       "bad": [
+        "c8"
+       ],
+       "cap": "Leaves him the bad one"
+      },
+      {
+       "id": "ck-a4",
+       "see": "9...O-O",
+       "why": "e5 is a strong square for your knight",
+       "do": "10.Ne5",
+       "t": 1293.6,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "9...O-O",
+         "board": "r1b2rk1/pp3ppp/2nqpn2/3p4/3P4/2PB1N2/PP2QPPP/RN2K2R",
+         "from": "e8",
+         "to": "g8"
+        },
+        {
+         "move": "10.Ne5",
+         "board": "r1b2rk1/pp3ppp/2nqpn2/3pN3/3P4/2PB4/PP2QPPP/RN2K2R",
+         "from": "f3",
+         "to": "e5"
+        }
+       ],
+       "t_draft": 1296,
+       "from": 1291,
+       "good": [
+        "e5"
+       ],
+       "cap": "e5: your knight's outpost"
+      },
+      {
+       "id": "ck-a5",
+       "see": "10...Bd7 11.Nd2 Rfe8",
+       "why": "Your d3 bishop aims at his king",
+       "do": "12.f4; castle short, or g4 and castle long",
+       "t": 1328.0,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5 Bd7 11.Nd2 Rfe8",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Bd6 8.Bxd6 Qxd6 9.Qe2 O-O 10.Ne5 Bd7 11.Nd2 Rfe8 12.f4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "11...Rfe8",
+         "board": "r3r1k1/pp1b1ppp/2nqpn2/3pN3/3P4/2PB4/PP1NQPPP/R3K2R",
+         "from": "f8",
+         "to": "e8"
+        },
+        {
+         "move": "12.f4",
+         "board": "r3r1k1/pp1b1ppp/2nqpn2/3pN3/3P1P2/2PB4/PP1NQ1PP/R3K2R",
+         "from": "f2",
+         "to": "f4"
+        }
+       ],
+       "t_draft": 1329,
+       "from": 1297,
+       "good": [
+        "d3"
+       ],
+       "more_arrows": [
+        "d3h7"
+       ],
+       "cap": "The d3 bishop eyes his king"
+      },
+      {
+       "id": "ck-a6",
+       "see": "7...Be7 instead",
+       "why": "Same plan without the trade",
+       "do": "Nbd2, O-O, Ne5, Bg5",
+       "tag": "sideline",
+       "t": 1350,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Be7",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 e6 7.Nf3 Be7 8.Nbd2 O-O 9.Qe2 Bd7 10.O-O a6 11.Ne5 b5 12.Bg5",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "7...Be7",
+         "board": "r1bqk2r/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "f8",
+         "to": "e7"
+        },
+        {
+         "move": "8.Nbd2",
+         "board": "r1bqk2r/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1N1PPP/R2QK2R",
+         "from": "b1",
+         "to": "d2"
+        },
+        {
+         "move": "8...O-O",
+         "board": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1N1PPP/R2QK2R",
+         "from": "e8",
+         "to": "g8"
+        },
+        {
+         "move": "9.Qe2",
+         "board": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1NQPPP/R3K2R",
+         "from": "d1",
+         "to": "e2"
+        },
+        {
+         "move": "9...Bd7",
+         "board": "r2q1rk1/pp1bbppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1NQPPP/R3K2R",
+         "from": "c8",
+         "to": "d7"
+        },
+        {
+         "move": "10.O-O",
+         "board": "r2q1rk1/pp1bbppp/2n1pn2/3p4/3P1B2/2PB1N2/PP1NQPPP/R4RK1",
+         "from": "e1",
+         "to": "g1"
+        },
+        {
+         "move": "10...a6",
+         "board": "r2q1rk1/1p1bbppp/p1n1pn2/3p4/3P1B2/2PB1N2/PP1NQPPP/R4RK1",
+         "from": "a7",
+         "to": "a6"
+        },
+        {
+         "move": "11.Ne5",
+         "board": "r2q1rk1/1p1bbppp/p1n1pn2/3pN3/3P1B2/2PB4/PP1NQPPP/R4RK1",
+         "from": "f3",
+         "to": "e5"
+        },
+        {
+         "move": "11...b5",
+         "board": "r2q1rk1/3bbppp/p1n1pn2/1p1pN3/3P1B2/2PB4/PP1NQPPP/R4RK1",
+         "from": "b7",
+         "to": "b5"
+        },
+        {
+         "move": "12.Bg5",
+         "board": "r2q1rk1/3bbppp/p1n1pn2/1p1pN1B1/3P4/2PB4/PP1NQPPP/R4RK1",
+         "from": "f4",
+         "to": "g5"
+        }
+       ],
+       "from": 1345,
+       "show": 7,
+       "good": [
+        "e5"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "title": "Black pins with ...Bg4: unpin and use e5",
+     "note": "He calls this Black's best move, seen mostly above 1500.",
+     "positions": [
+      {
+       "id": "ck-b1",
+       "see": "6...Bg4",
+       "why": "His bishop got out before ...e6",
+       "do": "7.Nf3 e6 8.O-O",
+       "tag": "start",
+       "t": 1410,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "6...Bg4",
+         "board": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR",
+         "from": "c8",
+         "to": "g4"
+        },
+        {
+         "move": "7.Nf3",
+         "board": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "g1",
+         "to": "f3"
+        },
+        {
+         "move": "7...e6",
+         "board": "r2qkb1r/pp3ppp/2n1pn2/3p4/3P1Bb1/2PB1N2/PP3PPP/RN1QK2R",
+         "from": "e7",
+         "to": "e6"
+        },
+        {
+         "move": "8.O-O",
+         "board": "r2qkb1r/pp3ppp/2n1pn2/3p4/3P1Bb1/2PB1N2/PP3PPP/RN1Q1RK1",
+         "from": "e1",
+         "to": "g1"
+        }
+       ],
+       "from": 1399,
+       "bad": [
+        "g4"
+       ]
+      },
+      {
+       "id": "ck-b2",
+       "see": "8...Bd6",
+       "why": "Same trade as in A",
+       "do": "9.Bxd6 Qxd6 10.Nbd2 O-O",
+       "t": 1438.6,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2 O-O",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "8...Bd6",
+         "board": "r2qk2r/pp3ppp/2nbpn2/3p4/3P1Bb1/2PB1N2/PP3PPP/RN1Q1RK1",
+         "from": "f8",
+         "to": "d6"
+        },
+        {
+         "move": "9.Bxd6",
+         "board": "r2qk2r/pp3ppp/2nBpn2/3p4/3P2b1/2PB1N2/PP3PPP/RN1Q1RK1",
+         "from": "f4",
+         "to": "d6"
+        },
+        {
+         "move": "9...Qxd6",
+         "board": "r3k2r/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP3PPP/RN1Q1RK1",
+         "from": "d8",
+         "to": "d6"
+        },
+        {
+         "move": "10.Nbd2",
+         "board": "r3k2r/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R2Q1RK1",
+         "from": "b1",
+         "to": "d2"
+        },
+        {
+         "move": "10...O-O",
+         "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R2Q1RK1",
+         "from": "e8",
+         "to": "g8"
+        }
+       ],
+       "t_draft": 1440,
+       "from": 1431
+      },
+      {
+       "id": "ck-b3",
+       "see": "Knight still pinned",
+       "why": "The queen steps out of the pin",
+       "do": "11.Qe1, then Ne5",
+       "t": 1443.4,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2 O-O",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Nf3 e6 8.O-O Bd6 9.Bxd6 Qxd6 10.Nbd2 O-O 11.Qe1",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "10...O-O",
+         "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R2Q1RK1",
+         "from": "e8",
+         "to": "g8"
+        },
+        {
+         "move": "11.Qe1",
+         "board": "r4rk1/pp3ppp/2nqpn2/3p4/3P2b1/2PB1N2/PP1N1PPP/R3QRK1",
+         "from": "d1",
+         "to": "e1"
+        }
+       ],
+       "t_draft": 1449,
+       "from": 1443,
+       "bad": [
+        "g4"
+       ],
+       "cap": "The queen leaves the pin"
+      },
+      {
+       "id": "ck-b4",
+       "see": "7.Qb3, sharper option",
+       "why": "Hits b7",
+       "do": "⚠️ mentioned, not developed",
+       "tag": "sideline",
+       "t": 1425.4,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "6...Bg4",
+         "board": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR",
+         "from": "c8",
+         "to": "g4"
+        },
+        {
+         "move": "7.Qb3",
+         "board": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR",
+         "from": "d1",
+         "to": "b3"
+        }
+       ],
+       "t_draft": 1419,
+       "from": 1412,
+       "bad": [
+        "b7"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "C",
+     "title": "Black stops Bf4 with ...Qc7: let the bishop overreach",
+     "positions": [
+      {
+       "id": "ck-c1",
+       "see": "5...Qc7",
+       "why": "Keep f3 free for your f-pawn",
+       "do": "6.Ne2",
+       "tag": "start",
+       "t": 1587,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "5...Qc7",
+         "board": "r1b1kbnr/ppq1pppp/2n5/3p4/3P4/2PB4/PP3PPP/RNBQK1NR",
+         "from": "d8",
+         "to": "c7"
+        },
+        {
+         "move": "6.Ne2",
+         "board": "r1b1kbnr/ppq1pppp/2n5/3p4/3P4/2PB4/PP2NPPP/RNBQK2R",
+         "from": "g1",
+         "to": "e2"
+        }
+       ],
+       "from": 1604,
+       "good": [
+        "f3"
+       ]
+      },
+      {
+       "id": "ck-c2",
+       "see": "6...Bg4 7.O-O e6",
+       "why": "Your queen leaves the pin and eyes h4",
+       "do": "8.Qe1",
+       "t": 1621.6,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "7...e6",
+         "board": "r3kbnr/ppq2ppp/2n1p3/3p4/3P2b1/2PB4/PP2NPPP/RNBQ1RK1",
+         "from": "e7",
+         "to": "e6"
+        },
+        {
+         "move": "8.Qe1",
+         "board": "r3kbnr/ppq2ppp/2n1p3/3p4/3P2b1/2PB4/PP2NPPP/RNB1QRK1",
+         "from": "d1",
+         "to": "e1"
+        }
+       ],
+       "t_draft": 1659,
+       "from": 1621,
+       "good": [
+        "h4"
+       ],
+       "cap": "Out of the pin, eyeing h4"
+      },
+      {
+       "id": "ck-c3",
+       "see": "8...Bd6",
+       "why": "Taking on h2 will cost him a piece",
+       "do": "9.f3",
+       "t": 1676.4,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "8...Bd6",
+         "board": "r3k1nr/ppq2ppp/2nbp3/3p4/3P2b1/2PB4/PP2NPPP/RNB1QRK1",
+         "from": "f8",
+         "to": "d6"
+        },
+        {
+         "move": "9.f3",
+         "board": "r3k1nr/ppq2ppp/2nbp3/3p4/3P2b1/2PB1P2/PP2N1PP/RNB1QRK1",
+         "from": "f2",
+         "to": "f3"
+        }
+       ],
+       "t_draft": 1686,
+       "from": 1676,
+       "good": [
+        "h2"
+       ],
+       "cap": "Takes h2? A piece lost"
+      },
+      {
+       "id": "ck-c4",
+       "see": "9...Bxh2+ 10.Kh1 Bh5",
+       "why": "Both his bishops are loose",
+       "do": "11.Qh4",
+       "tag": "trap",
+       "t": 1704,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bxh2+ 10.Kh1 Bh5",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bxh2+ 10.Kh1 Bh5 11.Qh4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "10...Bh5",
+         "board": "r3k1nr/ppq2ppp/2n1p3/3p3b/3P4/2PB1P2/PP2N1Pb/RNB1QR1K",
+         "from": "g4",
+         "to": "h5"
+        },
+        {
+         "move": "11.Qh4",
+         "board": "r3k1nr/ppq2ppp/2n1p3/3p3b/3P3Q/2PB1P2/PP2N1Pb/RNB2R1K",
+         "from": "e1",
+         "to": "h4"
+        }
+       ],
+       "from": 1686,
+       "bad": [
+        "h2",
+        "h5"
+       ]
+      },
+      {
+       "id": "ck-c5",
+       "see": "9...Bh5 (declines the trap)",
+       "why": "After a trade on g6, his h-pawn can't recapture",
+       "do": "10.Qh4 Bg6 11.Bxg6 fxg6 12.Bf4",
+       "tag": "sideline",
+       "t": 1725,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Bg6 11.Bxg6 fxg6 12.Bf4",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "9...Bh5",
+         "board": "r3k1nr/ppq2ppp/2nbp3/3p3b/3P4/2PB1P2/PP2N1PP/RNB1QRK1",
+         "from": "g4",
+         "to": "h5"
+        },
+        {
+         "move": "10.Qh4",
+         "board": "r3k1nr/ppq2ppp/2nbp3/3p3b/3P3Q/2PB1P2/PP2N1PP/RNB2RK1",
+         "from": "e1",
+         "to": "h4"
+        },
+        {
+         "move": "10...Bg6",
+         "board": "r3k1nr/ppq2ppp/2nbp1b1/3p4/3P3Q/2PB1P2/PP2N1PP/RNB2RK1",
+         "from": "h5",
+         "to": "g6"
+        },
+        {
+         "move": "11.Bxg6",
+         "board": "r3k1nr/ppq2ppp/2nbp1B1/3p4/3P3Q/2P2P2/PP2N1PP/RNB2RK1",
+         "from": "d3",
+         "to": "g6"
+        },
+        {
+         "move": "11...fxg6",
+         "board": "r3k1nr/ppq3pp/2nbp1p1/3p4/3P3Q/2P2P2/PP2N1PP/RNB2RK1",
+         "from": "f7",
+         "to": "g6"
+        },
+        {
+         "move": "12.Bf4",
+         "board": "r3k1nr/ppq3pp/2nbp1p1/3p4/3P1B1Q/2P2P2/PP2N1PP/RN3RK1",
+         "from": "c1",
+         "to": "f4"
+        }
+       ],
+       "from": 1719,
+       "show": 3,
+       "bad": [
+        "h7"
+       ],
+       "cap": "His h-pawn can't recapture"
+      },
+      {
+       "id": "ck-c6",
+       "see": "10...Nf6 (declines the trap)",
+       "why": "Pinning the knight wins a pawn",
+       "do": "11.Bg5 Bg6 12.Bxg6 fxg6 13.Bxf6 gxf6 14.Qxf6",
+       "tag": "sideline",
+       "t": 1755.4,
+       "see_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Nf6",
+       "do_line": "1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Qc7 6.Ne2 Bg4 7.O-O e6 8.Qe1 Bd6 9.f3 Bh5 10.Qh4 Nf6 11.Bg5 Bg6 12.Bxg6 fxg6 13.Bxf6 gxf6 14.Qxf6",
+       "check": {
+        "status": "on screen"
+       },
+       "board_steps": [
+        {
+         "move": "10...Nf6",
+         "board": "r3k2r/ppq2ppp/2nbpn2/3p3b/3P3Q/2PB1P2/PP2N1PP/RNB2RK1",
+         "from": "g8",
+         "to": "f6"
+        },
+        {
+         "move": "11.Bg5",
+         "board": "r3k2r/ppq2ppp/2nbpn2/3p2Bb/3P3Q/2PB1P2/PP2N1PP/RN3RK1",
+         "from": "c1",
+         "to": "g5"
+        },
+        {
+         "move": "11...Bg6",
+         "board": "r3k2r/ppq2ppp/2nbpnb1/3p2B1/3P3Q/2PB1P2/PP2N1PP/RN3RK1",
+         "from": "h5",
+         "to": "g6"
+        },
+        {
+         "move": "12.Bxg6",
+         "board": "r3k2r/ppq2ppp/2nbpnB1/3p2B1/3P3Q/2P2P2/PP2N1PP/RN3RK1",
+         "from": "d3",
+         "to": "g6"
+        },
+        {
+         "move": "12...fxg6",
+         "board": "r3k2r/ppq3pp/2nbpnp1/3p2B1/3P3Q/2P2P2/PP2N1PP/RN3RK1",
+         "from": "f7",
+         "to": "g6"
+        },
+        {
+         "move": "13.Bxf6",
+         "board": "r3k2r/ppq3pp/2nbpBp1/3p4/3P3Q/2P2P2/PP2N1PP/RN3RK1",
+         "from": "g5",
+         "to": "f6"
+        },
+        {
+         "move": "13...gxf6",
+         "board": "r3k2r/ppq4p/2nbppp1/3p4/3P3Q/2P2P2/PP2N1PP/RN3RK1",
+         "from": "g7",
+         "to": "f6"
+        },
+        {
+         "move": "14.Qxf6",
+         "board": "r3k2r/ppq4p/2nbpQp1/3p4/3P4/2P2P2/PP2N1PP/RN3RK1",
+         "from": "h4",
+         "to": "f6"
+        }
+       ],
+       "t_draft": 1758,
+       "from": 1752,
+       "show": 7
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

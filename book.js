@@ -1,0 +1,335 @@
+// The repertoire book. Boards first, a few words to name the idea; reasons and the video open beside it.
+// book.json is made by build_book.py from book_map.json. Positions and theme details come from each video's own files.
+'use strict';
+
+const $ = id => document.getElementById(id);
+const S = 45;
+let floating = null, popped = null, follow = null;   // the player in the floating window; the window itself; set while the page still carries the sound for it
+let book, detail = {}, player = null, ready = false, wanted = null, now = { steps: [], i: 0 }, playing = null;
+
+const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const mid = sq => [(sq.charCodeAt(0) - 97 + .5) * S, (8.5 - sq[1]) * S];
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) n.setAttribute(k, v);
+  for (const k of kids) if (k) n.append(k);
+  return n;
+}
+
+/* ---------- one board, drawn as a picture ---------- */
+
+function boardPicture(pic) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 360 360'); svg.setAttribute('class', 'board'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); svg.append(n); };
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    const sq = 'abcdefgh'[f] + (8 - r);
+    add('rect', { x: f * S, y: r * S, width: S, height: S, fill: (r + f) % 2 ? 'var(--dark)' : 'var(--light)' });
+    if ((pic.moved || []).includes(sq)) add('rect', { x: f * S, y: r * S, width: S, height: S, fill: '#b7c933', opacity: .55 });
+  }
+  const black = new Set();   // squares with a black piece: an arrow from one is Black's idea, drawn in red
+  pic.board.split('/').forEach((row, r) => {
+    let f = 0;
+    for (const c of row) {
+      if (/\d/.test(c)) { f += Number(c); continue; }
+      add('use', { href: `#${c < 'a' ? 'w' : 'b'}${c.toLowerCase()}`, x: f * S, y: r * S, width: S, height: S });
+      if (c > 'Z') black.add('abcdefgh'[f] + (8 - r));
+      f++;
+    }
+  });
+  for (const [list, colour] of [[pic.good, 'var(--good)'], [pic.bad, 'var(--bad)']]) for (const sq of list || []) {
+    const [x, y] = mid(sq);
+    add('circle', { cx: x, cy: y, r: 20.5, fill: 'none', stroke: colour, 'stroke-width': 3.5 });
+  }
+  for (const a of pic.arrows || []) {
+    const p = mid(a.slice(0, 2)), q = mid(a.slice(2)), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], e = [q[0] - u[0] * 19, q[1] - u[1] * 19], n = [-u[1] * 11, u[0] * 11];
+    const ink = black.has(a.slice(0, 2)) ? 'var(--bad)' : 'var(--good)';
+    add('line', { x1: p[0], y1: p[1], x2: e[0], y2: e[1], stroke: ink, 'stroke-width': 7, opacity: .85 });
+    add('polygon', { points: `${q} ${e[0] + n[0]},${e[1] + n[1]} ${e[0] - n[0]},${e[1] - n[1]}`, fill: ink, opacity: .85 });
+  }
+  return svg;
+}
+
+// The picture shows the position the words describe; the time on it, and the click, is where he starts explaining it ("from").
+const starts = x => x.from ?? x.t;
+function tile(pic, t, name, extra, cap, onClick, attrs) {
+  const label = el('span', { class: 'name' }, name, extra);
+  const b = el('button', { type: 'button', class: 'tile', 'data-t': t, ...attrs }, boardPicture(pic), el('span', { class: 'time' }, clock(t)), name ? label : null, cap ? el('span', { class: 'cap' }, cap) : null);
+  b.addEventListener('click', () => onClick(b));
+  return b;
+}
+
+/* ---------- the side: video, moves, and the reasons ---------- */
+
+function jump(t, id) {
+  if (!ready) { wanted = [t, id]; return; }
+  const change = playing !== id; playing = id;
+  if (follow) follow.calm = performance.now() + 3000;
+  for (const p of follow ? [player, floating] : [floating || player]) {
+    if (change) p.loadVideoById({ videoId: id, startSeconds: t }); else { p.seekTo(t, true); p.playVideo(); }
+  }
+}
+
+// Sound is on and captions are off when the page opens; YouTube's own buttons change both. An agent testing the page opens it with ?quiet and hears nothing.
+const QUIET = new URLSearchParams(location.search).has('quiet');
+
+function showStep() {
+  const s = now.steps[now.i];
+  $('sideBoard').replaceChildren(boardPicture({ board: s.board, moved: s.from ? [s.from, s.to] : [], arrows: s.arrows, good: s.good, bad: s.bad }));
+  $('moveName').textContent = s.move || '';
+  $('back').disabled = now.i === 0; $('next').disabled = now.i >= now.steps.length - 1;
+}
+
+function open(from, o) {
+  document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on'));
+  from.classList.add('on');
+  const top = from.getBoundingClientRect().top;
+  $('side').hidden = false;
+  window.scrollBy({ top: from.getBoundingClientRect().top - top, behavior: 'instant' });   // the page narrows; keep the board you clicked where it was
+  $('sideTitle').textContent = o.title;
+  $('sideCap').textContent = o.cap || '';
+  now = { steps: o.steps, i: o.at || 0 }; showStep();
+  $('moreBody').replaceChildren(...o.more.filter(Boolean)); $('more').open = false; $('more').hidden = !o.more.filter(Boolean).length;
+  jump(o.t, o.video);
+}
+
+const para = (label, text) => (text ? el('p', {}, el('b', {}, label + ' '), text) : null);
+const marksText = ours => ours.map(m => (m.length === 4 ? `${m.slice(0, 2)} to ${m.slice(2)}` : m)).join(', ');
+const vid = pic => book.videos[pic.video || book.default_video];
+const lastMove = line => { const m = (line || '').split(' '); const w = m[m.length - 1]; const n = Math.ceil(m.length / 2); return w ? (/^\d/.test(w) ? w : `${n}...${w}`) : ''; };
+
+// "show" says which move of the line the words are about; the picture is the board just before it, with that move as an arrow.
+function picture(p) {
+  const at = p.show || 1, see = p.board_steps[at - 1], play = p.board_steps[at];
+  return { board: see.board, moved: see.from ? [see.from, see.to] : [], good: p.good, bad: p.bad, next: play ? play.move : '',
+    arrows: [...(play && play.from ? [play.from + play.to] : []), ...(p.more_arrows || [])] };
+}
+
+const caption = p => p.cap || p.why.replace(' ⚠️', ' (?)');
+
+function openPosition(p, video, btn) {
+  const pic = picture(p), at = (p.show || 1) - 1;
+  const steps = p.board_steps.map((s, i) => (i === at ? { ...s, arrows: pic.arrows, good: p.good, bad: p.bad } : s));
+  open(btn, { title: pic.next, cap: caption(p), t: starts(p), video: video.id, steps, at, more: [p.cap ? para('Why.', p.why) : null, para('Play', p.do), para('Moves', p.do_line)] });
+}
+
+function openTheme(row, opening, pic, btn) {
+  const video = vid(pic), all = detail[pic.video || book.default_video].themes.themes.filter(t => row.detail.includes(t.number));
+  const more = [];
+  for (const t of all) {
+    more.push(para('Why.', t.why), para('Plan.', t.plan), para('Not when.', t.does_not_hold));
+    const times = el('div', { class: 'times' });
+    for (const p of t.places) {
+      const b = el('button', { type: 'button', title: `${p.where || ''} ${p.note || ''}` }, `${p.opening} ${clock(p.t)}`);
+      b.addEventListener('click', () => jump(p.t, video.id)); times.append(b);
+    }
+    more.push(el('p', {}, el('b', {}, 'Every place he shows it')), times);
+    if (row.guess) more.push(para('Our guess.', t.link));
+  }
+  if (pic.ours) more.push(para('Marks we added:', marksText(pic.ours)));
+  open(btn, { title: `${row.name}: ${opening}`, cap: pic.cap, t: starts(pic), video: video.id, more,
+    steps: [{ board: pic.board, move: lastMove(pic.line), arrows: pic.arrows, good: pic.good, bad: pic.bad }] });
+}
+
+/* ---------- the book ---------- */
+
+// Five pages: the four chapters and the theme index. The tabs at the top switch between them from anywhere;
+// a chapter's name in the contents opens it, and closes it again.
+let chapter = null;
+const THEMES = 5;
+
+function tabs() {
+  const all = [...book.chapters.map(c => [c.n, c.name, `page-${c.n}`]), [THEMES, 'Theme index', 'themes']];
+  return all.map(([n, name, id]) => {
+    const b = el('button', { type: 'button', 'data-chapter': n }, name);
+    b.addEventListener('click', () => { showChapter(n); scrollTo({ top: 0, behavior: 'instant' }); history.replaceState(null, '', '#' + id); });
+    return b;
+  });
+}
+
+function showChapter(n) {
+  chapter = n;
+  for (const b of document.querySelectorAll('.chapter > button')) b.setAttribute('aria-expanded', String(Number(b.dataset.chapter) === n));
+  for (const p of document.querySelectorAll('.page')) p.hidden = Number(p.dataset.chapter) !== n;
+  for (const b of $('nav').children) b.setAttribute('aria-current', Number(b.dataset.chapter) === n ? 'page' : 'false');
+  $('contents').hidden = n === THEMES;
+}
+
+function jumpTo(n, id) {
+  showChapter(n);
+  $(id).scrollIntoView();
+  history.replaceState(null, '', '#' + id);
+}
+
+function contents() {
+  const row = el('div', { class: 'row' });
+  for (const c of book.chapters) {
+    const list = el('div', { class: 'openings' }, ...c.openings.map(o => {
+      const a = el('a', { href: '#' + o.id }, o.name);
+      a.addEventListener('click', e => { e.preventDefault(); jumpTo(c.n, o.id); });
+      return a;
+    }));
+    const name = el('button', { type: 'button', 'data-chapter': c.n, 'aria-expanded': 'false', 'aria-controls': `page-${c.n}` },
+      boardPicture(c.pic), el('span', { class: 'name' }, `${c.n}. ${c.name}`));
+    name.addEventListener('click', () => showChapter(chapter === c.n ? null : c.n));
+    row.append(el('div', { class: 'chapter' }, name, list));
+  }
+  return el('section', { id: 'contents', 'aria-label': 'Contents' }, row);
+}
+
+function page(c) {
+  const box = el('div', { class: 'page', id: `page-${c.n}`, 'data-chapter': c.n, hidden: '' });
+  for (const o of c.openings) {
+    const sec = book.sections.find(s => s.id === o.id);
+    box.append(sec ? opening(sec) : el('section', { id: o.id, class: 'empty' }, el('h2', {}, o.name)));
+  }
+  return box;
+}
+
+function opening(sec) {
+  const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
+  const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
+  row.append(tile(sec.pic, starts(sec.pic), sec.setup, null, sec.pic.cap, b => open(b, { title: `${sec.title}: ${sec.setup}`, cap: sec.pic.cap, t: starts(sec.pic), video: v.id,
+    steps: [{ board: sec.pic.board, move: lastMove(sec.pic.line), good: sec.pic.good }], more: [para('', marks.intro.text)] })));
+  const fold = () => { tiles.forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
+  const tiles = sec.ideas.map(idea => tile(idea.pic, starts(idea.pic), `${idea.id}. ${idea.name}`, el('i', {}, idea.when), idea.pic.cap, btn => {
+    open(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
+      steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
+      more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] });
+    if (btn.getAttribute('aria-expanded') === 'true') return;      // already unfolded: the click just plays its moment again
+    fold(); strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
+    strip.append(el('p', { class: 'striphead' }, el('span', {}, `${idea.id}. ${idea.name}`), shut));
+    for (const p of marks.shapes.find(s => s.id === idea.id).positions) {
+      const pic = picture(p);
+      strip.append(tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b)));
+    }
+    strip.scrollIntoView({ block: 'nearest' });
+  }, { 'aria-expanded': 'false', 'aria-controls': sec.id + '-strip' }));
+  row.append(...tiles);
+  return el('section', { id: sec.id }, el('h2', {}, sec.title), row, strip);
+}
+
+function themes() {
+  const grid = el('div', { class: 'themes' });
+  for (const r of book.themes) {
+    const pair = el('div', { class: 'pair', style: `grid-template-columns: repeat(${book.openings.length}, minmax(0, 1fr))` });
+    grid.append(el('div', { class: 'theme' }, el('h3', {}, r.name, r.guess ? el('span', { class: 'guess' }, 'link is our guess') : null), pair));
+    for (const o of book.openings) {
+      const pic = r.pics[o.id];
+      pair.append(el('div', {}, el('span', { class: 'head' }, o.name),
+        pic ? tile(pic, starts(pic), '', null, pic.cap, b => openTheme(r, o.name, pic, b), { 'aria-label': `${r.name}, ${o.name}: ${pic.cap}` }) : el('div', { class: 'none' }, 'not seen here')));
+    }
+  }
+  return el('section', { id: 'themes', class: 'page', 'data-chapter': THEMES, hidden: '' }, el('h2', {}, 'Theme index', el('small', {}, 'the same idea, across openings')), grid);
+}
+
+/* ---------- start ---------- */
+
+function makePlayer(YT, id, extra, ready, state) {
+  let captionsOff = null;
+  return new YT.Player('player', {
+    videoId: id, playerVars: { mute: QUIET ? 1 : 0, playsinline: 1, rel: 0, cc_load_policy: 0, origin: location.origin, ...extra },
+    events: {
+      onReady: e => ready(e.target),
+      onStateChange: e => { if (state) state(e.data); },
+      // YouTube turns captions on by the viewer's own setting. This fires when they load: switch them off once a video; the CC button still works
+      onApiChange: e => { if (captionsOff !== playing && (e.target.getOptions() || []).includes('captions')) { captionsOff = playing; e.target.setOption('captions', 'track', {}); } },
+      onError: e => { $('problem').textContent = `The video would not play here (YouTube error ${e.data}).`; $('problem').hidden = false; },
+    },
+  });
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  playing = book.videos[book.default_video].id;
+  player = makePlayer(YT, playing, {}, p => {
+    ready = true;
+    if (QUIET) p.mute(); else { p.unMute(); if (!p.getVolume()) p.setVolume(80); }
+    if (wanted) { jump(...wanted); wanted = null; }
+  });
+};
+
+/* ---------- the floating window: always on top, any size; boards on the page still drive it ----------
+   Chrome lets a new window play by itself only while it is silent, until he clicks inside it. So the floating video starts muted and
+   the page's own player, out of sight, carries the sound in step with it. His first touch of the floating player's controls hands it everything. */
+
+function showPopped(on) {
+  document.querySelector('.screen').hidden = on;
+  $('pop').textContent = on ? 'Put video back' : 'Pop out video'; $('pop').setAttribute('aria-pressed', String(on));
+}
+
+function takeOver() {
+  clearInterval(follow.timer); follow = null;
+  player.pauseVideo(); floating.setPlaybackRate(player.getPlaybackRate());
+  if (floating.isMuted() && !QUIET) { floating.setVolume(player.getVolume()); floating.unMute(); }
+}
+
+function keepStep() {
+  const now = performance.now(), t = floating.getCurrentTime(), page = player.getCurrentTime(), last = follow.last;
+  follow.last = { t, now };
+  if (!floating.isMuted()) return takeOver();                                       // he pressed its volume button
+  const calm = now < follow.calm, moved = last ? t - last.t : 0;
+  if (!calm && last && (moved < -.7 || moved > (now - last.now) / 800 + 1.5)) return takeOver();   // he dragged its time bar
+  const [p, f] = [player.getPlayerState(), floating.getPlayerState()];
+  if (p === 2 && f === 1) { follow.calm = now + 1000; floating.pauseVideo(); }       // paused by a keyboard's media key
+  else if (p === 1 && f === 2) floating.playVideo();
+  else if (p === 1 && f === 1) {
+    const off = page - t, base = player.getPlaybackRate();
+    if (Math.abs(off) > 1.5) { if (!calm || !follow.sought) { follow.calm = now + 2000; follow.sought = true; floating.seekTo(page + .3, true); } }
+    else { follow.sought = false; const rate = Math.abs(off) < .08 ? base : base + Math.sign(off) * (Math.abs(off) > .4 ? .5 : .25); if (floating.getPlaybackRate() !== rate) floating.setPlaybackRate(rate); }
+  }
+}
+
+async function popOut() {
+  if (!ready) return;
+  const w = await documentPictureInPicture.requestWindow({ width: 960, height: 596 });
+  popped = w; showPopped(true); player.playVideo();
+  w.document.body.style.margin = 0;
+  const frame = el('iframe', { src: new URL('floating_player.html', location.href), title: 'Video', allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', style: 'display: block; width: 100vw; height: 100vh; border: 0' });
+  frame.addEventListener('load', () => {
+    const f = frame.contentWindow, id = playing;
+    f.onYouTubeIframeAPIReady = () => makePlayer(f.YT, id, { mute: 1, autoplay: 1, start: Math.ceil(player.getCurrentTime()) }, p => {
+      if (popped !== w) return;
+      floating = p; p.mute(); follow = { calm: performance.now() + 3000, last: null, timer: setInterval(keepStep, 250) };
+      if (playing !== id) p.loadVideoById({ videoId: playing, startSeconds: player.getCurrentTime() }); else p.playVideo();
+    }, s => { if (s === 2 && follow && performance.now() > follow.calm) takeOver(); });     // he paused it
+    f.document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api' }));
+  }, { once: true });
+  w.document.body.append(frame);
+  w.addEventListener('pagehide', () => {                      // the button puts it back and carries on; the window's own X stops it at the same place
+    let t = null, on = true; const back = w.putBack;
+    if (follow) clearInterval(follow.timer);
+    else if (floating) try { t = floating.getCurrentTime(); on = [1, 3].includes(floating.getPlayerState()); } catch { /* the window went first */ }
+    follow = floating = popped = null; showPopped(false);
+    if (player.getVideoData().video_id !== playing) player[back && on ? 'loadVideoById' : 'cueVideoById']({ videoId: playing, startSeconds: t || 0 });
+    else { if (t !== null) player.seekTo(t, true); if (back && on) player.playVideo(); else player.pauseVideo(); }
+  }, { once: true });
+}
+
+async function start() {
+  const get = async p => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r; };
+  book = await (await get('book.json')).json();
+  for (const [k, v] of Object.entries(book.videos)) detail[k] = { positions: await (await get(v.positions)).json(), themes: await (await get(v.themes)).json() };
+  const pieces = el('div', { hidden: '' }); pieces.innerHTML = await (await get('pieces.svg')).text(); document.body.prepend(pieces);
+  $('nav').append(...tabs());
+  $('book').append(contents(), ...book.chapters.map(page), themes());
+  const asked = location.hash.slice(1), home = book.chapters.find(c => c.openings.some(o => o.id === asked));
+  if (home) jumpTo(home.n, asked);
+  else if (asked === 'themes') showChapter(THEMES);
+  else if (/^page-[1-4]$/.test(asked)) showChapter(Number(asked.slice(5)));
+  else showChapter(book.chapters.find(c => c.openings.some(o => book.sections.some(x => x.id === o.id))).n);
+  document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api' }));
+}
+
+if ('documentPictureInPicture' in window) { $('pop').hidden = false; $('pop').addEventListener('click', () => { if (popped) { popped.putBack = true; popped.close(); } else popOut(); }); }
+$('home').addEventListener('click', e => { e.preventDefault(); $('nav').firstChild.click(); });
+$('back').addEventListener('click', () => { if (now.i > 0) { now.i--; showStep(); } });
+$('next').addEventListener('click', () => { if (now.i < now.steps.length - 1) { now.i++; showStep(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('side').hidden) $('close').click(); });
+$('close').addEventListener('click', () => { $('side').hidden = true; if (popped) popped.close(); else if (ready) player.pauseVideo(); document.querySelectorAll('.tile.on').forEach(x => x.classList.remove('on')); });
+
+if (location.protocol === 'file:') { $('problem').textContent = 'Start this page with: python serve.py'; $('problem').hidden = false; }
+else start().catch(e => { $('problem').textContent = `Could not load the book: ${e.message}`; $('problem').hidden = false; });
