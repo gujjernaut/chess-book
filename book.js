@@ -393,7 +393,7 @@ function opening(sec) {
     else openMoves(btn, { title: `${sec.title} ${idea.id}: ${idea.name}`, cap: idea.pic.cap, t: starts(idea.pic), video: v.id,
       steps: [{ ...idea.pic, move: lastMove(idea.pic.line) }],
       more: [para('Moves', idea.pic.line), idea.pic.ours ? para('Marks we added:', marksText(idea.pic.ours)) : null] }, { ...idea.pic, lead: leadIn(idea.pic) });
-    flip(btn, `${idea.id}. ${idea.name}`, ...(idea.lines ? lineTiles(sec, idea, v) : marks.shapes.find(s => s.id === idea.id).positions.map(p => {
+    flip(btn, `${idea.id}. ${idea.name}`, ...(idea.lines ? lineTiles(sec, idea, v) : (marks.shapes.find(s => s.id === idea.id)?.positions || []).map(p => {
       const pic = picture(p);
       return tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b));
     })));
