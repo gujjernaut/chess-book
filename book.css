@@ -88,7 +88,7 @@ aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100v
 .gaps { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #f0b35a; }
 .ask { grid-column: 1 / -1; margin: -8px 0 0; color: var(--soft); }
 .tile.now .board { outline-color: #f0b35a; }
-b.kind { background: #3a3f49; font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }
+b.kind { display: inline-block; white-space: nowrap; background: #3a3f49; font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }
 b.kind.piece { background: #24405f; color: #b9d6ff; }
 b.kind.plan { background: #4a3a1e; color: #f3cd8f; }
 #loop { display: grid; grid-template-columns: minmax(0, 300px) minmax(86px, 1fr); gap: 0 12px; margin-top: 14px; }

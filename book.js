@@ -141,7 +141,8 @@ function open(from, o) {
    starting the video stops the loop, and starting the loop stops the video. */
 
 let loop = null;
-const labels = kinds => (kinds || []).map(k => el('b', { class: `kind ${k}` }, k[0].toUpperCase() + k.slice(1)));   // a move can be both, or something else
+// a move can be both, or something else; Piece names the piece and its square: Piece (Bf3)
+const labels = s => (s.kind || []).map(k => el('b', { class: `kind ${k}` }, k[0].toUpperCase() + k.slice(1) + (k === 'piece' && s.place ? ` (${s.place})` : '')));
 // His choice (2026-12-31): a loop starts by itself on a click, and runs at least one and a half times the first version's pace.
 const PACE = { Slow: 1, Medium: 1.6, Fast: 2.5 };
 let pace = 'Medium';
@@ -156,7 +157,7 @@ function setPace(name) {
 
 function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
 
-const note = said => $('loopNote').replaceChildren(...labels(said.kind), said.cap);
+const note = said => $('loopNote').replaceChildren(...labels(said), said.cap);
 
 function drawPly(i, slide) {
   const n = loop.line, p = n.plies[i], step = n.steps[p.step], last = i === n.plies.length - 1;
@@ -244,7 +245,7 @@ function lineTiles(sec, idea, video) {
       under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
         if (s.again) return '';                               // taught in an earlier line: said in the loop, no second picture
         const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
-        t.querySelector('.cap').prepend(...labels(s.kind)); return t;
+        t.querySelector('.cap').prepend(...labels(s)); return t;
       }));
       openLine(sec, idea, n, video, b);
       if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
