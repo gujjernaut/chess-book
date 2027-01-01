@@ -97,6 +97,18 @@ aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100v
 .focus .striphead, .focus .peers { order: -2; }
 .focus .under .striphead { order: -1; }
 .focus .ends .tile { width: 100%; }
+/* the letters while one is open, a trial on the French A: a slim row that stays at the top, sharing the width however many there are */
+@media (min-width: 901px) {
+  .row.slim { position: sticky; top: 52px; z-index: 2; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: 8px 0; margin: 0; background: var(--page); border-bottom: 1px solid var(--line); }
+  .row.slim .tile { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 6px; }
+  .row.slim .tile[aria-expanded="true"] { background: #24405f; }
+  .row.slim .board { width: 52px; flex: none; outline: none; }
+  .row.slim .name { margin: 0; font-size: 15px; }
+  .row.slim .time, .row.slim .cap { display: none; }
+  .row.slim .name i { display: block; margin: 0; }
+  .row.slim + .strip { margin-top: 12px; }
+}
+@media (min-width: 901px) and (max-width: 1250px) { .row.slim .tile { gap: 7px; } .row.slim .board { width: 40px; } .row.slim .name { font-size: 13px; line-height: 1.25; } .row.slim .name i { display: none; } }
 .ask { grid-column: 1 / -1; margin: -8px 0 0; color: var(--soft); }
 .tile.now .board { outline-color: #f0b35a; }
 b.kind { display: inline-block; white-space: nowrap; background: #3a3f49; font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }

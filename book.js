@@ -167,7 +167,9 @@ function drawPly(i, slide) {
   } else { clearTimeout(loop.slide); settle(); }
   for (const b of $('loopMoves').children) b.setAttribute('aria-current', String(Number(b.dataset.i) === i));
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
-  if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
+  let at = i; while (at > 0 && !n.steps[n.plies[at].step]) at--;                // the last step reached: in the trial its outline stays on while Black replies
+  const seen = n.steps[n.plies[at].step], lit = seen && document.querySelector(`.tile[data-step="${seen.id}"]`);
+  if (lit && (step || lit.closest('.focus'))) lit.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
   note(wordsAt(i)); if (!step) $('passing').hidden = true;      // it is about this one position, so it goes when the next move comes
 }
@@ -242,15 +244,17 @@ const lineName = (idea, n) => { const c = idea.choices[n.id.replace(/[a-z]$/, ''
 function lineTiles(sec, idea, video) {
   const under = el('div', { class: 'under', hidden: '' }), all = el('div', { class: 'lines' });
   const every = [], peers = idea.focus ? el('div', { class: 'peers', role: 'group', 'aria-label': 'The others at this level', hidden: '' }) : null;
-  // Prototype on the French A (his idea, 2027-01-01): either all the boards at this level, to choose from, or the one he picked with its steps and
-  // the others by name. Never both stacked, so nothing scrolls away. Clicking the picked one again, or "Show all", brings the boards back.
+  // Prototype on the French A (his idea, 2027-01-01): either all the boards at this level, to choose from, or the steps of the one he picked, with
+  // all of them by name above. Never both stacked, so nothing scrolls away. Clicking the picked name again, or "Show all", brings the boards back.
+  // The picked board itself goes too: the board on the right ends on the same picture. It stays only if it has no steps to show.
   const focusOn = b => {
     all.parentNode.classList.toggle('focus', !!b); peers.hidden = !b; under.hidden = !b || !under.querySelector('.tile');
-    for (const x of every) x.hidden = !!b && x !== b;
-    for (const c of all.children) c.hidden = !!b && !c.contains(b);
+    const keep = b && under.hidden ? b : null;
+    for (const x of every) x.hidden = !!b && x !== keep;
+    for (const c of all.children) c.hidden = !!b && !c.contains(keep);
     for (const p of peers.querySelectorAll('[data-peer]')) p.setAttribute('aria-pressed', String(!!b && p.dataset.peer === b.dataset.line));
   };
-  const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - 64; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
+  const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - BAR - all.parentNode.previousElementSibling.offsetHeight - 12; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
   for (const n of idea.lines) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
     let box = all.querySelector(`[data-choice="${key}"]`);
@@ -263,14 +267,15 @@ function lineTiles(sec, idea, video) {
       if (peers && !settling && all.parentNode.classList.contains('focus') && b.getAttribute('aria-expanded') === 'true') { focusOn(null); headInView(); return; }
       for (const x of every) x.setAttribute('aria-expanded', String(x === b));
       under.hidden = !n.steps.length;
-      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
+      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when), peers ? el('i', {}, n.cap) : '')), ...n.steps.map((s, k) => {
         if (s.again) return '';                               // taught in an earlier line: said in the loop, no second picture
         const t = tile({ board: s.board, play: [s.play.slice(0, 2), s.play.slice(2)], arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s)); return t;
       }));
+      const was = all.parentNode && all.parentNode.getBoundingClientRect().top;
       if (peers) focusOn(settling ? null : b);
       openLine(sec, idea, n, video, b);
-      if (peers) { if (!settling) headInView(); } else if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
+      if (peers) { if (!settling && !NARROW.matches) { window.scrollBy({ top: all.parentNode.getBoundingClientRect().top - was, behavior: 'instant' }); headInView(); } } else if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
     if (peers) {
@@ -326,6 +331,7 @@ function openTheme(row, opening, pic, btn) {
 
 // Five pages: the four chapters and the theme index. The tabs at the top switch between them from anywhere;
 // a chapter's name in the contents opens it, and closes it again.
+const BAR = 52;        // the height of the bar at the top of the page
 const folds = [];      // one per opening: closes whatever is unfolded there
 let settling = false;  // a parent is opening its first child: the parent decides where the page stands
 let chapter = null;
@@ -395,19 +401,31 @@ function page(c) {
 function opening(sec) {
   const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
-  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.classList.remove('focus'); strip.replaceChildren(); };
+  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.classList.remove('focus'); row.classList.remove('slim'); strip.replaceChildren(); };
   folds.push(fold);
   // Children there? Open on the first one, highlighted, so that what plays is always a tile he can see. None? The board plays its own moves.
   const flip = (btn, title, own, ...inside) => {
-    const top = btn.getBoundingClientRect().top;
+    const trial = inside.some(x => x.classList && x.classList.contains('peers'));
+    if (trial && row.classList.contains('slim') && btn.getAttribute('aria-expanded') === 'true') {       // the open letter again: one level up, then closed
+      if (strip.classList.contains('focus')) strip.querySelector('.peers .fold').click(); else fold();
+      return;
+    }
+    const top = btn.getBoundingClientRect().top, rowTop = row.getBoundingClientRect().top;
     folds.forEach(f => f());
+    row.classList.toggle('slim', trial);
     if (inside.length) {
       strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
       const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
-      strip.append(el('p', { class: 'striphead' }, el('span', {}, title), shut), ...inside);
+      strip.append(el('p', { class: 'striphead' }, el('span', {}, title), trial ? '' : shut), ...inside);
       settling = true; strip.querySelector('.tile').click(); settling = false;
     } else own();
     if (NARROW.matches) return;                                      // on a phone we have just gone to the video
+    if (trial) {                                                     // the letters stay where they were, slim; then up towards the bar, only as far as the boards need
+      const at = Math.max(rowTop, BAR), go = y => window.scrollBy({ top: y, behavior: 'instant' });
+      go(strip.getBoundingClientRect().top - at - row.offsetHeight - 12);
+      go(Math.max(0, Math.min(strip.getBoundingClientRect().bottom + 16 - innerHeight, at - BAR)));
+      return;
+    }
     window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: 'instant' });      // something above may have closed: keep this board where it was
     if (inside.length) strip.scrollIntoView({ block: 'nearest' });
   };
