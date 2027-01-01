@@ -41,6 +41,8 @@ function boardPicture(pic) {
       f++;
     }
   });
+  // the picture is the board just before the move: an arrow from where the move lands belongs to the piece that lands there, not to the one it takes
+  if (pic.play) { const [from, to] = pic.play; if (black.has(from)) black.add(to); else black.delete(to); }
   for (const [list, colour] of [[pic.good, 'var(--good)'], [pic.bad, 'var(--bad)']]) for (const sq of list || []) {
     const [x, y] = mid(sq);
     add('circle', { cx: x, cy: y, r: 20.5, fill: 'none', stroke: colour, 'stroke-width': 3.5 });
@@ -189,7 +191,7 @@ function wordsAt(i) {
   return words;
 }
 
-// The arrows, his rule (2027-01-01): right goes round, from the last move to the first; left stops at the first move.
+// The move buttons, his rule (2027-01-01): right goes round, from the last move to the first; left stops at the first move.
 function stepOn() {
   stopLoop(); const end = loop.line.plies.length - 1; if (!end) return;
   if (loop.i === end) drawPly(0);                                            // set the board back, then play the first move on it
@@ -261,7 +263,7 @@ function lineTiles(sec, idea, video) {
       under.hidden = !n.steps.length;
       under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
         if (s.again) return '';                               // taught in an earlier line: said in the loop, no second picture
-        const t = tile({ board: s.board, arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
+        const t = tile({ board: s.board, play: [s.play.slice(0, 2), s.play.slice(2)], arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s)); return t;
       }));
       openLine(sec, idea, n, video, b);
@@ -280,7 +282,7 @@ const lastMove = line => { const m = (line || '').split(' '); const w = m[m.leng
 // "show" says which move of the line the words are about; the picture is the board just before it, with that move as an arrow.
 function picture(p) {
   const at = p.show || 1, see = p.board_steps[at - 1], play = p.board_steps[at];
-  return { board: see.board, moved: see.from ? [see.from, see.to] : [], good: p.good, bad: p.bad, next: play ? play.move : '',
+  return { board: see.board, moved: see.from ? [see.from, see.to] : [], good: p.good, bad: p.bad, next: play ? play.move : '', play: play && play.from ? [play.from, play.to] : null,
     arrows: [...(play && play.from ? [play.from + play.to] : []), ...(p.more_arrows || [])] };
 }
 

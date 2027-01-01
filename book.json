@@ -464,6 +464,9 @@
           "plan"
          ],
          "cap": "Develop, guard d4, eye c5",
+         "good": [
+          "d4"
+         ],
          "arrows": [
           "d4c5"
          ],
