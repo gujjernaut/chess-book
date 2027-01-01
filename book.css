@@ -86,6 +86,17 @@ aside { position: sticky; top: 52px; width: 470px; flex: none; height: calc(100v
 .under i { font-style: normal; font-weight: 400; color: var(--soft); margin-left: 8px; }
 .often { display: block; font-weight: 400; font-size: 13px; color: var(--soft); }
 .gaps { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #f0b35a; }
+.peers { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: -8px; font-size: 14px; }
+.peers [data-peer] { padding: 4px 10px; background: #2f3238; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.peers [data-peer]:hover { border-color: var(--link); }
+.peers [aria-pressed="true"] { border-color: var(--link); background: #24405f; font-weight: 600; }
+.peers span { color: var(--soft); margin-left: 6px; }
+.peers .fold { margin-left: auto; }
+.focus .lines:not([hidden]), .focus .choice:not([hidden]), .focus .ends, .focus .under:not([hidden]) { display: contents; }   /* the picked board and its steps in one row */
+.focus .choicehead, .focus .ask, .focus .gaps { display: none; }
+.focus .striphead, .focus .peers { order: -2; }
+.focus .under .striphead { order: -1; }
+.focus .ends .tile { width: 100%; }
 .ask { grid-column: 1 / -1; margin: -8px 0 0; color: var(--soft); }
 .tile.now .board { outline-color: #f0b35a; }
 b.kind { display: inline-block; white-space: nowrap; background: #3a3f49; font-size: 12px; font-weight: 600; margin-right: 6px; padding: 1px 6px; border-radius: 4px; }

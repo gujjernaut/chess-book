@@ -241,7 +241,16 @@ const lineName = (idea, n) => { const c = idea.choices[n.id.replace(/[a-z]$/, ''
 // B unfolds into Black's choices, B1, B2, B3; a choice after which the game splits again into its endings, B2a, B2b; each of those into its steps, B2a.1
 function lineTiles(sec, idea, video) {
   const under = el('div', { class: 'under', hidden: '' }), all = el('div', { class: 'lines' });
-  const every = [];
+  const every = [], peers = idea.focus ? el('div', { class: 'peers', role: 'group', 'aria-label': 'The others at this level', hidden: '' }) : null;
+  // Prototype on the French A (his idea, 2027-01-01): either all the boards at this level, to choose from, or the one he picked with its steps and
+  // the others by name. Never both stacked, so nothing scrolls away. Clicking the picked one again, or "Show all", brings the boards back.
+  const focusOn = b => {
+    all.parentNode.classList.toggle('focus', !!b); peers.hidden = !b; under.hidden = !b || !under.querySelector('.tile');
+    for (const x of every) x.hidden = !!b && x !== b;
+    for (const c of all.children) c.hidden = !!b && !c.contains(b);
+    for (const p of peers.querySelectorAll('[data-peer]')) p.setAttribute('aria-pressed', String(!!b && p.dataset.peer === b.dataset.line));
+  };
+  const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - 64; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
   for (const n of idea.lines) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
     let box = all.querySelector(`[data-choice="${key}"]`);
@@ -251,6 +260,7 @@ function lineTiles(sec, idea, video) {
       all.append(box);
     }
     const t = tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, one ? '' : `${n.id}. ${n.name}`, !one && n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
+      if (peers && !settling && all.parentNode.classList.contains('focus') && b.getAttribute('aria-expanded') === 'true') { focusOn(null); headInView(); return; }
       for (const x of every) x.setAttribute('aria-expanded', String(x === b));
       under.hidden = !n.steps.length;
       under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
@@ -258,12 +268,18 @@ function lineTiles(sec, idea, video) {
         const t = tile({ board: s.board, play: [s.play.slice(0, 2), s.play.slice(2)], arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s)); return t;
       }));
+      if (peers) focusOn(settling ? null : b);
       openLine(sec, idea, n, video, b);
-      if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
+      if (peers) { if (!settling) headInView(); } else if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
+    if (peers) {
+      if (!one && !peers.querySelector(`[data-group="${key}"]`)) peers.append(el('span', { 'data-group': key }, `${key}. ${idea.choices[key]}:`));
+      const p = el('button', { type: 'button', 'data-peer': n.id, 'aria-pressed': 'false' }, `${n.id}. ${n.name}`); p.addEventListener('click', () => t.click()); peers.append(p);
+    }
   }
-  return [el('p', { class: 'ask' }, idea.ask), all, idea.gaps ? el('p', { class: 'gaps' }, idea.gaps) : '', under].filter(Boolean);
+  if (peers) { const a = el('button', { type: 'button', class: 'fold' }, 'Show all'); a.addEventListener('click', () => { focusOn(null); headInView(); }); peers.append(a); }
+  return [el('p', { class: 'ask' }, idea.ask), peers, all, idea.gaps ? el('p', { class: 'gaps' }, idea.gaps) : '', under].filter(Boolean);
 }
 
 const para = (label, text) => (text ? el('p', {}, el('b', {}, label + ' '), text) : null);
@@ -379,7 +395,7 @@ function page(c) {
 function opening(sec) {
   const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
-  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.replaceChildren(); };
+  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.classList.remove('focus'); strip.replaceChildren(); };
   folds.push(fold);
   // Children there? Open on the first one, highlighted, so that what plays is always a tile he can see. None? The board plays its own moves.
   const flip = (btn, title, own, ...inside) => {
