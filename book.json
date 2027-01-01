@@ -276,8 +276,8 @@
           "piece"
          ],
          "cap": "f3 is taken, so e2",
-         "arrows": [
-          "e2d4"
+         "good": [
+          "d4"
          ],
          "why": "The bishop sits on the knight's usual square. From e2 the knight still backs up d4, ready to take back there.",
          "basis": "ours",
@@ -463,14 +463,15 @@
           "piece",
           "plan"
          ],
-         "cap": "Develop, guard d4, eye c5",
+         "cap": "Develop, and guard d4",
          "good": [
           "d4"
          ],
-         "arrows": [
-          "d4c5"
-         ],
-         "why": "Black develops a piece, so you do too. It guards d4, and now you want to take on c5. Why not 7.Bxc6+? Black gets doubled pawns, but trades one off at once and keeps both bishops.",
+         "passing": {
+          "short": "d4 takes c5",
+          "more": "The teacher says you also want this, draws it, and moves on. Taken a move earlier (7.dxc5), Black trades queens, takes back on c5 with the bishop and has the diagonal first; your Be3 then only offers another trade, and Black is better. That is a good reason for 7.Be3 first: now ...Bxc5 would lose a piece. Even so, taking is only sometimes good: after 7...e5 it is bad. (Our words, checked with an engine.)"
+         },
+         "why": "Black develops a piece, so you do too, and it guards d4. Why not 7.Bxc6+? Black gets doubled pawns, but trades one off at once and keeps both bishops.",
          "basis": "said",
          "id": "A2a.1",
          "t": 339.4,
@@ -3133,11 +3134,10 @@
     "french": {
      "from": 928,
      "t": 934.6,
-     "arrows": [
-      "c8e6"
-     ],
+     "arrows": [],
      "bad": [
-      "c8"
+      "c8",
+      "e6"
      ],
      "cap": "Stuck: attack elsewhere",
      "board": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/2pP4/P1P5/1PB1NPPP/RNBQK2R",
@@ -3549,12 +3549,10 @@
     "french": {
      "from": 735,
      "t": 760.4,
-     "arrows": [
-      "c3d4",
-      "d4e5"
-     ],
+     "arrows": [],
      "good": [
-      "e2"
+      "e2",
+      "c3"
      ],
      "cap": "Ne2 keeps c3 free",
      "board": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2PB4/PP2NPPP/RNBQK2R",
@@ -3610,7 +3608,6 @@
       }
      ],
      "ours": [
-      "d4e5",
       "e2"
      ]
     },

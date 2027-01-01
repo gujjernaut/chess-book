@@ -97,8 +97,8 @@ b.kind.plan { background: #4a3a1e; color: #f3cd8f; }
 #loopMoves .reply { color: var(--soft); font-weight: 400; }
 #loopMoves [aria-current="true"] { background: #3a3f49; color: var(--ink); }
 #loopNote { grid-column: 1 / -1; min-height: 27px; margin: 10px 0 8px; font-size: 18px; }
-#beyond { grid-column: 1 / -1; margin: -4px 0 10px; font-size: 14px; color: #f0b35a; }
-#beyond b { font-weight: 600; }
+#beyond, #passing { grid-column: 1 / -1; margin: -4px 0 10px; font-size: 14px; color: #f0b35a; }
+#beyond b, #passing b { font-weight: 600; }
 #loop .steps { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 0; align-items: center; }
 #pace { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 #pace button { margin: 0; padding: 5px 10px; border: 0; border-radius: 0; background: none; color: var(--soft); font-size: 14px; }

@@ -148,7 +148,10 @@ function setPace(name) {
 
 function stopLoop() { if (loop) clearTimeout(loop.timer); if (loop) loop.running = false; if (loop) $('loopPlay').textContent = '▶ Play'; }
 
-const note = said => $('loopNote').replaceChildren(...labels(said), said.cap);
+const note = said => {
+  $('loopNote').replaceChildren(...labels(said), said.cap);
+  $('passing').hidden = !said.passing; $('passing').replaceChildren(...(said.passing ? [el('b', {}, 'Mentioned, not explained: '), said.passing.short] : []));
+};
 
 function drawPly(i, slide) {
   const n = loop.line, p = n.plies[i], step = n.steps[p.step], last = i === n.plies.length - 1;
@@ -166,7 +169,7 @@ function drawPly(i, slide) {
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
-  note(wordsAt(i));
+  note(wordsAt(i)); if (!step) $('passing').hidden = true;      // it is about this one position, so it goes when the next move comes
 }
 
 // worked out from the move itself, so stepping back or jumping shows the same words as playing forward
@@ -211,7 +214,7 @@ function openMoves(btn, o, n) { open(btn, o); startLoop({ steps: [], choice: 0, 
 function openLine(sec, idea, n, video, btn, at) {
   const step = at === undefined ? null : n.steps[at];
   open(btn, { title: `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }],
-    more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
+    more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.flatMap(s => [para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : '')), s.passing ? para('Mentioned, not explained:', `${s.passing.short}. ${s.passing.more}`) : null]), n.theme ? themeLink(n.theme) : null] });
   startLoop(n, { ask: idea.short, name: lineName(idea, n), at });
 }
 
