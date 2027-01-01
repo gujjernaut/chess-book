@@ -166,6 +166,8 @@ function drawPly(i, slide) {
     clearTimeout(loop.slide); loop.slide = setTimeout(settle, 400 / Math.sqrt(PACE[pace]));
   } else { clearTimeout(loop.slide); settle(); }
   for (const b of $('loopMoves').children) b.setAttribute('aria-current', String(Number(b.dataset.i) === i));
+  const list = $('loopMoves'), cur = list.querySelector('[aria-current="true"]');      // a long line: the list scrolls beside the board, the move being played in view
+  if (list.scrollHeight > list.clientHeight) list.scrollTop = cur ? cur.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   let at = i; while (at > 0 && !n.steps[n.plies[at].step]) at--;                // the last step reached: in the trial its outline stays on while Black replies
   const seen = n.steps[n.plies[at].step], lit = seen && document.querySelector(`.tile[data-step="${seen.id}"]`);
@@ -240,10 +242,31 @@ function themeLink(name) {
 // "Queen takes back, then takes g2"
 const lineName = (idea, n) => { const c = idea.choices[n.id.replace(/[a-z]$/, '')]; return c ? `${c}, ${n.name[0].toLowerCase()}${n.name.slice(1)}` : n.name; };
 
+// However much a level grows (the USER, 2027-01-01): pictures scroll down with the page; a menu stays one line and slides sideways, with an arrow where there is more.
+function slider(box) {
+  let goal = null, timer = 0;                                        // a glide can be cut short, so make sure that it arrives
+  const go = sign => {
+    goal = Math.max(0, Math.min(box.scrollWidth - box.clientWidth, (goal === null ? box.scrollLeft : goal) + sign * box.clientWidth * .7));
+    box.scrollTo({ left: goal, behavior: 'smooth' }); clearTimeout(timer);
+    timer = setTimeout(() => { if (Math.abs(box.scrollLeft - goal) > 2) box.scrollTo({ left: goal, behavior: 'instant' }); goal = null; see(); }, 450);
+  };
+  const by = (dir, sign, label) => { const b = el('button', { type: 'button', class: `nudge ${dir}`, 'aria-label': label, hidden: '' }, dir === 'left' ? '◀' : '▶'); b.addEventListener('click', () => go(sign)); return b; };
+  const left = by('left', -1, 'Earlier ones'), right = by('right', 1, 'More'); box.classList.add('slider'); box.prepend(left); box.append(right);
+  // the arrows sit on the two edges of what is showing, over the part that runs on underneath
+  const see = () => { left.style.left = `${box.scrollLeft}px`; right.style.left = `${box.scrollLeft + box.clientWidth - 32}px`; left.hidden = box.scrollLeft < 3; right.hidden = box.scrollLeft + box.clientWidth > box.scrollWidth - 3; };
+  box.addEventListener('scroll', see, { passive: true }); new ResizeObserver(see).observe(box);
+  box.show = x => {                                                  // bring one into view, clear of the arrows
+    if (x && x.offsetParent) { const a = x.getBoundingClientRect(), b = box.getBoundingClientRect(), d = a.left < b.left + 40 ? a.left - b.left - 40 : a.right > b.right - 40 ? a.right - b.right + 40 : 0; if (d) box.scrollBy({ left: d, behavior: 'instant' }); }
+    see();
+  };
+  return box;
+}
+
 // B unfolds into Black's choices, B1, B2, B3; a choice after which the game splits again into its endings, B2a, B2b; each of those into its steps, B2a.1
 function lineTiles(sec, idea, video) {
   const under = el('div', { class: 'under', hidden: '' }), all = el('div', { class: 'lines' });
   const every = [], peers = idea.focus ? el('div', { class: 'peers', role: 'group', 'aria-label': 'The others at this level', hidden: '' }) : null;
+  const names = el('div', { class: 'names' }); if (peers) peers.append(names);
   // Prototype on the French A (his idea, 2027-01-01): either all the boards at this level, to choose from, or the steps of the one he picked, with
   // all of them by name above. Never both stacked, so nothing scrolls away. Clicking the picked name again, or "Show all", brings the boards back.
   // The picked board itself goes too: the board on the right ends on the same picture. It stays only if it has no steps to show.
@@ -256,12 +279,13 @@ function lineTiles(sec, idea, video) {
     for (const p of peers.querySelectorAll('[data-peer]')) p.setAttribute('aria-pressed', String(p.dataset.peer === id));
     for (const p of peers.querySelectorAll('[data-number]')) p.setAttribute('aria-pressed', String(p.dataset.number === number));
     for (const e of peers.querySelectorAll('[data-endings]')) e.hidden = e.dataset.endings !== number;
+    if (b) for (const m of peers.querySelectorAll('.slider')) m.show(m.querySelector('[aria-pressed="true"]'));
   };
   const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - BAR - all.parentNode.previousElementSibling.offsetHeight - 12; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
   const showAll = () => {                                            // back to the collage, where he left it: the board he came from is in view
     focusOn(null); headInView();
     const b = every.find(x => x.getAttribute('aria-expanded') === 'true'), low = b ? b.getBoundingClientRect().bottom + 16 - innerHeight : 0;
-    if (!NARROW.matches && low > 0) window.scrollBy({ top: low, behavior: 'instant' });
+    if (!NARROW.matches) { if (low > 0) window.scrollBy({ top: low, behavior: 'instant' }); hold(all.parentNode); }
   };
   for (const n of idea.lines) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
@@ -281,28 +305,29 @@ function lineTiles(sec, idea, video) {
         const t = tile({ board: s.board, play: [s.play.slice(0, 2), s.play.slice(2)], arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s)); return t;
       }));
+      if (peers && !settling) stopGlide();
       const was = all.parentNode && all.parentNode.getBoundingClientRect().top;
       if (peers) focusOn(settling ? null : b);
       openLine(sec, idea, n, video, b);
-      if (peers) { if (!settling && !NARROW.matches) { window.scrollBy({ top: all.parentNode.getBoundingClientRect().top - was, behavior: 'instant' }); headInView(); } } else if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
+      if (peers) { if (!settling && !NARROW.matches) { window.scrollBy({ top: all.parentNode.getBoundingClientRect().top - was, behavior: 'instant' }); headInView(); hold(all.parentNode); } } else if (!NARROW.matches && !settling) under.scrollIntoView({ block: 'nearest' });
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
     if (peers) {
       const p = el('button', { type: 'button', 'data-peer': n.id, 'aria-pressed': 'false' }, `${n.id}. ${n.name}`); p.addEventListener('click', () => t.click());
-      if (one) peers.append(p);
+      if (one) names.append(p);
       else {                     // every number is one round button; a number that splits again opens on its first ending, and shows its endings on a line of their own
         let ends = peers.querySelector(`[data-endings="${key}"]`);
         if (!ends) {
           const many = idea.lines.filter(x => x.id !== key && x.id.replace(/[a-z]$/, '') === key).length;
           const g = el('button', { type: 'button', 'data-number': key, 'aria-pressed': 'false' }, `${key}. ${idea.choices[key]}`, el('small', {}, `${many} endings`));
           g.addEventListener('click', () => (g.getAttribute('aria-pressed') === 'true' ? showAll() : t.click()));
-          ends = el('div', { class: 'endings', 'data-endings': key, role: 'group', 'aria-label': `Endings of ${key}`, hidden: '' }); peers.append(g, ends);
+          ends = el('div', { class: 'endings', 'data-endings': key, role: 'group', 'aria-label': `Endings of ${key}`, hidden: '' }); names.append(g); peers.append(ends);
         }
         ends.append(p);
       }
     }
   }
-  if (peers) { const a = el('button', { type: 'button', class: 'fold' }, 'Show all'); a.addEventListener('click', showAll); peers.append(a); }
+  if (peers) { const a = el('button', { type: 'button', class: 'fold' }, 'Show all'); a.addEventListener('click', showAll); names.after(a); peers.querySelectorAll('.names, .endings').forEach(slider); }
   return [el('p', { class: 'ask' }, idea.ask), peers, all, idea.gaps ? el('p', { class: 'gaps' }, idea.gaps) : '', under].filter(Boolean);
 }
 
@@ -351,6 +376,15 @@ function openTheme(row, opening, pic, btn) {
 // Five pages: the four chapters and the theme index. The tabs at the top switch between them from anywhere;
 // a chapter's name in the contents opens it, and closes it again.
 const BAR = 52;        // the height of the bar at the top of the page
+// A glide still under way from an earlier click would carry on and undo where we put the page: end it here
+function stopGlide() { const h = document.documentElement, y = scrollY; h.style.overflow = 'hidden'; h.getBoundingClientRect(); h.style.overflow = ''; window.scrollTo({ top: y, behavior: 'instant' }); }
+// and for a moment hold the page where the click put it, in case one still comes through. Anything he does himself lets go at once.
+let held = 0;
+for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, () => { held++; }, { passive: true, capture: true });
+function hold(x) {
+  const mine = ++held, y = x.getBoundingClientRect().top;
+  for (const ms of [60, 180, 400, 700]) setTimeout(() => { const d = mine === held && x.offsetParent ? x.getBoundingClientRect().top - y : 0; if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: 'instant' }); }, ms);
+}
 const folds = [];      // one per opening: closes whatever is unfolded there
 let settling = false;  // a parent is opening its first child: the parent decides where the page stands
 let chapter = null;
@@ -420,18 +454,20 @@ function page(c) {
 function opening(sec) {
   const v = vid(sec), marks = detail[sec.video || book.default_video].positions.sections.find(s => s.id === sec.id);
   const row = el('div', { class: 'row' }), strip = el('div', { class: 'strip', id: sec.id + '-strip', hidden: '' });
-  const fold = () => { [...row.children].forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.classList.remove('focus'); row.classList.remove('slim'); strip.replaceChildren(); };
+  const fold = () => { row.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-expanded', 'false')); strip.hidden = true; strip.classList.remove('focus'); row.classList.remove('slim'); strip.replaceChildren(); };
   folds.push(fold);
   // Children there? Open on the first one, highlighted, so that what plays is always a tile he can see. None? The board plays its own moves.
   const flip = (btn, title, own, ...inside) => {
+    held++;
     const trial = inside.some(x => x.classList && x.classList.contains('peers'));
     if (trial && row.classList.contains('slim') && btn.getAttribute('aria-expanded') === 'true') {       // the open letter again: one level up, then closed
       if (strip.classList.contains('focus')) strip.querySelector('.peers .fold').click(); else fold();
       return;
     }
+    if (trial) stopGlide();
     const top = btn.getBoundingClientRect().top, rowTop = row.getBoundingClientRect().top;
     folds.forEach(f => f());
-    row.classList.toggle('slim', trial);
+    row.classList.toggle('slim', trial); if (row.show) row.show(btn);
     if (inside.length) {
       strip.hidden = false; btn.setAttribute('aria-expanded', 'true');
       const shut = el('button', { type: 'button', class: 'fold' }, 'Fold away'); shut.addEventListener('click', () => { fold(); btn.focus(); });
@@ -439,11 +475,12 @@ function opening(sec) {
       settling = true; strip.querySelector('.tile').click(); settling = false;
     } else own();
     if (NARROW.matches) return;                                      // on a phone we have just gone to the video
-    if (trial) {                                                     // the letters stay where they were, slim; then up towards the bar, only as far as the boards need
+    if (trial) {
+      row.show(btn);                                                 // the letters stay where they were, slim; then up towards the bar, only as far as the boards need
       const at = Math.max(rowTop, BAR), go = y => window.scrollBy({ top: y, behavior: 'instant' });
       go(strip.getBoundingClientRect().top - at - row.offsetHeight - 12);
       go(Math.max(0, Math.min(strip.getBoundingClientRect().bottom + 16 - innerHeight, at - BAR)));
-      return;
+      hold(strip); return;
     }
     window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: 'instant' });      // something above may have closed: keep this board where it was
     if (inside.length) strip.scrollIntoView({ block: 'nearest' });
@@ -463,6 +500,7 @@ function opening(sec) {
       const pic = picture(p);
       return tile(pic, starts(p), pic.next, p.tag === 'trap' ? el('span', { class: 'trap' }, 'trap') : null, caption(p), b => openPosition(p, v, b));
     }))), attrs)));
+  if (sec.ideas.some(i => i.focus)) { slider(row); row.classList.toggle('many', sec.ideas.length > 4); }
   return el('section', { id: sec.id }, el('h2', {}, sec.title), row, strip);
 }
 
@@ -569,6 +607,15 @@ function placeholders() {
   const copy = (id, as) => { const n = structuredClone(from(id)); n.steps.forEach((s, k) => Object.assign(s, { id: `${as}.${k + 1}`, cap: 'Placeholder' })); return Object.assign(n, { id: as, name: 'Placeholder', cap: 'Placeholder', tag: 'test' }); };
   A.lines.push(copy('A1', 'A3'), copy('A2a', 'A4a'), copy('A2b', 'A4b'), copy('A2c', 'A4c'), copy('A0', 'A5'));
   A.choices.A4 = 'Placeholder that splits';
+  if (new URLSearchParams(location.search).get('test') !== 'big') return;
+  // ?test=big: every level far past any size we expect
+  for (const e of 'defgh') A.lines.splice(A.lines.findIndex(n => n.id === 'A5'), 0, copy('A2b', 'A4' + e));
+  const long = A.lines.find(n => n.id === 'A5'), once = long.plies.slice(1), steps = long.steps;
+  for (let r = 1; r < 5; r++) { long.plies = [...long.plies, ...once.map(p => (p.step === undefined ? p : { ...p, step: p.step + r * steps.length }))]; }
+  long.steps = Array.from({ length: 5 * steps.length }, (_, k) => ({ ...steps[k % steps.length], id: `A5.${k + 1}` }));
+  for (let k = 6; k < 14; k++) A.lines.push(copy('A1', 'A' + k));
+  const french = book.sections.find(s => s.id === 'french'), plain = JSON.stringify(A).replaceAll('"A', '"@');
+  for (const L of 'DEFGHIJ') french.ideas.push({ ...JSON.parse(plain.replaceAll('"@', '"' + L)), name: 'Placeholder' });
 }
 
 async function start() {
