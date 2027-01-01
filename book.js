@@ -175,10 +175,27 @@ function drawPly(i, slide) {
   document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
   if (step) document.querySelector(`.tile[data-step="${step.id}"]`)?.classList.add('now');
   // the words stay up while Black replies, until the next one takes over
-  const said = step || (last ? { cap: n.cap } : !i ? { cap: n.lead !== undefined ? n.lead : n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : i < n.choice ? { cap: loop.ask } : loop.said ? null : { cap: loop.name });
-  loop.said = i > 0 && (loop.said || !!step);
-  if (said) note(said);
+  note(wordsAt(i));
 }
+
+// worked out from the move itself, so stepping back or jumping shows the same words as playing forward
+function wordsAt(i) {
+  const n = loop.line; let words = null, taught = false;
+  for (let j = 0; j <= i; j++) {
+    const step = n.steps[n.plies[j].step];
+    words = step || (j === n.plies.length - 1 ? { cap: n.cap } : !j ? { cap: n.lead !== undefined ? n.lead : n.start ? `After ${lastMove(n.start)}` : 'Your setup' } : j < n.choice ? { cap: loop.ask } : taught ? words : { cap: loop.name });
+    taught = taught || !!step;
+  }
+  return words;
+}
+
+// The arrows, his rule (2027-01-01): right goes round, from the last move to the first; left stops at the first move.
+function stepOn() {
+  stopLoop(); const end = loop.line.plies.length - 1; if (!end) return;
+  if (loop.i === end) drawPly(0);                                            // set the board back, then play the first move on it
+  drawPly(loop.i + 1, true);
+}
+function stepBack() { stopLoop(); if (loop.i > 1) drawPly(loop.i - 1); }
 
 function tick() {
   const n = loop.line, i = loop.i, step = n.plies[i].step !== undefined;
@@ -519,8 +536,8 @@ if ('documentPictureInPicture' in window) { $('pop').hidden = false; $('pop').ad
 $('pace').append(...Object.keys(PACE).map(name => { const b = el('button', { type: 'button' }, name); b.addEventListener('click', () => setPace(name)); return b; }));
 setPace(pace);
 $('loopPlay').addEventListener('click', () => (loop.running ? stopLoop() : playLoop()));
-$('loopBack').addEventListener('click', () => { stopLoop(); drawPly(Math.max(0, loop.i - 1)); });
-$('loopNext').addEventListener('click', () => { stopLoop(); if (loop.i < loop.line.plies.length - 1) drawPly(loop.i + 1, true); });
+$('loopBack').addEventListener('click', stepBack);
+$('loopNext').addEventListener('click', stepOn);
 $('home').addEventListener('click', e => { e.preventDefault(); $('nav').firstChild.click(); });
 $('back').addEventListener('click', () => { if (now.i > 0) { now.i--; showStep(); } });
 $('next').addEventListener('click', () => { if (now.i < now.steps.length - 1) { now.i++; showStep(); } });
