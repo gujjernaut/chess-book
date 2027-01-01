@@ -252,9 +252,13 @@ function lineTiles(sec, idea, video) {
     const keep = b && under.hidden ? b : null;
     for (const x of every) x.hidden = !!b && x !== keep;
     for (const c of all.children) c.hidden = !!b && !c.contains(keep);
-    for (const p of peers.querySelectorAll('[data-peer]')) p.setAttribute('aria-pressed', String(!!b && p.dataset.peer === b.dataset.line));
+    const id = b ? b.dataset.line : '', number = id.replace(/[a-z]$/, '');
+    for (const p of peers.querySelectorAll('[data-peer]')) p.setAttribute('aria-pressed', String(p.dataset.peer === id));
+    for (const p of peers.querySelectorAll('[data-number]')) p.setAttribute('aria-pressed', String(p.dataset.number === number));
+    for (const e of peers.querySelectorAll('[data-endings]')) e.hidden = e.dataset.endings !== number;
   };
   const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - BAR - all.parentNode.previousElementSibling.offsetHeight - 12; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
+  const showAll = () => { focusOn(null); headInView(); };
   for (const n of idea.lines) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
     let box = all.querySelector(`[data-choice="${key}"]`);
@@ -279,11 +283,21 @@ function lineTiles(sec, idea, video) {
     }, { 'aria-expanded': 'false', 'data-line': n.id, 'aria-label': `${n.id}. ${lineName(idea, n)}: ${n.cap}` });
     every.push(t); box.lastChild.append(t);
     if (peers) {
-      if (!one && !peers.querySelector(`[data-group="${key}"]`)) peers.append(el('span', { 'data-group': key }, `${key}. ${idea.choices[key]}:`));
-      const p = el('button', { type: 'button', 'data-peer': n.id, 'aria-pressed': 'false' }, `${n.id}. ${n.name}`); p.addEventListener('click', () => t.click()); peers.append(p);
+      const p = el('button', { type: 'button', 'data-peer': n.id, 'aria-pressed': 'false' }, `${n.id}. ${n.name}`); p.addEventListener('click', () => t.click());
+      if (one) peers.append(p);
+      else {                     // every number is one round button; a number that splits again opens on its first ending, and shows its endings on a line of their own
+        let ends = peers.querySelector(`[data-endings="${key}"]`);
+        if (!ends) {
+          const many = idea.lines.filter(x => x.id !== key && x.id.replace(/[a-z]$/, '') === key).length;
+          const g = el('button', { type: 'button', 'data-number': key, 'aria-pressed': 'false' }, `${key}. ${idea.choices[key]}`, el('small', {}, `${many} endings`));
+          g.addEventListener('click', () => (g.getAttribute('aria-pressed') === 'true' ? showAll() : t.click()));
+          ends = el('div', { class: 'endings', 'data-endings': key, role: 'group', 'aria-label': `Endings of ${key}`, hidden: '' }); peers.append(g, ends);
+        }
+        ends.append(p);
+      }
     }
   }
-  if (peers) { const a = el('button', { type: 'button', class: 'fold' }, 'Show all'); a.addEventListener('click', () => { focusOn(null); headInView(); }); peers.append(a); }
+  if (peers) { const a = el('button', { type: 'button', class: 'fold' }, 'Show all'); a.addEventListener('click', showAll); peers.append(a); }
   return [el('p', { class: 'ask' }, idea.ask), peers, all, idea.gaps ? el('p', { class: 'gaps' }, idea.gaps) : '', under].filter(Boolean);
 }
 
