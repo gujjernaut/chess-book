@@ -5,7 +5,6 @@
 const $ = id => document.getElementById(id);
 const S = 45;
 const NARROW = matchMedia('(max-width: 900px)');
-let rest = null, quietUntil = 0;   // set while the video is being taken to a moment; until then its signals are ours, not his click
 let floating = null, popped = null, follow = null;   // the player in the floating window; the window itself; set while the page still carries the sound for it
 let book, detail = {}, player = null, ready = false, wanted = null, now = { steps: [], i: 0 }, playing = null;
 
@@ -70,6 +69,7 @@ function tile(pic, t, name, extra, cap, onClick, attrs) {
 
 function jump(t, id) {
   if (!ready) { wanted = [t, id]; return; }
+  noteSound();
   const change = playing !== id; playing = id;
   if (follow) follow.calm = performance.now() + 3000;
   for (const p of follow ? [player, floating] : [floating || player]) {
@@ -77,43 +77,32 @@ function jump(t, id) {
   }
 }
 
-// The board plays first, so the video goes to its place and waits there; pressing play is his choice.
-// It has to play for a moment to show the right frame. We watch for that ourselves: YouTube's "playing" signal can come late or twice,
-// and must never be taken for his click (it used to stop the loop now and then). In the floating window it just plays.
-function waitAt(t, id) {
-  if (!ready) { wanted = [t, id, true]; return; }
-  if (rest) clearInterval(rest.timer);
-  if (popped) { rest = null; quietUntil = performance.now() + 4000; return jump(t, id); }
-  noteSound();
-  const mine = rest = { born: performance.now() };
-  player.mute(); jump(t, id);
-  mine.timer = setInterval(() => {
-    const there = player.getPlayerState() === 1 && Math.abs(player.getCurrentTime() - t) < 4;
-    if (!there && performance.now() - mine.born < 15000) return;
-    clearInterval(mine.timer); player.pauseVideo(); quietUntil = performance.now() + 1500;
-    setTimeout(() => { if (rest !== mine) return; rest = null; if (!QUIET && !heard.muted) player.unMute(); }, 700);
-  }, 120);
-}
-
 // Sound is on and captions are off when the page opens; YouTube's own buttons change both. An agent testing the page opens it with ?quiet and hears nothing.
 const QUIET = new URLSearchParams(location.search).has('quiet');
 
 // Sound stays as he last left it, on every tile and the next time he comes (his rule, 2026-12-31): on or off, and how loud.
-// The loop is the opposite: it starts afresh, playing, on every click.
-let heard = { muted: false, volume: null };
+// So a click never touches it. The page sets it only when a player is new or the video changes windows, and until the player
+// answers with what we set, its state is not his. (The page used to mute each click for a second, and could mistake that for his choice.)
+let heard = { muted: false, volume: null }, asked = null;
 try { heard = { ...heard, ...JSON.parse(localStorage.getItem('sound') || '{}') }; } catch { /* nothing kept, or storage is off */ }
 
 function noteSound() {
   const p = floating && !follow ? floating : player;
-  if (QUIET || !ready || rest || !p || !p.isMuted) return;       // while we mute it ourselves, its state is not his
-  const muted = p.isMuted(), volume = p.getVolume();
+  if (QUIET || !ready || !p || !p.isMuted) return;
+  const muted = p.isMuted() || !p.getVolume(), volume = p.getVolume() || heard.volume;      // dragged down to nothing is "off": keep the last loudness for when it comes back
+  if (asked && asked.p === p && muted !== asked.muted && performance.now() < asked.until) return;
+  asked = null;
   if (muted === heard.muted && volume === heard.volume) return;
-  heard = { muted, volume }; try { localStorage.setItem('sound', JSON.stringify(heard)); } catch { /* not kept, that is all */ }
+  heard = { muted, volume }; keepSound();
 }
 
+function keepSound() { try { localStorage.setItem('sound', JSON.stringify(heard)); } catch { /* not kept, that is all */ } }
+
 function applySound(p) {
-  if (QUIET || heard.muted) p.mute(); else p.unMute();
-  if (!QUIET) p.setVolume(heard.volume === null ? p.getVolume() || 80 : heard.volume);
+  const muted = QUIET || heard.muted;
+  asked = { p, muted, until: performance.now() + 3000 };
+  if (!QUIET) p.setVolume(heard.volume || p.getVolume() || 80);
+  if (muted) p.mute(); else p.unMute();
 }
 
 function showStep() {
@@ -135,12 +124,12 @@ function open(from, o) {
   now = { steps: o.steps, i: o.at || 0 }; showStep();
   $('moreBody').replaceChildren(...o.more.filter(Boolean)); $('more').open = false; $('more').hidden = !o.more.filter(Boolean).length;
   if (NARROW.matches) $('side').scrollIntoView({ block: 'start', behavior: 'instant' });   // on a phone the video sits above the boards: go to it
-  (o.wait ? waitAt : jump)(o.t, o.video);
+  jump(o.t, o.video);
 }
 
 /* ---------- a line, played as a loop beside its still pictures (a trial on French B) ----------
-   Left: still pictures with a few words each. Right: the same line moving, round and round. Only one thing moves at a time:
-   starting the video stops the loop, and starting the loop stops the video. */
+   Left: still pictures with a few words each. Right: the same line moving, round and round.
+   A click starts both the loop and the video (his rule, 2027-01-01); after that each has its own play and pause. */
 
 let loop = null;
 // a move can be both, or something else; Piece names the piece and its square: Piece (Bf3)
@@ -207,7 +196,7 @@ function tick() {
   });
 }
 
-function playLoop() { stopLoop(); if (ready && !popped && !rest && player.getPlayerState() === 1) player.pauseVideo(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
+function playLoop() { stopLoop(); loop.running = true; $('loopPlay').textContent = '❚❚ Pause'; tick(); }
 
 // Lichess's public analysis of where the line ends, in words first
 function verdict(e) {
@@ -217,11 +206,11 @@ function verdict(e) {
 }
 
 // Any other picture: the last moves that led to it, or a position's own moves, with its caption
-function openMoves(btn, o, n) { open(btn, { ...o, wait: true }); startLoop({ steps: [], choice: 0, ...n }, { name: n.cap }); }
+function openMoves(btn, o, n) { open(btn, o); startLoop({ steps: [], choice: 0, ...n }, { name: n.cap }); }
 
 function openLine(sec, idea, n, video, btn, at) {
   const step = at === undefined ? null : n.steps[at];
-  open(btn, { title: `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }], wait: true,
+  open(btn, { title: `${sec.title} ${n.id}: ${lineName(idea, n)}`, t: starts(step || n), video: video.id, steps: [{ board: n.plies[0].board }],
     more: [para('In the lesson.', n.why), n.beyond ? para('Beyond the lesson.', `${n.beyond.short}. ${n.beyond.more}`) : null, para('Engine.', verdict(n.engine)), ...n.steps.map(s => para(`${s.move}`, s.why + (s.basis === 'ours' ? ' (our words)' : ''))), n.theme ? themeLink(n.theme) : null] });
   startLoop(n, { ask: idea.short, name: lineName(idea, n), at });
 }
@@ -334,9 +323,9 @@ function tabs() {
 
 function closeSide() {
   const at = document.querySelector('.tile.on'), hidden = $('side').hidden;
-  stopLoop(); $('side').hidden = true;
+  stopLoop(); $('side').hidden = true; wanted = null;
   if (NARROW.matches && at && at.offsetParent) at.scrollIntoView({ block: 'center', behavior: 'instant' });
-  if (popped) popped.close(); else if (ready && !hidden) { if (rest) { clearInterval(rest.timer); rest = null; applySound(player); } player.pauseVideo(); }
+  if (popped) popped.close(); else if (ready && !hidden) player.pauseVideo();
   document.querySelectorAll('.tile.on, .tile.now').forEach(x => x.classList.remove('on', 'now'));
 }
 
@@ -456,9 +445,7 @@ window.onYouTubeIframeAPIReady = () => {
   player = makePlayer(YT, playing, {}, p => {
     ready = true;
     applySound(p); setTimeout(() => setInterval(noteSound, 500), 1500);
-    if (wanted) { const [t, id, stay] = wanted; wanted = null; (stay ? waitAt : jump)(t, id); }
-  }, s => {
-    if (s === 1 && loop && !rest && performance.now() > quietUntil) stopLoop();      // he pressed play: only one thing moves
+    if (wanted) { const [t, id] = wanted; wanted = null; jump(t, id); }
   });
 };
 
@@ -480,7 +467,7 @@ function takeOver() {
 function keepStep() {
   const now = performance.now(), t = floating.getCurrentTime(), page = player.getCurrentTime(), last = follow.last;
   follow.last = { t, now };
-  if (!floating.isMuted()) { heard.muted = false; return takeOver(); }              // he pressed its volume button
+  if (!floating.isMuted()) { heard.muted = false; keepSound(); return takeOver(); }              // he pressed its volume button
   const calm = now < follow.calm, moved = last ? t - last.t : 0;
   if (!calm && last && (moved < -.7 || moved > (now - last.now) / 800 + 1.5)) return takeOver();   // he dragged its time bar
   const [p, f] = [player.getPlayerState(), floating.getPlayerState()];
@@ -503,7 +490,7 @@ async function popOut() {
     const f = frame.contentWindow, id = playing;
     f.onYouTubeIframeAPIReady = () => makePlayer(f.YT, id, { mute: 1, autoplay: 1, start: Math.ceil(player.getCurrentTime()) }, p => {
       if (popped !== w) return;
-      floating = p; p.mute(); follow = { calm: performance.now() + 3000, last: null, timer: setInterval(keepStep, 250) };
+      floating = p; p.mute(); if (!QUIET && heard.volume) p.setVolume(heard.volume); follow = { calm: performance.now() + 3000, last: null, timer: setInterval(keepStep, 250) };
       if (playing !== id) p.loadVideoById({ videoId: playing, startSeconds: player.getCurrentTime() }); else p.playVideo();
     }, s => { if (s === 2 && follow && performance.now() > follow.calm) takeOver(); });     // he paused it
     f.document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api' }));
