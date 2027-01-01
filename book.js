@@ -258,7 +258,11 @@ function lineTiles(sec, idea, video) {
     for (const e of peers.querySelectorAll('[data-endings]')) e.hidden = e.dataset.endings !== number;
   };
   const headInView = () => { const y = all.parentNode.getBoundingClientRect().top - BAR - all.parentNode.previousElementSibling.offsetHeight - 12; if (!NARROW.matches && y < 0) window.scrollBy({ top: y, behavior: 'instant' }); };
-  const showAll = () => { focusOn(null); headInView(); };
+  const showAll = () => {                                            // back to the collage, where he left it: the board he came from is in view
+    focusOn(null); headInView();
+    const b = every.find(x => x.getAttribute('aria-expanded') === 'true'), low = b ? b.getBoundingClientRect().bottom + 16 - innerHeight : 0;
+    if (!NARROW.matches && low > 0) window.scrollBy({ top: low, behavior: 'instant' });
+  };
   for (const n of idea.lines) {
     const end = n.plies[n.plies.length - 1], key = n.id.replace(/[a-z]$/, ''), one = key === n.id;      // B2a belongs to the choice B2
     let box = all.querySelector(`[data-choice="${key}"]`);
@@ -268,10 +272,11 @@ function lineTiles(sec, idea, video) {
       all.append(box);
     }
     const t = tile({ board: end.board, moved: [end.from, end.to], arrows: n.arrows, good: n.good, bad: n.bad }, n.from, one ? '' : `${n.id}. ${n.name}`, !one && n.tag ? el('span', { class: 'trap' }, n.tag) : null, n.cap, b => {
-      if (peers && !settling && all.parentNode.classList.contains('focus') && b.getAttribute('aria-expanded') === 'true') { focusOn(null); headInView(); return; }
+      if (peers && !settling && all.parentNode.classList.contains('focus') && b.getAttribute('aria-expanded') === 'true') { showAll(); return; }
       for (const x of every) x.setAttribute('aria-expanded', String(x === b));
       under.hidden = !n.steps.length;
-      under.replaceChildren(el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when), peers ? el('i', {}, n.cap) : '')), ...n.steps.map((s, k) => {
+      under.replaceChildren(peers ? el('p', { class: 'striphead gist' }, el('span', {}, n.when, el('i', {}, n.cap)))      // the moves and the takeaway: the lit names above already say which line this is
+        : el('p', { class: 'striphead' }, el('span', {}, `${n.id}. ${lineName(idea, n)} `, el('i', {}, n.when))), ...n.steps.map((s, k) => {
         if (s.again) return '';                               // taught in an earlier line: said in the loop, no second picture
         const t = tile({ board: s.board, play: [s.play.slice(0, 2), s.play.slice(2)], arrows: [s.play, ...(s.arrows || [])], good: s.good, bad: s.bad }, starts(s), `${s.id}  ${s.move}`, null, s.cap, x => openLine(sec, idea, n, video, x, k), { 'data-step': s.id });
         t.querySelector('.cap').prepend(...labels(s)); return t;
@@ -557,10 +562,20 @@ async function popOut() {
   }, { once: true });
 }
 
+// TEMPORARY (asked for by the USER, 2027-01-01): with ?test in the address, and only then, the French A gets three more numbers made from its own
+// lines, to see how the page copes when a level grows. Take this function and its one call out when he is done with it.
+function placeholders() {
+  const A = book.sections.find(s => s.id === 'french').ideas.find(i => i.id === 'A'), from = id => A.lines.find(n => n.id === id);
+  const copy = (id, as) => { const n = structuredClone(from(id)); n.steps.forEach((s, k) => Object.assign(s, { id: `${as}.${k + 1}`, cap: 'Placeholder' })); return Object.assign(n, { id: as, name: 'Placeholder', cap: 'Placeholder', tag: 'test' }); };
+  A.lines.push(copy('A1', 'A3'), copy('A2a', 'A4a'), copy('A2b', 'A4b'), copy('A2c', 'A4c'), copy('A0', 'A5'));
+  A.choices.A4 = 'Placeholder that splits';
+}
+
 async function start() {
   const get = async p => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r; };
   book = await (await get('book.json')).json();
   for (const [k, v] of Object.entries(book.videos)) detail[k] = { positions: await (await get(v.positions)).json(), themes: await (await get(v.themes)).json() };
+  if (new URLSearchParams(location.search).has('test')) placeholders();
   const pieces = el('div', { hidden: '' }); pieces.innerHTML = await (await get('pieces.svg')).text(); document.body.prepend(pieces);
   $('nav').append(...tabs());
   $('book').append(contents(), ...book.chapters.map(page), themes());
