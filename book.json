@@ -167,7 +167,6 @@
      "id": "A",
      "name": "Open center",
      "when": "...dxe4",
-     "focus": true,
      "pic": {
       "from": 383,
       "t": 404.6,
